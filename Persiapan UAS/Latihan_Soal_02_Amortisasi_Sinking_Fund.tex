@@ -1,0 +1,414 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{geometry}
+\usepackage{tcolorbox}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usepackage{xcolor}
+
+\geometry{
+    top=1.8cm,
+    bottom=1.8cm,
+    left=1.6cm,
+    right=1.6cm
+}
+
+\tcbuselibrary{skins,breakable}
+
+\definecolor{primaryblue}{RGB}{20, 60, 110}
+\definecolor{secondaryblue}{RGB}{41, 128, 185}
+\definecolor{boxbg}{RGB}{248, 250, 254}
+\definecolor{darkgreen}{RGB}{22, 115, 60}
+\definecolor{greenbg}{RGB}{244, 251, 246}
+\definecolor{darkamber}{RGB}{185, 105, 10}
+\definecolor{amberbg}{RGB}{254, 251, 243}
+\definecolor{darkred}{RGB}{165, 35, 35}
+\definecolor{redbg}{RGB}{254, 246, 246}
+
+\newcommand{\angl}[1]{\overline{#1|}}
+
+\newtcolorbox{naskahsoalbox}[2][]{
+    enhanced,
+    breakable,
+    colback=boxbg,
+    colframe=primaryblue,
+    fonttitle=\bfseries\sffamily\small,
+    title={SOAL #2 \hfill \normalfont\sffamily\footnotesize #1},
+    boxrule=0.8pt,
+    titlerule=0pt,
+    coltitle=white,
+    colbacktitle=primaryblue,
+    arc=1.5mm,
+    left=3.5mm,
+    right=3.5mm,
+    top=2.5mm,
+    bottom=2.5mm,
+    before skip=3mm,
+    after skip=3mm
+}
+
+\newtcolorbox{solusibox}[1][]{
+    enhanced,
+    breakable,
+    colback=greenbg,
+    colframe=darkgreen,
+    fonttitle=\bfseries\sffamily\small,
+    title={PEMBAHASAN LENGKAP: SOAL #1},
+    boxrule=0.8pt,
+    titlerule=0pt,
+    coltitle=white,
+    colbacktitle=darkgreen,
+    arc=1.5mm,
+    left=3.5mm,
+    right=3.5mm,
+    top=2.5mm,
+    bottom=2.5mm,
+    before skip=3mm,
+    after skip=3.5mm
+}
+
+\newtcolorbox{konsepbox}[1][]{
+    enhanced,
+    breakable,
+    colback=amberbg,
+    colframe=darkamber,
+    fonttitle=\bfseries\sffamily\small,
+    title={KONSEP KUNCI \& STRATEGI: #1},
+    boxrule=0.7pt,
+    titlerule=0pt,
+    coltitle=white,
+    colbacktitle=darkamber,
+    arc=1.5mm,
+    left=3mm,
+    right=3mm,
+    top=2mm,
+    bottom=2mm,
+    before skip=2mm,
+    after skip=2mm
+}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primaryblue,
+    urlcolor=secondaryblue,
+    pdftitle={AK2161 - Latihan Soal UAS Topik 2: Amortisasi dan Sinking Fund},
+    pdfauthor={Persiapan UAS AK2161}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ==================== HEADER UTAMA ====================
+\begin{tcolorbox}[
+    enhanced,
+    colback=primaryblue,
+    colframe=primaryblue,
+    arc=2mm,
+    left=4mm,right=4mm,top=3.5mm,bottom=3.5mm,
+    boxrule=0pt
+]
+\begin{center}
+    {\fontsize{14}{17}\selectfont\bfseries\color{white} PERSIAPAN UAS AK2161 TEORI SUKU BUNGA}\\[1.2mm]
+    {\fontsize{12.5}{15}\selectfont\bfseries\color{amberbg} TOPIK 2: AMORTISASI \& SINKING FUND}\\[1.2mm]
+    {\fontsize{9.5}{12}\selectfont\color{white} Cakupan: Bab 09--11 \& SAP Mg 10--11 (Jadwal Amortisasi, Sinking Fund, Revisi Cicilan, Hibrida, \& Kontinu)}
+\end{center}
+\end{tcolorbox}
+
+\begin{konsepbox}[Peta Soal Amortisasi \& Sinking Fund di UAS]
+Topik ini adalah \textbf{penyumbang soal terbanyak (2--3 nomor per UAS)} pada arsip UAS AK2161 ITB tahun 2020--2025. Variasi yang wajib dikuasai:
+\begin{itemize}[leftmargin=5mm, itemsep=1pt, topsep=2pt]
+    \item \textbf{Revisi Cicilan:} Akibat perubahan suku bunga di tengah tenor (UAS 2022/2023, 2025/2026), gagal bayar sementara (UAS 2020/2021), atau pelunasan tambahan di tengah jalan (UAS 2025/2026).
+    \item \textbf{Sinking Fund (SF):} Suku bunga SF berubah di tengah tenor (UAS 2024/2025), perbandingan waktu/total bayar antara amortisasi dan SF (UAS 2024/2025, 2025/2026), serta skema hibrida (UAS 2024/2025).
+    \item \textbf{Umum \& Kontinu:} Cicilan menurun/variabel (UAS 2022/2023) dan amortisasi kontinu (SAP Mg 11).
+\end{itemize}
+\end{konsepbox}
+
+\section*{BAGIAN I: KUMPULAN SOAL LATIHAN}
+
+% --- SOAL 1 ---
+\begin{naskahsoalbox}[Jadwal Amortisasi \& Rumus Langsung $\vert$ Mudah--Sedang]{1}
+Pinjaman sebesar Rp120.000.000 dilunasi dengan metode amortisasi selama 8 tahun dengan cicilan tahunan sama besar pada suku bunga efektif $6\%$ per tahun.
+\begin{enumerate}[label=(\alph*), leftmargin=6mm, itemsep=1pt]
+    \item Tentukan besar cicilan tahunan $R$.
+    \item Buatlah tabel jadwal amortisasi untuk 3 tahun pertama (kolom: Periode, Cicilan, Porsi Bunga, Porsi Pokok, Sisa Hutang).
+    \item Tanpa menyusun tabel lengkap, tentukan porsi bunga $I_6$, porsi pokok $P_6$, dan sisa hutang $B_6$ tepat setelah pembayaran ke-6.
+\end{enumerate}
+\end{naskahsoalbox}
+
+% --- SOAL 2 ---
+\begin{naskahsoalbox}[Pola UAS 2025/2026: Pelunasan Tambahan Tengah Tenor $\vert$ Sedang]{2}
+Pinjaman sebesar Rp500.000.000 diamortisasi selama 20 tahun dengan bunga efektif $6\%$ per tahun dan pembayaran tahunan sama besar. Tepat setelah melakukan pembayaran ke-8, debitur melakukan pelunasan tambahan sebesar Rp100.000.000. Pinjaman tetap dilunasi tepat pada akhir tahun ke-20. Tentukan besar pembayaran tahunan baru mulai tahun ke-9 hingga tahun ke-20.
+\end{naskahsoalbox}
+
+% --- SOAL 3 ---
+\begin{naskahsoalbox}[Pola UAS 2022/2023 \& 2025/2026: Revisi Suku Bunga $\vert$ Sedang--Sulit]{3}
+Seorang nasabah meminjam \$100 ke bank dan akan dikembalikan setiap akhir bulan selama 3 tahun dengan metode amortisasi.
+\begin{enumerate}[label=(\alph*), leftmargin=6mm, itemsep=1pt]
+    \item Jika pinjaman dikenakan suku bunga $10\%$ \textit{convertible quarterly}, tentukan besar angsuran bulanan semula.
+    \item Jika terjadi perubahan suku bunga pada awal tahun kedua menjadi $10{,}5\%$ \textit{convertible quarterly}, hitung besar revisi angsuran mulai akhir bulan pertama tahun kedua hingga akhir tahun ketiga apabila suku bunga tetap $10{,}5\%$ \textit{convertible quarterly} untuk seterusnya.
+    \item Hitung juga besar revisi angsuran pada tahun ketiga jika pada awal tahun ketiga suku bunga kembali menjadi $10\%$ \textit{convertible quarterly} (dengan catatan pada tahun kedua angsuran telah direvisi sesuai bagian (b)).
+\end{enumerate}
+\end{naskahsoalbox}
+
+% --- SOAL 4 ---
+\begin{naskahsoalbox}[Pola UAS 2020/2021: Gagal Bayar Sementara $\vert$ Sedang]{4}
+Fryda meminjam uang sebesar \$3.210 dari suatu lembaga keuangan selama 5 tahun. Ia mencicil hutangnya dengan cara amortisasi setiap akhir semester pada bunga nominal $16\%$ \textit{convertible semiannually}.
+\begin{enumerate}[label=(\alph*), leftmargin=6mm, itemsep=1pt]
+    \item Tentukan besar cicilan per semester semula.
+    \item Pada akhir semester ke-7 dan ke-8, Fryda tidak dapat membayar cicilannya. Tentukan saldo hutang pada akhir semester ke-7 dan ke-8.
+    \item Tentukan besar cicilan hutang yang baru mulai semester ke-9 hingga semester ke-10 agar pinjaman lunas tepat pada akhir tahun ke-5.
+\end{enumerate}
+\end{naskahsoalbox}
+
+% --- SOAL 5 ---
+\begin{naskahsoalbox}[Pola UAS 2024/2025: Sinking Fund Suku Bunga Berubah $\vert$ Sedang]{5}
+Pak Ardi meminjam uang sebesar Rp10.000.000 yang akan dilunasi dalam 11 tahun dan dikenai tingkat bunga tahunan efektif $9\%$. Setiap akhir tahun Pak Ardi menyisihkan uang sebesar Rp1.500.000 yang digunakan untuk membayar bunga dari hutang dan sisanya dialokasikan ke dalam \textit{sinking fund}. \textit{Sinking fund} memberikan bunga efektif $8\%$ pada lima tahun pertama dan $10\%$ setelahnya (tahun ke-6 s.d. ke-11).
+\begin{enumerate}[label=(\alph*), leftmargin=6mm, itemsep=1pt]
+    \item Tentukan posisi saldo \textit{sinking fund} pada akhir tahun ke-11.
+    \item Apakah saldo \textit{sinking fund} tersebut cukup untuk melunasi pokok hutang? Jika tidak cukup, berapakah kekurangannya (atau kelebihannya jika cukup)?
+\end{enumerate}
+\end{naskahsoalbox}
+
+% --- SOAL 6 ---
+\begin{naskahsoalbox}[Pola UAS 2024/2025 \& 2025/2026: Amortisasi vs Sinking Fund $\vert$ Sedang--Sulit]{6}
+\begin{enumerate}[label=(\alph*), leftmargin=6mm, itemsep=1pt]
+    \item Suatu hutang sebesar \$5.000 memiliki tingkat bunga nominal $6\%$ \textit{convertible monthly}. Pokok hutang dapat dibayar dengan dua cara: (i) dilunasi selama 10 tahun dengan \textit{sinking fund} berbunga nominal $9\%$ \textit{convertible monthly} (bunga hutang dan setoran SF dibayar tiap akhir bulan); atau (ii) dilunasi dengan metode amortisasi setiap akhir bulan menggunakan cicilan tetap yang besarnya sama dengan total pengeluaran bulanan pada cara (i). Cara manakah yang melunasi hutang paling cepat? Berapa bulan waktu pelunasannya?
+    \item Pinjaman sebesar Rp600.000.000 jatuh tempo dalam 18 tahun dengan bunga efektif $6\%$ per tahun. Alternatifnya adalah metode \textit{sinking fund} dengan bunga pinjaman $6\%$ dan setoran tahunan ke \textit{sinking fund} sama besar pada bunga efektif $j$. Tentukan nilai $j$ sehingga total pembayaran nominal selama 18 tahun sama untuk kedua metode.
+\end{enumerate}
+\end{naskahsoalbox}
+
+% --- SOAL 7 ---
+\begin{naskahsoalbox}[Pola UAS 2024/2025: Skema Hibrida Amortisasi + Sinking Fund $\vert$ Sedang]{7}
+Sebuah hutang sebesar $L$ dibayarkan dalam 10 kali pembayaran tahunan sebesar Rp10.000.000 (total pembayaran per tahun), dibagi dengan dua cara sebagai berikut:
+\begin{itemize}[leftmargin=5mm, itemsep=1pt]
+    \item $40\%$ dari hutang tersebut dibayarkan menggunakan metode amortisasi dengan tingkat bunga efektif $5\%$ setahun.
+    \item Sisanya ($60\%$) dibayarkan dengan metode \textit{sinking fund} di mana pemberi pinjaman mendapatkan bunga $6\%$ efektif setahun terhadap investasinya, dan \textit{sinking fund} berakumulasi dengan bunga $4\%$ efektif setahun.
+\end{itemize}
+Berapakah jumlah hutang $L$ tersebut?
+\end{naskahsoalbox}
+
+% --- SOAL 8 ---
+\begin{naskahsoalbox}[Pola UAS 2022/2023 \& SAP Mg 11: Pembayaran Menurun \& Kontinu $\vert$ Sedang--Sulit]{8}
+\begin{enumerate}[label=(\alph*), leftmargin=6mm, itemsep=1pt]
+    \item Seorang peminjam melunasi hutang dengan suku bunga efektif $7\%$ per tahun melalui pembayaran setiap akhir tahun selama 10 tahun. Nilai pembayarannya menurun, yaitu: pertama \$100, kedua \$90, dan seterusnya hingga pembayaran ke-10 adalah \$10. Hitung besar hutang awal, serta porsi pokok dan bunga pada pembayaran ke-6.
+    \item Sebuah pinjaman sebesar Rp100.000.000 dilunasi secara kontinu selama 5 tahun dengan laju pembayaran konstan $\bar{R}$ per tahun pada \textit{force of interest} $\delta = 0{,}08$. Tentukan laju pembayaran tahunan $\bar{R}$ dan sisa hutang $\bar{B}_3$ pada $t = 3$.
+\end{enumerate}
+\end{naskahsoalbox}
+
+\newpage
+\section*{BAGIAN II: PEMBAHASAN LENGKAP}
+
+% --- SOLUSI 1 ---
+\begin{solusibox}[1 (Jadwal Amortisasi \& Rumus Langsung)]
+\textbf{(a) Besar cicilan tahunan $R$:}
+\[
+a_{\angl{8}|0{,}06} = \frac{1 - (1{,}06)^{-8}}{0{,}06} = 6{,}209794 \implies R = \frac{120}{6{,}209794} = \mathbf{Rp19{,}3243 \text{ juta}}.
+\]
+
+\textbf{(b) Tabel jadwal amortisasi 3 tahun pertama (dalam juta rupiah):}
+\begin{center}
+\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Periode ($t$) & Cicilan ($R$) & Bunga ($I_t = 0{,}06 B_{t-1}$) & Pokok ($P_t = R - I_t$) & Sisa Hutang ($B_t = B_{t-1} - P_t$) \\
+\midrule
+0 & --- & --- & --- & $120{,}0000$ \\
+1 & $19{,}3243$ & $7{,}2000$ & $12{,}1243$ & $107{,}8757$ \\
+2 & $19{,}3243$ & $6{,}4725$ & $12{,}8518$ & $95{,}0239$ \\
+3 & $19{,}3243$ & $5{,}7014$ & $13{,}6229$ & $81{,}4010$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{(c) Rumus langsung untuk $t = 6$ ($n - t + 1 = 8 - 6 + 1 = 3$):}
+\begin{itemize}[leftmargin=5mm, itemsep=1pt]
+    \item $P_6 = R v^{n-6+1} = 19{,}324313 \times (1{,}06)^{-3} = \mathbf{Rp16{,}2251 \text{ juta}}$.
+    \item $I_6 = R - P_6 = R(1 - v^3) = 19{,}324313 - 16{,}2251 = \mathbf{Rp3{,}0992 \text{ juta}}$.
+    \item $B_6 = R\,a_{\angl{8-6}|0{,}06} = 19{,}324313 \times a_{\angl{2}|0{,}06} = 19{,}324313 \times 1{,}833393 = \mathbf{Rp35{,}4291 \text{ juta}}$.
+\end{itemize}
+\end{solusibox}
+
+% --- SOLUSI 2 ---
+\begin{solusibox}[2 (Pelunasan Tambahan Tengah Tenor)]
+\textbf{Langkah 1: Cicilan awal ($n = 20$, $i = 6\%$):}
+\[
+a_{\angl{20}|0{,}06} = \frac{1 - (1{,}06)^{-20}}{0{,}06} = 11{,}469921 \implies R_{\text{awal}} = \frac{500.000}{11{,}469921} = \text{Rp43.592,28 ribu (Rp43.592.279)}.
+\]
+
+\textbf{Langkah 2: Sisa hutang tepat setelah pembayaran ke-8 (metode prospektif, sisa 12 tahun):}
+\[
+B_8^{\text{sebelum}} = R_{\text{awal}} \cdot a_{\angl{12}|0{,}06} = 43.592{,}2785 \times 8{,}383844 = \text{Rp365.470,86 ribu}.
+\]
+Setelah pelunasan tambahan sebesar Rp100.000 ribu pada $t=8$:
+\[
+B_8^{\text{setelah}} = 365.470{,}86 - 100.000 = \text{Rp265.470,86 ribu}.
+\]
+
+\textbf{Langkah 3: Cicilan tahunan baru ($t=9$ s.d. $t=20$, sisa 12 tahun):}
+\[
+R_{\text{baru}} = \frac{B_8^{\text{setelah}}}{a_{\angl{12}|0{,}06}} = \frac{265.470{,}86}{8{,}383844} = \mathbf{Rp31.664.576} \text{ per tahun}.
+\]
+\end{solusibox}
+
+% --- SOLUSI 3 ---
+\begin{solusibox}[3 (Amortisasi Bulanan dengan Bunga Kuartalan \& Revisi)]
+\textbf{(a) Angsuran awal ($n = 36$ bulan, bunga $10\%$ convertible quarterly):}
+Suku bunga efektif kuartalan $j_q = \frac{10\%}{4} = 2{,}5\%$. Suku bunga efektif bulanan ekuivalen:
+\[
+i_m = (1{,}025)^{1/3} - 1 \approx 0{,}00826484.
+\]
+\[
+R_{\text{awal}} = \frac{100}{a_{\angl{36}|i_m}} = \frac{100}{31{,}02833} = \mathbf{\$3{,}2229}.
+\]
+
+\textbf{(b) Revisi saat bunga naik menjadi $10{,}5\%$ convertible quarterly di awal tahun ke-2:}
+Sisa hutang pada akhir tahun ke-1 ($t = 12$ bulan, sisa $24$ bulan):
+\[
+B_{12} = R_{\text{awal}} \cdot a_{\angl{24}|i_m} = 3{,}222861 \times 21{,}68868 = \$69{,}8996.
+\]
+Suku bunga bulanan baru: $i'_m = (1 + 0{,}105/4)^{1/3} - 1 = (1{,}02625)^{1/3} - 1 \approx 0{,}00867461$.
+Maka angsuran baru selama sisa 24 bulan adalah:
+\[
+R_b = \frac{B_{12}}{a_{\angl{24}|i'_m}} = \frac{69{,}899607}{21{,}58236} = \mathbf{\$3{,}2387}.
+\]
+
+\textbf{(c) Revisi pada tahun ke-3 jika bunga kembali ke $10\%$ convertible quarterly:}
+Sisa hutang pada akhir tahun ke-2 ($t = 24$ bulan, sisa $12$ bulan) dengan angsuran $R_b$ dan bunga $i'_m$:
+\[
+B_{24} = R_b \cdot a_{\angl{12}|i'_m} = 3{,}238738 \times 11{,}34991 = \$36{,}7594.
+\]
+Pada tahun ke-3 bunga kembali ke $i_m = 0{,}00826484$:
+\[
+R_c = \frac{B_{24}}{a_{\angl{12}|i_m}} = \frac{36{,}759379}{11{,}37946} = \mathbf{\$3{,}2303}.
+\]
+\end{solusibox}
+
+% --- SOLUSI 4 ---
+\begin{solusibox}[4 (Gagal Bayar Sementara)]
+Tenor 5 tahun = $10$ semester, suku bunga efektif per semester $j = \frac{16\%}{2} = 8\%$.
+
+\textbf{(a) Cicilan awal:}
+\[
+R = \frac{3.210}{a_{\angl{10}|0{,}08}} = \frac{3.210}{6{,}710081} = \mathbf{\$478{,}3847}.
+\]
+
+\textbf{(b) Saldo hutang setelah gagal bayar pada semester ke-7 dan ke-8:}
+Saldo tepat setelah pembayaran ke-6 (sisa 4 semester):
+\[
+B_6 = R \cdot a_{\angl{4}|0{,}08} = 478{,}384659 \times 3{,}312127 = \$1.584{,}4707.
+\]
+Karena gagal bayar di $t=7$ dan $t=8$, saldo hutang hanya berakumulasi dengan bunga $8\%$ per semester:
+\[
+B_7 = B_6(1{,}08) = 1.584{,}4707 \times 1{,}08 = \mathbf{\$1.711{,}2283},
+\]
+\[
+B_8 = B_7(1{,}08) = 1.711{,}2283 \times 1{,}08 = \mathbf{\$1.848{,}1266}.
+\]
+
+\textbf{(c) Cicilan baru mulai semester ke-9 hingga ke-10 (2 pembayaran):}
+\[
+R_{\text{baru}} = \frac{B_8}{a_{\angl{2}|0{,}08}} = \frac{1.848{,}1266}{1{,}783265} = \mathbf{\$1.036{,}3725}.
+\]
+\end{solusibox}
+
+% --- SOLUSI 5 ---
+\begin{solusibox}[5 (Sinking Fund dengan Bunga Berubah)]
+\textbf{(a) Posisi saldo \textit{sinking fund} pada akhir tahun ke-11:}
+Bunga hutang per tahun: $I = 10.000.000 \times 9\% = \text{Rp900.000}$.
+Karena total uang yang disisihkan adalah Rp1.500.000/tahun, maka setoran ke \textit{sinking fund} adalah:
+\[
+D = 1.500.000 - 900.000 = \text{Rp600.000/tahun}.
+\]
+Akumulasi selama 5 tahun pertama ($8\%$) lalu berlanjut 6 tahun berikutnya ($10\%$):
+\[
+SF_5 = 600.000 \cdot s_{\angl{5}|0{,}08} = 600.000 \times 5{,}866601 = \text{Rp3.519.961}.
+\]
+\[
+SF_{11} = SF_5 (1{,}10)^6 + 600.000 \cdot s_{\angl{6}|0{,}10} = 3.519.961(1{,}771561) + 600.000(7{,}715610) = \mathbf{Rp10.865.191}.
+\]
+
+\textbf{(b) Kecukupan pelunasan:}
+Karena $SF_{11} = \text{Rp10.865.191} > \text{Rp10.000.000}$, maka \textbf{saldo \textit{sinking fund} cukup} untuk melunasi pokok hutang, bahkan terdapat kelebihan (surplus) sebesar $\mathbf{Rp865.191}$.
+\end{solusibox}
+
+% --- SOLUSI 6 ---
+\begin{solusibox}[6 (Perbandingan Amortisasi vs Sinking Fund)]
+\textbf{(a) Membandingkan waktu pelunasan ($L = 5.000$, $n = 120$ bulan):}
+Bunga pinjaman per bulan $i = 0{,}5\%$, bunga SF per bulan $j = 0{,}75\%$.
+Total pengeluaran bulanan pada cara (i):
+\[
+\text{Bunga} = 5.000 \times 0{,}005 = \$25{,}00, \qquad D_{SF} = \frac{5.000}{s_{\angl{120}|0{,}0075}} = \frac{5.000}{193{,}514277} = \$25{,}8379.
+\]
+Total cicilan bulanan = $25{,}00 + 25{,}8379 = \$50{,}8379$.
+Pada cara (ii) (amortisasi pada $i = 0{,}5\%$ dengan cicilan $R = 50{,}8379$):
+\[
+5.000 = 50{,}8379 \cdot \frac{1 - (1{,}005)^{-n}}{0{,}005} \implies (1{,}005)^{-n} = 1 - \frac{25}{50{,}8379} = 0{,}508241 \implies n = -\frac{\ln(0{,}508241)}{\ln(1{,}005)} \approx \mathbf{135{,}70 \text{ bulan}}.
+\]
+Jadi \textbf{cara (i) (Sinking Fund) lebih cepat} (120 bulan vs 135,70 bulan), karena bunga SF ($9\%$) lebih besar daripada bunga pinjaman ($6\%$).
+
+\textbf{(b) Menyamakan total pembayaran nominal selama 18 tahun:}
+Total pembayaran nominal sama artinya dengan cicilan tahunan sama besar:
+\[
+R_{\text{amort}} = \frac{L}{a_{\angl{18}|0{,}06}} = L \cdot i + \frac{L}{s_{\angl{18}|j}} = R_{SF}.
+\]
+Padahal, identitas dasar menghubungkan amortisasi dan \textit{sinking fund}: $\frac{1}{a_{\angl{n}|i}} = i + \frac{1}{s_{\angl{n}|i}}$.
+Dengan demikian, $\frac{1}{s_{\angl{18}|j}} = \frac{1}{s_{\angl{18}|0{,}06}} \implies \mathbf{j = 6\%}$.
+\end{solusibox}
+
+% --- SOLUSI 7 ---
+\begin{solusibox}[7 (Skema Hibrida Amortisasi + Sinking Fund)]
+Total pembayaran tahunan sebesar Rp10 juta terdiri dari:
+\begin{enumerate}[leftmargin=5mm, itemsep=1pt]
+    \item Bagian amortisasi ($0{,}4L$ pada $i = 5\%$, $n = 10$):
+    \[
+    R_1 = \frac{0{,}4L}{a_{\angl{10}|0{,}05}} = \frac{0{,}4L}{7{,}721735} = 0{,}051802\,L.
+    \]
+    \item Bagian \textit{sinking fund} ($0{,}6L$, bunga pinjaman $6\%$, bunga SF $4\%$, $n = 10$):
+    \[
+    R_2 = 0{,}6L \left( 0{,}06 + \frac{1}{s_{\angl{10}|0{,}04}} \right) = 0{,}6L \left( 0{,}06 + \frac{1}{12{,}006107} \right) = 0{,}6L(0{,}143291) = 0{,}085975\,L.
+    \]
+\end{enumerate}
+Total pembayaran tahunan $R_1 + R_2 = 10$:
+\[
+(0{,}051802 + 0{,}085975)L = 10 \implies 0{,}137776\,L = 10 \implies L = \mathbf{Rp72{,}5814 \text{ juta}}.
+\]
+\end{solusibox}
+
+% --- SOLUSI 8 ---
+\begin{solusibox}[8 (Pembayaran Menurun \& Amortisasi Kontinu)]
+\textbf{(a) Pembayaran menurun $100, 90, \dots, 10$ selama 10 tahun ($i = 7\%$):}
+Besar hutang awal adalah $10 \cdot (Da)_{\angl{10}|0{,}07}$:
+\[
+a_{\angl{10}|0{,}07} = 7{,}023582, \qquad (Da)_{\angl{10}} = \frac{10 - 7{,}023582}{0{,}07} = 42{,}520264 \implies L = 10 \times 42{,}520264 = \mathbf{\$425{,}2026}.
+\]
+Untuk mencari porsi pokok dan bunga pembayaran ke-6, hitung sisa hutang pada $t = 5$ (metode prospektif atas sisa pembayaran $50, 40, 30, 20, 10$):
+\[
+B_5 = 10 \cdot (Da)_{\angl{5}|0{,}07} = 10 \cdot \frac{5 - 4{,}100197}{0{,}07} = \$128{,}5432.
+\]
+Maka pada pembayaran ke-6 (total bayar $R_6 = \$50$):
+\[
+I_6 = B_5 \times 0{,}07 = 128{,}5432 \times 0{,}07 = \mathbf{\$8{,}9980}, \qquad P_6 = 50 - 8{,}9980 = \mathbf{\$41{,}0020}.
+\]
+
+\textbf{(b) Amortisasi kontinu ($L = 100$ juta, $T = 5$, $\delta = 0{,}08$):}
+\[
+\bar{a}_{\angl{5}|\delta} = \frac{1 - e^{-0{,}08 \times 5}}{0{,}08} = \frac{1 - e^{-0{,}4}}{0{,}08} = 4{,}120999.
+\]
+Laju pembayaran konstan per tahun:
+\[
+\bar{R} = \frac{100}{\bar{a}_{\angl{5}}} = \frac{100}{4{,}120999} = \mathbf{Rp24{,}2660 \text{ juta/tahun}}.
+\]
+Sisa hutang pada $t = 3$ (metode prospektif, sisa 2 tahun):
+\[
+\bar{B}_3 = \bar{R} \cdot \bar{a}_{\angl{2}|\delta} = 24{,}265959 \times \frac{1 - e^{-0{,}16}}{0{,}08} = 24{,}265959 \times 1{,}848195 = \mathbf{Rp44{,}8484 \text{ juta}}.
+\]
+\end{solusibox}
+
+\end{document}

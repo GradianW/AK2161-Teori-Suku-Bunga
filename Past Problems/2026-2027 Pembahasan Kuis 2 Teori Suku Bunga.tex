@@ -1,0 +1,655 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{geometry}
+\usepackage{tcolorbox}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\geometry{
+    top=1.8cm,
+    bottom=1.8cm,
+    left=1.6cm,
+    right=1.6cm
+}
+
+\tcbuselibrary{skins,breakable}
+
+\definecolor{primaryblue}{RGB}{20, 60, 110}
+\definecolor{secondaryblue}{RGB}{41, 128, 185}
+\definecolor{boxbg}{RGB}{248, 250, 254}
+\definecolor{darkgreen}{RGB}{22, 115, 60}
+\definecolor{greenbg}{RGB}{244, 251, 246}
+\definecolor{darkamber}{RGB}{185, 105, 10}
+\definecolor{amberbg}{RGB}{254, 251, 243}
+\definecolor{darkred}{RGB}{165, 35, 35}
+\definecolor{redbg}{RGB}{254, 246, 246}
+
+\newcommand{\angl}[1]{\overline{#1|}}
+
+\newtcolorbox{naskahsoalbox}[2][]{
+    enhanced,
+    breakable,
+    colback=boxbg,
+    colframe=primaryblue,
+    fonttitle=\bfseries\sffamily\small,
+    title={SOAL #2 \hfill \normalfont\sffamily\footnotesize #1},
+    boxrule=0.8pt,
+    titlerule=0pt,
+    coltitle=white,
+    colbacktitle=primaryblue,
+    arc=1.5mm,
+    left=3.5mm,
+    right=3.5mm,
+    top=2.5mm,
+    bottom=2.5mm,
+    before skip=3mm,
+    after skip=1.5mm
+}
+
+\newtcolorbox{solusibox}[2][]{
+    enhanced,
+    breakable,
+    colback=greenbg,
+    colframe=darkgreen,
+    fonttitle=\bfseries\sffamily\small,
+    title={PEMBAHASAN SOAL #2 \hfill \normalfont\sffamily\footnotesize #1},
+    boxrule=0.8pt,
+    titlerule=0pt,
+    coltitle=white,
+    colbacktitle=darkgreen,
+    arc=1.5mm,
+    left=3.5mm,
+    right=3.5mm,
+    top=2.5mm,
+    bottom=2.5mm,
+    before skip=1.5mm,
+    after skip=3.5mm
+}
+
+\newtcolorbox{konsepbox}[1][]{
+    enhanced,
+    breakable,
+    colback=amberbg,
+    colframe=darkamber,
+    fonttitle=\bfseries\sffamily\small,
+    title={#1},
+    boxrule=0.7pt,
+    titlerule=0pt,
+    coltitle=white,
+    colbacktitle=darkamber,
+    arc=1.5mm,
+    left=3mm,
+    right=3mm,
+    top=2mm,
+    bottom=2mm,
+    before skip=2mm,
+    after skip=3mm
+}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primaryblue,
+    urlcolor=secondaryblue,
+    pdftitle={AK2161 - Pembahasan Kuis 2 (2026/2027)},
+    pdfauthor={Pembahasan Kuis 2 AK2161}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ==================== HEADER UTAMA ====================
+\begin{tcolorbox}[
+    enhanced,
+    colback=primaryblue,
+    colframe=primaryblue,
+    arc=2mm,
+    left=4mm,right=4mm,top=3.5mm,bottom=3.5mm,
+    boxrule=0pt
+]
+\begin{center}
+    {\fontsize{14}{17}\selectfont\bfseries\color{white} PEMBAHASAN KUIS 2 AK2161 TEORI SUKU BUNGA}\\[1.2mm]
+    {\fontsize{11.5}{14}\selectfont\bfseries\color{amberbg} Tahun Akademik 2026/2027 (25 November 2026) --- Soal 1 s.d. 20}\\[1.0mm]
+    {\fontsize{9.5}{12}\selectfont\color{white} Materi: Obligasi, Reinvestasi Kupon, Amortisasi Obligasi, Callable Bond, Dedication, \& Swap}
+\end{center}
+\end{tcolorbox}
+
+\begin{konsepbox}[Ringkasan Kunci Jawaban \& Koreksi Penandaan Soal]
+Seluruh 20 soal telah diverifikasi secara matematis. Catatan koreksi terhadap penandaan tebal (\textit{bold}) pada naskah asli:
+\begin{itemize}[leftmargin=5mm, itemsep=1pt, topsep=1pt]
+    \item \textbf{Soal 1:} Jawaban yang benar adalah \textbf{d} (Harga naik $9{,}56\%$), bukan \textbf{a} (turun) karena \textit{yield} turun mengakibatkan harga obligasi naik.
+    \item \textbf{Soal 16:} Jawaban yang benar adalah \textbf{c} ($7{,}36\%$), bukan \textbf{a} ($7{,}63\%$).
+    \item \textbf{Soal 18:} Pada naskah belum ada opsi yang ditebalkan; hasil perhitungan menghasilkan \textbf{c} ($-15$).
+\end{itemize}
+\begin{center}
+\small
+\begin{tabular}{@{}ccccccccccc@{}}
+\toprule
+\textbf{No} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\textbf{Kunci} & \textbf{d}$^*$ & \textbf{c} & \textbf{d} & \textbf{d} & \textbf{b} & \textbf{a} & \textbf{a} & \textbf{b} & \textbf{a} & \textbf{c} \\
+\midrule
+\textbf{No} & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20 \\
+\textbf{Kunci} & \textbf{b} & \textbf{a} & \textbf{c} & \textbf{e} & \textbf{d} & \textbf{c}$^*$ & \textbf{c} & \textbf{c}$^*$ & \textbf{d} & \textbf{a} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{konsepbox}
+
+% --- SOAL 1 ---
+\begin{naskahsoalbox}{1}
+Sebuah obligasi 10 tahun diketahui tidak mempunyai kupon (\textit{zero coupon bond}). Bila tingkat imbal hasil (\textit{yield rate}) menurun dari $10\%$ menjadi $9\%$, berapakah dampak terhadap harga obligasi tersebut? Pilihlah jawaban yang paling mendekati!
+\begin{enumerate}[label=\alph*., leftmargin=6mm, itemsep=0.5pt, topsep=2pt]
+    \item Harga turun sebesar $9{,}56\%$.
+    \item Harga turun sebesar $10{,}00\%$.
+    \item Berdampak lebih dari $10{,}00\%$.
+    \item Harga naik sebesar $9{,}56\%$.
+    \item Harga naik sebesar $10{,}00\%$.
+\end{enumerate}
+\end{naskahsoalbox}
+
+\begin{solusibox}[Kunci: d (Harga naik sebesar 9,56\%)]{1}
+Untuk \textit{zero-coupon bond} 10 tahun dengan nilai tebusan $C$, harga pada \textit{yield} $i$ adalah $P(i) = C(1+i)^{-10}$.
+Saat \textit{yield} turun dari $10\%$ menjadi $9\%$, rasio harga baru terhadap harga lama adalah:
+\[
+\frac{P_{\text{baru}}}{P_{\text{lama}}} = \frac{C(1{,}09)^{-10}}{C(1{,}10)^{-10}} = \left(\frac{1{,}10}{1{,}09}\right)^{10} = 1{,}095588 \implies \text{Perubahan} = \mathbf{+9{,}56\%}.
+\]
+Karena \textit{yield} turun, harga obligasi \textbf{naik sebesar $9{,}56\%$} (\textbf{d}).
+\end{solusibox}
+
+% --- SOAL 2 ---
+\begin{naskahsoalbox}{2}
+Sebuah obligasi 12 tahun dengan nilai par Rp 100 juta dan $12\%$ kupon setengah tahunan dijual dengan harga Rp 103 juta. Diketahui pula bahwa kupon tersebut hanya dapat diinvestasikan kembali dengan tingkat bunga $8\%$ yang dikonversikan setiap setengah tahun. Hitunglah tingkat imbal hasil (\textit{yield rate}) secara keseluruhan yang didapat oleh si pembeli obligasi selama kurun waktu 12 tahun! Pilihlah jawaban yang paling mendekati!
+\begin{enumerate}[label=\alph*., leftmargin=6mm, itemsep=0.5pt, topsep=2pt]
+    \item $8{,}4\%$
+    \item $8{,}0\%$
+    \item $10{,}0\%$
+    \item $10{,}8\%$
+    \item $9{,}1\%$
+\end{enumerate}
+\end{naskahsoalbox}
+
+\begin{solusibox}[Kunci: c (10,0\%)]{2}
+Diketahui $F = C = 100$ juta, $n = 24$ semester, kupon per semester $Fr = 6$ juta, harga beli $P = 103$ juta, dan bunga reinvestasi per semester $j_r = 4\%$.
+Total akumulasi pada akhir tahun ke-12:
+\[
+AV = 100 + 6\,s_{\angl{24}|0{,}04} = 100 + 6(39{,}082604) = 334{,}4956 \text{ juta}.
+\]
+Misalkan $j$ adalah \textit{yield} efektif per semester keseluruhan:
+\[
+103(1+j)^{24} = 334{,}4956 \implies 1+j = \left(\frac{334{,}4956}{103}\right)^{1/24} = 1{,}050317 \implies j \approx 5{,}0317\%.
+\]
+Maka \textit{yield} nominal (\textit{convertible semiannually}) adalah $2j = 10{,}06\% \approx \mathbf{10{,}0\%}$ (\textbf{c}).
+\end{solusibox}
+
+% --- SOAL 3 ---
+\begin{naskahsoalbox}{3}
+Sebuah obligasi dengan nilai par US\$ 1.000 selama $n$ tahun, jatuh tempo pada nilai par dan mempunyai tingkat kupon $12\%$ yang dikonversikan setiap setengah tahun. Obligasi ini dibeli untuk memberikan tingkat imbal hasil (\textit{yield rate}) $10\%$ dikonversikan setengah tahunan. Bila masa waktu dari obligasi ini digandakan (\textit{doubled}), harga akan naik sebesar US\$ 50. Hitunglah harga dari obligasi $n$ tahun tersebut. Pilihlah jawaban yang paling mendekati!
+\begin{enumerate}[label=\alph*., leftmargin=6mm, itemsep=0.5pt, topsep=2pt]
+    \item US\$ 1.200
+    \item US\$ 950
+    \item US\$ 900
+    \item US\$ 1.100
+    \item US\$ 1.000
+\end{enumerate}
+\end{naskahsoalbox}
+
+\begin{solusibox}[Kunci: d (US\$ 1.100)]{3}
+Diketahui $F = C = 1.000$, $Fr = 60$ per semester, $j = 5\%$ per semester, dan $Ci = 50$.
+Dengan rumus premium/diskon:
+\[
+P(n) = 1.000 + (60 - 50)\,a_{\angl{2n}|0{,}05} = 1.000 + 10\,a_{\angl{2n}|0{,}05}.
+\]
+Jika masa waktu digandakan ($n \to 2n$), kenaikan harga adalah \$50:
+\[
+P(2n) - P(n) = 10\left(a_{\angl{4n}} - a_{\angl{2n}}\right) = 10\,v^{2n}\,a_{\angl{2n}} = 50 \implies v^{2n}\frac{1 - v^{2n}}{0{,}05} = 5.
+\]
+Misalkan $u = v^{2n}$, maka $u(1-u) = 0{,}25 \implies u^2 - u + 0{,}25 = 0 \implies (u - 0{,}5)^2 = 0 \implies u = 0{,}5$.
+Substitusikan $v^{2n} = 0{,}5$ ke rumus $P(n)$:
+\[
+P(n) = 1.000 + 10 \cdot \frac{1 - 0{,}5}{0{,}05} = 1.000 + 100 = \mathbf{US\$ 1.100} \quad (\textbf{d}).
+\]
+\end{solusibox}
+
+% --- SOAL 4 ---
+\begin{naskahsoalbox}{4}
+Diberikan harga semula dari sebuah obligasi 10 tahun dengan par 1.000 dan tingkat kupon $6{,}0\%$ yang dibayarkan semesteran adalah 970. Jika tingkat imbal hasil dari obligasi tersebut turun $1\%$ dari semula, berapakah dampak terhadap harga obligasi tersebut?
+\begin{enumerate}[label=\alph*., leftmargin=6mm, itemsep=0.5pt, topsep=2pt]
+    \item Harga berubah (naik atau turun) tidak lebih dari $5\%$.
+    \item Harga turun lebih dari $10\%$.
+    \item Harga naik lebih dari $10\%$.
+    \item Harga naik lebih dari $5\%$ tapi kurang dari $10\%$.
+    \item Harga turun lebih dari $5\%$ tapi kurang dari $10\%$.
+\end{enumerate}
+\end{naskahsoalbox}
+
+\begin{solusibox}[Kunci: d (Harga naik lebih dari 5\% tapi kurang dari 10\%)]{4}
+Diketahui $F = C = 1.000$, $n = 20$ semester, $Fr = 30$, dan $P_0 = 970$.
+Dari $30\,a_{\angl{20}|j} + 1.000(1+j)^{-20} = 970$, diperoleh $j_{\text{lama}} \approx 3{,}2055\%$ per semester ($y^{(2)} \approx 6{,}411\%$).
+Jika \textit{yield} nominal turun $1\%$ ($j_{\text{baru}} = 2{,}7055\%$ per semester):
+\[
+P_{\text{baru}} = 30\,a_{\angl{20}|0{,}027055} + 1.000(1{,}027055)^{-20} \approx 1.045{,}03.
+\]
+Persentase kenaikan harga adalah $\frac{1.045{,}03 - 970}{970} = \mathbf{+7{,}74\%}$ (berada di antara $5\%$ dan $10\%$, \textbf{d}). *(Jika penurunan $1\%$ diartikan efektif tahunan, kenaikannya $+7{,}50\%$, tetap opsi \textbf{d}.)*
+\end{solusibox}
+
+% --- SOAL 5 ---
+\begin{naskahsoalbox}{5}
+Sebuah obligasi 15 tahun dengan nilai par 1.000 dan tingkat kupon (disetahunkan) $i$ yang dibayar semesteran dijual pada harga 1.000. Kupon dapat diinvestasikan kembali dengan tingkat bunga efektif tahunan $6\%$. Tingkat imbal hasil (\textit{yield rate}) efektif tahunan secara keseluruhan yang didapat oleh pembeli obligasi adalah $7{,}56\%$. Tentukan nilai $i$.
+\begin{enumerate}[label=\alph*., leftmargin=6mm, itemsep=0.5pt, topsep=2pt]
+    \item $8{,}58\%$
+    \item $8{,}4\%$
+    \item $8{,}52\%$
+    \item $8{,}34\%$
+    \item $8{,}46\%$
+\end{enumerate}
+\end{naskahsoalbox}
+
+\begin{solusibox}[Kunci: b (8,4\%)]{5}
+Diketahui $P = 1.000$, $C = 1.000$, $n = 30$ semester, kupon per semester $Fr = 1.000\left(\frac{i}{2}\right) = 500i$.
+Suku bunga reinvestasi per semester ekuivalen dengan $6\%$ efektif tahunan: $j_r = (1{,}06)^{1/2} - 1 \approx 0{,}029563$.
+Dengan \textit{yield} efektif tahunan keseluruhan $7{,}56\%$ selama 15 tahun:
+\[
+AV = 1.000(1{,}0756)^{15} = 2.983{,}7464.
+\]
+Di sisi lain, $AV = 1.000 + 500i \cdot s_{\angl{30}|j_r}$, dengan $s_{\angl{30}|j_r} = \frac{(1+j_r)^{30}-1}{j_r} = \frac{1{,}06^{15}-1}{0{,}029563} = 47{,}2400$.
+\[
+1.000 + 500i(47{,}2400) = 2.983{,}7464 \implies i = \frac{1.983{,}7464}{23.620} = 0{,}083986 \approx \mathbf{8{,}4\%} \quad (\textbf{b}).
+\]
+\end{solusibox}
+
+% --- SOAL 6 ---
+\begin{naskahsoalbox}{6}
+Seorang investor mendepositokan dana sebesar 100 juta secara \textit{lumpsum} ke dalam Investasi A selama 10 tahun yang menghasilkan tingkat bunga efektif $6\%$ per tahun dan bunga tersebut dibayarkan secara langsung kepada investor setiap tahunnya. Untuk 5 tahun pertama, pembayaran atas bunga tahunan hanya dapat direinvestasikan pada Investasi B dengan tingkat bunga efektif $4\%$ selama 10 tahun periode investasi. Untuk 5 tahun selanjutnya, pembayaran atas bunga tahunan hanya dapat direinvestasikan pada Investasi C pada tingkat bunga efektif $5\%$. Berapakah nilai akumulasi dari Investasi A, B, dan C di akhir tahun ke-10? (Jawablah dalam ratusan ribu terdekat)
+\begin{enumerate}[label=\alph*., leftmargin=6mm, itemsep=0.5pt, topsep=2pt]
+    \item $172{,}7$ juta
+    \item $220{,}7$ juta
+    \item $235{,}6$ juta
+    \item $174{,}6$ juta
+    \item $228{,}0$ juta
+\end{enumerate}
+\end{naskahsoalbox}
+
+\begin{solusibox}[Kunci: a (172,7 juta)]{6}
+Pokok di Investasi A pada akhir tahun ke-10 tetap Rp100 juta, sedangkan bunga tahunannya adalah Rp6 juta.
+\begin{itemize}[leftmargin=5mm, itemsep=1pt]
+    \item \textbf{Investasi B} (5 bunga pertama di $t=1..5$ pada bunga $4\%$, lalu mengendap hingga $t=10$):
+    \[ AV_B = 6\,s_{\angl{5}|0{,}04} \cdot (1{,}04)^5 = 6(5{,}416323)(1{,}216653) = 39{,}5387 \text{ juta}. \]
+    \item \textbf{Investasi C} (5 bunga berikutnya di $t=6..10$ pada bunga $5\%$):
+    \[ AV_C = 6\,s_{\angl{5}|0{,}05} = 6(5{,}525631) = 33{,}1538 \text{ juta}. \]
+\end{itemize}
+Total akumulasi pada akhir tahun ke-10: $AV = 100 + 39{,}5387 + 33{,}1538 = 172{,}6925 \approx \mathbf{172{,}7 \text{ juta}}$ (\textbf{a}).
+\end{solusibox}
+
+% --- SOAL 7 ---
+\begin{naskahsoalbox}{7}
+Suatu obligasi dengan tenor 20 tahun dengan nilai par sebesar 100 juta, memberikan kupon tahunan dan memiliki nilai jatuh tempo senilai 105 juta. Obligasi tersebut dibeli dengan harga $P$ pada tingkat bunga efektif tahunan sebesar $8{,}25\%$. Kupon pertama yang dibayarkan senilai $7{,}5$ juta. Kupon di tahun berikutnya selalu meningkat sebesar $3\%$ dari kupon di tahun sebelumnya. Tentukan nilai $P$.
+\begin{enumerate}[label=\alph*., leftmargin=6mm, itemsep=0.5pt, topsep=2pt]
+    \item $111{,}5$ juta
+    \item $98{,}5$ juta
+    \item $107{,}5$ juta
+    \item $105{,}0$ juta
+    \item $100{,}0$ juta
+\end{enumerate}
+\end{naskahsoalbox}
+
+\begin{solusibox}[Kunci: a (111,5 juta)]{7}
+Kupon tumbuh secara geometrik ($C_1 = 7{,}5$ juta, $g = 3\%$, $i = 8{,}25\%$, $n = 20$) dan nilai tebusan $C = 105$ juta:
+\[
+P = 7{,}5 \cdot \frac{1 - \left(\frac{1{,}03}{1{,}0825}\right)^{20}}{0{,}0825 - 0{,}03} + 105(1{,}0825)^{-20} = 89{,}9939 + 21{,}5175 = 111{,}5114 \approx \mathbf{111{,}5 \text{ juta}} \quad (\textbf{a}).
+\]
+\end{solusibox}
+
+% --- SOAL 8 ---
+\begin{naskahsoalbox}{8}
+Obligasi korporasi dengan tenor 10 tahun pada nilai par 100 juta memberikan kupon tahunan $8\%$ dibeli dengan harga premium pada tingkat bunga efektif tahunan $6\%$. Hitunglah porsi bunga pada pembayaran kupon ke-7! (Pilihlah jawaban pada puluhan ribu terdekat.)
+\begin{enumerate}[label=\alph*., leftmargin=6mm, itemsep=0.5pt, topsep=2pt]
+    \item $6{,}60$ juta
+    \item $6{,}42$ juta
+    \item $6{,}67$ juta
+    \item $6{,}32$ juta
+    \item $6{,}51$ juta
+\end{enumerate}
+\end{naskahsoalbox}
+
+\begin{solusibox}[Kunci: b (6,42 juta)]{8}
+Diketahui $F = C = 100$ juta, $n = 10$, $Fr = 8$ juta, $i = 6\%$.
+Dengan rumus langsung porsi amortisasi dan bunga pada kupon ke-7 ($t = 7$):
+\[
+P_{\text{adj}, 7} = (Fr - Ci)\,v^{n-t+1} = (8 - 6)(1{,}06)^{-(10-7+1)} = 2(1{,}06)^{-4} = 1{,}5842 \text{ juta}.
+\]
+\[
+I_7 = Fr - P_{\text{adj}, 7} = 8 - 1{,}5842 = \mathbf{6{,}4158 \approx 6{,}42 \text{ juta}} \quad (\textbf{b}).
+\]
+\end{solusibox}
+
+% --- SOAL 9 ---
+\begin{naskahsoalbox}{9}
+Adrian membeli suatu obligasi dengan nilai par dan nilai penebusan yang sama yaitu sebesar 100 juta, memberikan tingkat kupon $9\%$ dibayarkan setiap setengah tahunan. Obligasi tersebut dibeli pada tingkat bunga nominal $6\%$ dikonversi setengah tahunan seharga 130 juta. Jika obligasi yang sama ditebus pada $120\%$ nilai par, tentukanlah harga obligasi yang harus dibayarkan oleh Adrian untuk mendapatkan imbal hasil (\textit{yield}) yang sama?
+\begin{enumerate}[label=\alph*., leftmargin=6mm, itemsep=0.5pt, topsep=2pt]
+    \item 138 juta
+    \item 150 juta
+    \item 144 juta
+    \item 126 juta
+    \item 132 juta
+\end{enumerate}
+\end{naskahsoalbox}
+
+\begin{solusibox}[Kunci: a (138 juta)]{9}
+Diketahui $F = 100$ juta, $Fr = 4{,}5$ juta, $j = 3\%$ per semester. Saat $C = 100$ dan $P = 130$:
+\[
+130 = 100 + (4{,}5 - 3)\,a_{\angl{2n}|0{,}03} \implies 1{,}5\,a_{\angl{2n}|0{,}03} = 30 \implies a_{\angl{2n}|0{,}03} = 20.
+\]
+Dari $a_{\angl{2n}|0{,}03} = \frac{1 - v^{2n}}{0{,}03} = 20$, diperoleh $v^{2n} = 1 - 0{,}6 = 0{,}4$.
+Jika nilai tebusan diubah menjadi $C_{\text{baru}} = 120$ juta (dengan $Fr = 4{,}5$ tetap):
+\[
+P_{\text{baru}} = 4{,}5(20) + 120(0{,}4) = 90 + 48 = \mathbf{138 \text{ juta}} \quad (\textbf{a}).
+\]
+\end{solusibox}
+
+% --- SOAL 10 ---
+\begin{naskahsoalbox}{10}
+Suatu obligasi yang dibeli pada harga premium memiliki fitur sebagai berikut:
+\begin{itemize}[leftmargin=5mm, itemsep=0.5pt, topsep=1pt]
+    \item Nilai par sebesar 100 juta
+    \item Tenor 18 tahun
+    \item Tingkat bunga efektif tahunan $5\%$
+\end{itemize}
+Nilai amortisasi dari premium di tahun ke-10 diketahui sebesar 2 juta. Nilai buku dari obligasi di akhir tahun ke-10 yaitu sebesar $X$. Hitunglah nilai $X$!
+\begin{enumerate}[label=\alph*., leftmargin=6mm, itemsep=0.5pt, topsep=2pt]
+    \item 124 juta
+    \item 122 juta
+    \item 120 juta
+    \item 126 juta
+    \item 118 juta
+\end{enumerate}
+\end{naskahsoalbox}
+
+\begin{solusibox}[Kunci: c (120 juta)]{10}
+Diketahui $C = 100$ juta, $n = 18$, $i = 5\%$, dan amortisasi premium pada $t = 10$ adalah $P_{\text{adj}, 10} = 2$ juta.
+\[
+P_{\text{adj}, 10} = (Fr - Ci)\,v^{18-10+1} = (Fr - 5)(1{,}05)^{-9} = 2 \implies Fr - 5 = 2(1{,}05)^9 = 3{,}102656.
+\]
+Nilai buku pada akhir tahun ke-10 ($B_{10}$, sisa 8 tahun):
+\[
+X = B_{10} = C + (Fr - Ci)\,a_{\angl{8}|0{,}05} = 100 + 3{,}102656(6{,}463213) = 120{,}0531 \approx \mathbf{120 \text{ juta}} \quad (\textbf{c}).
+\]
+\end{solusibox}
+
+% --- SOAL 11 ---
+\begin{naskahsoalbox}{11}
+Sebuah perusahaan memiliki kewajiban sebesar 2000 yang harus dibayar dalam 1 tahun dan 5000 yang harus dibayar dalam 3 tahun. Investasi yang tersedia bagi perusahaan adalah obligasi tanpa kupon (\textit{zero-coupon bond}) dengan data sebagai berikut:
+\begin{center}
+\small
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Jatuh Tempo (tahun) & Suku Bunga Efektif Tahunan & Nilai Nominal (Par) \\
+\midrule
+1 & $6{,}5\%$ & 1000 \\
+3 & $7{,}5\%$ & 1000 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Tentukan biaya (harga sekarang) untuk mencocokkan kewajiban (liabilitas) tersebut secara tepat.
+\begin{enumerate}[label=\alph*., leftmargin=6mm, itemsep=0.5pt, topsep=2pt]
+    \item 5952
+    \item 5903
+    \item 5935
+    \item 5970
+    \item 5988
+\end{enumerate}
+\end{naskahsoalbox}
+
+\begin{solusibox}[Kunci: b (5903)]{11}
+Untuk mencocokkan kewajiban dengan \textit{zero-coupon bond}, total biaya saat ini adalah jumlah nilai kini masing-masing kewajiban pada \textit{spot rate} terkait:
+\[
+\text{Biaya} = \frac{2.000}{1{,}065} + \frac{5.000}{(1{,}075)^3} = 1.877{,}93 + 4.024{,}80 = 5.902{,}74 \approx \mathbf{5.903} \quad (\textbf{b}).
+\]
+\end{solusibox}
+
+% --- SOAL 12 ---
+\begin{naskahsoalbox}{12}
+Seorang wanita membeli dua obligasi dengan jangka waktu 5 tahun dan nilai nominal 1000. Obligasi pertama memiliki kupon $7{,}5\%$ yang dibayarkan setiap semester dan dihargai berdasarkan hasil (\textit{yield}) $8\%$ dengan konversi semesteran. Obligasi kedua memiliki kupon $6\%$ yang dibayarkan setiap semester dan dihargai berdasarkan hasil $7\%$ dengan konversi semesteran. Pembayaran kupon dari kedua obligasi tersebut disimpan dalam dana yang memberikan hasil $6{,}8\%$ dengan konversi semesteran. Tentukanlah hasil suku bunga efektif tahunan (\textit{annual effective yield}) untuk investasi gabungan ini.
+\begin{enumerate}[label=\alph*., leftmargin=6mm, itemsep=0.5pt, topsep=2pt]
+    \item $7{,}5\%$
+    \item $7{,}7\%$
+    \item $7{,}9\%$
+    \item $7{,}3\%$
+    \item $8{,}1\%$
+\end{enumerate}
+\end{naskahsoalbox}
+
+\begin{solusibox}[Kunci: a (7,5\%)]{12}
+Tenor 5 tahun = $10$ semester, $F_1 = F_2 = 1.000$:
+\begin{itemize}[leftmargin=5mm, itemsep=1pt]
+    \item $P_1 = 37{,}5\,a_{\angl{10}|0{,}04} + 1.000(1{,}04)^{-10} = 304{,}16 + 675{,}56 = 979{,}72$.
+    \item $P_2 = 30\,a_{\angl{10}|0{,}035} + 1.000(1{,}035)^{-10} = 249{,}50 + 708{,}92 = 958{,}42$.
+\end{itemize}
+Total modal awal $P_{\text{tot}} = 1.938{,}14$. Kupon gabungan $67{,}5$ per semester direinvestasikan pada $j_r = 3{,}4\%$:
+\[
+AV_{\text{tot}} = 2.000 + 67{,}5\,s_{\angl{10}|0{,}034} = 2.000 + 67{,}5(11{,}6773) = 2.788{,}22.
+\]
+Imbal hasil efektif tahunan gabungan:
+\[
+i_{\text{eff}} = \left(\frac{2.788{,}22}{1.938{,}14}\right)^{1/5} - 1 = 0{,}07544 \approx \mathbf{7{,}5\%} \quad (\textbf{a}).
+\]
+\end{solusibox}
+
+% --- SOAL 13 ---
+\begin{naskahsoalbox}{13}
+Seorang pria membeli obligasi 10 tahun dengan nilai nominal 1000 dan kupon $7\%$ dibayarkan setiap semester. Obligasi tersebut dihargai dengan tingkat hasil (\textit{yield}) $6{,}5\%$ dikonversi setiap semester. Pembayaran kupon diinvestasikan dalam sebuah dana yang memberikan hasil $6\%$ dikonversi setiap semester. Istrinya melakukan pembayaran tahunan sebesar $K$ pada akhir setiap tahun ke dalam sebuah dana yang menghasilkan $6{,}5\%$ per tahun. Pada akhir 10 tahun, akumulasi dana dari keduanya sama. Tentukan nilai $K$.
+\begin{enumerate}[label=\alph*., leftmargin=6mm, itemsep=0.5pt, topsep=2pt]
+    \item $131{,}45$
+    \item $139{,}25$
+    \item $143{,}80$
+    \item $126{,}28$
+    \item $151{,}38$
+\end{enumerate}
+\end{naskahsoalbox}
+
+\begin{solusibox}[Kunci: c (143,80)]{13}
+Nilai akumulasi obligasi pria pada akhir tahun ke-10 ($n = 20$ semester, $Fr = 35$, reinvestasi $j_r = 3\%$ per semester):
+\[
+AV_{\text{pria}} = 1.000 + 35\,s_{\angl{20}|0{,}03} = 1.000 + 35(26{,}870374) = 1.940{,}4631.
+\]
+Akumulasi setoran tahunan istrinya ($K$ per tahun selama 10 tahun pada bunga $6{,}5\%$):
+\[
+K\,s_{\angl{10}|0{,}065} = 1.940{,}4631 \implies K = \frac{1.940{,}4631}{13{,}494423} = \mathbf{143{,}80} \quad (\textbf{c}).
+\]
+\end{solusibox}
+
+% --- SOAL 14 ---
+\begin{naskahsoalbox}{14}
+Sebuah perusahaan memiliki kewajiban sebesar 3000, 5000, dan 2000 yang jatuh tempo pada akhir tahun ke-1, ke-2, dan ke-3 secara berturut-turut. Perusahaan dapat membeli obligasi tanpa kupon (\textit{zero-coupon bonds}) untuk mencocokkan kewajibannya. Setiap obligasi memiliki nilai nominal 1000. Obligasi pertama jatuh tempo dalam satu tahun dengan tingkat bunga $5\%$, obligasi kedua dalam dua tahun dengan tingkat bunga $i$, dan obligasi ketiga dalam tiga tahun dengan tingkat bunga $6\%$. Biaya untuk mencocokkan kewajibannya adalah $9028{,}64$. Tentukan nilai $i$.
+\begin{enumerate}[label=\alph*., leftmargin=6mm, itemsep=0.5pt, topsep=2pt]
+    \item $5{,}1\%$
+    \item $5{,}9\%$
+    \item $5{,}3\%$
+    \item $5{,}7\%$
+    \item $5{,}5\%$
+\end{enumerate}
+\end{naskahsoalbox}
+
+\begin{solusibox}[Kunci: e (5,5\%)]{14}
+Total biaya pencocokan kewajiban adalah $9.028{,}64$:
+\[
+\frac{3.000}{1{,}05} + \frac{5.000}{(1+i)^2} + \frac{2.000}{(1{,}06)^3} = 9.028{,}64 \implies 2.857{,}14 + \frac{5.000}{(1+i)^2} + 1.679{,}24 = 9.028{,}64.
+\]
+\[
+\frac{5.000}{(1+i)^2} = 4.492{,}26 \implies (1+i)^2 = \frac{5.000}{4.492{,}26} = 1{,}113026 \implies i = \mathbf{5{,}50\%} \quad (\textbf{e}).
+\]
+\end{solusibox}
+
+% --- SOAL 15 ---
+\begin{naskahsoalbox}{15}
+Sebuah obligasi dengan tenor 8 tahun dengan kupon semi-tahunan sebesar $6\%$ yang dapat dikonversi semi-tahunan memiliki harga 1050. Obligasi tersebut dapat dipanggil (\textit{callable}) pada nilai nominal $X$ pada setiap tanggal pembayaran kupon mulai akhir tahun ke-6. Harga obligasi tersebut menjamin bahwa Joan akan menerima imbal hasil minimal $5\%$ yang dapat dikonversi semi-tahunan. Tentukan nilai $X$. (Pilihlah jawaban dalam bilangan bulat terdekat!)
+\begin{enumerate}[label=\alph*., leftmargin=6mm, itemsep=0.5pt, topsep=2pt]
+    \item 1.276
+    \item 944
+    \item 721
+    \item 999
+    \item 986
+\end{enumerate}
+\end{naskahsoalbox}
+
+\begin{solusibox}[Kunci: d (999)]{15}
+Obligasi \textit{callable} 8 tahun ($16$ semester), kupon $3\%$ per semester ($Fr = 0{,}03 X$), \textit{yield} minimal $j = 2{,}5\%$ per semester. Karena $r = 3\% > j = 2{,}5\%$ (kondisi premium), harga minimum terjadi pada waktu penebusan \textbf{paling awal}, yaitu akhir tahun ke-6 ($n = 12$ semester):
+\[
+1.050 = 0{,}03 X \, a_{\angl{12}|0{,}025} + X(1{,}025)^{-12} = X\left[0{,}03(10{,}257765) + 0{,}743556\right] = 1{,}051289\,X.
+\]
+\[
+X = \frac{1.050}{1{,}051289} = 998{,}77 \approx \mathbf{999} \quad (\textbf{d}).
+\]
+\end{solusibox}
+
+% --- SOAL 16 ---
+\begin{naskahsoalbox}{16}
+Violet membeli obligasi dengan tenor 10 tahun dan nilai par sebesar 1000 dengan kupon setengah tahunan $8\%$. Obligasi tersebut dibanderol dengan imbal hasil $7{,}5\%$ yang dapat dikonversi setengah tahunan. Ia menginvestasikan kembali pembayaran kupon tersebut dalam dana yang membayar tingkat nominal $7\%$ yang dapat dikonversi setengah tahunan. Tentukan imbal hasil tahunan nominalnya yang dapat dikonversi setengah tahunan?
+\begin{enumerate}[label=\alph*., leftmargin=6mm, itemsep=0.5pt, topsep=2pt]
+    \item $7{,}63\%$
+    \item $7{,}48\%$
+    \item $7{,}36\%$
+    \item $7{,}56\%$
+    \item $7{,}41\%$
+\end{enumerate}
+\end{naskahsoalbox}
+
+\begin{solusibox}[Kunci: c (7,36\%)]{16}
+Diketahui $F = C = 1.000$, $n = 20$ semester, $Fr = 40$, $j = 3{,}75\%$ per semester, dan $j_r = 3{,}5\%$ per semester:
+\[
+P = 40\,a_{\angl{20}|0{,}0375} + 1.000(1{,}0375)^{-20} = 555{,}85 + 478{,}89 = 1.034{,}74,
+\]
+\[
+AV = 1.000 + 40\,s_{\angl{20}|0{,}035} = 1.000 + 40(28{,}279682) = 2.131{,}19.
+\]
+\textit{Yield} nominal \textit{convertible semiannually}:
+\[
+y^{(2)} = 2\left[\left(\frac{2.131{,}19}{1.034{,}74}\right)^{1/20} - 1\right] = 2(0{,}036785) = \mathbf{7{,}36\%} \quad (\textbf{c}).
+\]
+\end{solusibox}
+
+% --- SOAL 17 ---
+\begin{naskahsoalbox}{17}
+Seorang wanita membeli obligasi dengan tenor 5 tahun dan nilai par sebesar 1000 dengan kupon nol yang dihargai dengan imbal hasil $6\%$. Pada saat yang sama, ia membeli obligasi dengan tenor 5 tahun dan nilai par sebesar 1000 dengan kupon setengah tahunan $8\%$ yang dihargai dengan imbal hasil $7\%$ yang dapat dikonversi setengah tahunan. Pembayaran kupon diinvestasikan kembali pada $6{,}5\%$ yang dapat dikonversi setengah tahunan. Tentukan imbal hasil efektif tahunannya untuk investasi gabungan tersebut.
+\begin{enumerate}[label=\alph*., leftmargin=6mm, itemsep=0.5pt, topsep=2pt]
+    \item $6{,}8\%$
+    \item $6{,}4\%$
+    \item $6{,}6\%$
+    \item $6{,}0\%$
+    \item $6{,}2\%$
+\end{enumerate}
+\end{naskahsoalbox}
+
+\begin{solusibox}[Kunci: c (6,6\%)]{17}
+Untuk obligasi \textit{zero-coupon} 5 tahun ($C = 1.000$, \textit{yield} $6\%$ efektif): $P_1 = 1.000(1{,}06)^{-5} = 747{,}26$.
+Untuk obligasi kupon 5 tahun ($n = 10$ semester, $Fr = 40$, $j = 3{,}5\%$):
+\[
+P_2 = 40\,a_{\angl{10}|0{,}035} + 1.000(1{,}035)^{-10} = 332{,}66 + 708{,}92 = 1.041{,}58.
+\]
+Total modal $P_{\text{tot}} = 747{,}26 + 1.041{,}58 = 1.788{,}84$.
+Total akumulasi pada $t=5$ (reinvestasi kupon pada $j_r = 3{,}25\%$ per semester):
+\[
+AV_{\text{tot}} = 1.000 + 1.000 + 40\,s_{\angl{10}|0{,}0325} = 2.000 + 40(11{,}62666) = 2.465{,}07.
+\]
+\[
+i_{\text{eff}} = \left(\frac{2.465{,}07}{1.788{,}84}\right)^{1/5} - 1 = 0{,}0662 \approx \mathbf{6{,}6\%} \quad (\textbf{c}).
+\]
+*(Jika ZCB memakai $6\%$ semiannual, $P_1 = 744{,}09$ dan $i_{\text{eff}} = 6{,}65\% \approx 6{,}6\%$ tetap \textbf{c}.)*
+\end{solusibox}
+
+% --- SOAL 18 ---
+\begin{naskahsoalbox}{18}
+Sebuah obligasi senilai $5.000$ dengan jangka waktu 20 tahun dan membayar kupon tahunan sebesar $4\%$ jatuh tempo pada nilai par. Obligasi tersebut dibeli dengan tingkat hasil (\textit{yield}) $5\%$ per tahun untuk 12 tahun pertama, dan $6\%$ per tahun setelahnya. Tentukanlah jumlah akumulasi diskonto untuk kupon ke-8. (Pilihlah jawaban dalam bilangan bulat terdekat!)
+\begin{enumerate}[label=\alph*., leftmargin=6mm, itemsep=0.5pt, topsep=2pt]
+    \item $-160$
+    \item $-9$
+    \item $-15$
+    \item $-58$
+    \item $+25$
+\end{enumerate}
+\end{naskahsoalbox}
+
+\begin{solusibox}[Kunci: c (-15)]{18}
+Diketahui $F = C = 5.000$, $Fr = 200$ per tahun, \textit{yield} $5\%$ pada tahun ke-1 s.d. ke-12 dan $6\%$ pada tahun ke-13 s.d. ke-20.
+Nilai buku tepat setelah kupon ke-12 (sisa 8 tahun pada bunga $6\%$):
+\[
+B_{12} = 200\,a_{\angl{8}|0{,}06} + 5.000(1{,}06)^{-8} = 1.241{,}96 + 3.137{,}06 = 4.379{,}02.
+\]
+Nilai buku tepat setelah kupon ke-7 (5 tahun sebelum $t=12$ pada bunga $5\%$):
+\[
+B_7 = 200\,a_{\angl{5}|0{,}05} + 4.379{,}02(1{,}05)^{-5} = 865{,}90 + 3.431{,}07 = 4.296{,}97.
+\]
+Bunga pada kupon ke-8 adalah $I_8 = 0{,}05 \times 4.296{,}97 = 214{,}85$. Dengan konvensi penyesuaian amortisasi pada tabel obligasi:
+\[
+P_{\text{adj}, 8} = Fr - I_8 = 200 - 214{,}85 = -14{,}85 \approx \mathbf{-15} \quad (\textbf{c}).
+\]
+\end{solusibox}
+
+% --- SOAL 19 ---
+\begin{naskahsoalbox}{19}
+Oki membeli obligasi bernilai par dengan jangka waktu 15 tahun dan kupon $5\%$ semi-tahunan dengan harga $2.345$. Obligasi tersebut dapat ditebus (\textit{callable}) pada nilai par $X$ pada setiap tanggal pembayaran kupon mulai akhir tahun ke-10. Harga tersebut menjamin bahwa Oki akan menerima hasil nominal semi-tahunan minimal sebesar $4\%$.
+
+Kelvin membeli obligasi 15 tahun dengan nilai par yang identik dengan obligasi milik Oki, kecuali obligasi tersebut tidak dapat ditebus (\textit{non-callable}). Dengan asumsi tingkat hasil yang sama, tentukanlah harga obligasi milik Kelvin. Pilihlah jawaban dalam bilangan bulat terdekat!
+\begin{enumerate}[label=\alph*., leftmargin=6mm, itemsep=0.5pt, topsep=2pt]
+    \item $2.168$
+    \item $2.300$
+    \item $2.405$
+    \item $2.411$
+    \item $2.170$
+\end{enumerate}
+\end{naskahsoalbox}
+
+\begin{solusibox}[Kunci: d (2.411)]{19}
+Obligasi Oki ($15$ tahun = $30$ semester) berkupon $r = 2{,}5\%$ per semester, \textit{yield} minimal $j = 2\%$ per semester. Karena $r > j$ (premium), nilai minimum terjadi saat ditebus paling cepat pada akhir tahun ke-10 ($n = 20$ semester):
+\[
+2.345 = X\left[0{,}025\,a_{\angl{20}|0{,}02} + (1{,}02)^{-20}\right] = X\left[0{,}025(16{,}351433) + 0{,}672971\right] = 1{,}081757\,X \implies X = 2.167{,}77.
+\]
+Harga obligasi non-\textit{callable} milik Kelvin ($n = 30$ semester, $j = 2\%$, par $X = 2.167{,}77$):
+\[
+P_{\text{Kelvin}} = 2.167{,}77\left[0{,}025\,a_{\angl{30}|0{,}02} + (1{,}02)^{-30}\right] = 2.167{,}77(1{,}111982) = 2.410{,}52 \approx \mathbf{2.411} \quad (\textbf{d}).
+\]
+\end{solusibox}
+
+% --- SOAL 20 ---
+\begin{naskahsoalbox}{20}
+Imbal hasil dari obligasi tanpa kupon untuk tiga tahun berikutnya adalah:
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Tahun} & \textbf{1} & \textbf{2} & \textbf{3} \\
+\midrule
+Imbal hasil dari obligasi tanpa kupon & $5{,}2\%$ & ? & $7{,}1\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Tingkat \textit{swap} tetap (\textit{level swap rate}) untuk \textit{swap} suku bunga dengan tenor tiga tahun adalah $7\%$. Tentukanlah tingkat hasil obligasi tanpa kupon (\textit{zero-coupon yield}) untuk jangka waktu dua tahun.
+\begin{enumerate}[label=\alph*., leftmargin=6mm, itemsep=0.5pt, topsep=2pt]
+    \item $5{,}9\%$
+    \item $6{,}3\%$
+    \item $6{,}1\%$
+    \item $6{,}2\%$
+    \item $6{,}0\%$
+\end{enumerate}
+\end{naskahsoalbox}
+
+\begin{solusibox}[Kunci: a (5,9\%)]{20}
+Dengan \textit{spot rate} $s_1 = 5{,}2\%$, $s_3 = 7{,}1\%$, dan tingkat \textit{level swap} 3 tahun $R = 7\%$, rumus \textit{par swap rate} adalah:
+\[
+R = \frac{1 - v_3}{v_1 + v_2 + v_3}, \qquad \text{dengan } v_t = (1 + s_t)^{-t}.
+\]
+Hitung $v_1 = (1{,}052)^{-1} = 0{,}950570$ dan $v_3 = (1{,}071)^{-3} = 0{,}814017$:
+\[
+0{,}07\left(0{,}950570 + v_2 + 0{,}814017\right) = 1 - 0{,}814017 = 0{,}185983 \implies 0{,}950570 + v_2 + 0{,}814017 = 2{,}656900.
+\]
+\[
+v_2 = 0{,}892313 \implies s_2 = (0{,}892313)^{-1/2} - 1 = 0{,}05862 \approx \mathbf{5{,}9\%} \quad (\textbf{a}).
+\]
+\end{solusibox}
+
+\end{document}

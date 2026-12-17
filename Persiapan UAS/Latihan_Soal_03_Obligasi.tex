@@ -1,0 +1,355 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{geometry}
+\usepackage{tcolorbox}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usepackage{xcolor}
+
+\geometry{
+    top=1.8cm,
+    bottom=1.8cm,
+    left=1.6cm,
+    right=1.6cm
+}
+
+\tcbuselibrary{skins,breakable}
+
+\definecolor{primaryblue}{RGB}{20, 60, 110}
+\definecolor{secondaryblue}{RGB}{41, 128, 185}
+\definecolor{boxbg}{RGB}{248, 250, 254}
+\definecolor{darkgreen}{RGB}{22, 115, 60}
+\definecolor{greenbg}{RGB}{244, 251, 246}
+\definecolor{darkamber}{RGB}{185, 105, 10}
+\definecolor{amberbg}{RGB}{254, 251, 243}
+\definecolor{darkred}{RGB}{165, 35, 35}
+\definecolor{redbg}{RGB}{254, 246, 246}
+
+\newcommand{\angl}[1]{\overline{#1|}}
+
+\newtcolorbox{naskahsoalbox}[2][]{
+    enhanced,
+    breakable,
+    colback=boxbg,
+    colframe=primaryblue,
+    fonttitle=\bfseries\sffamily\small,
+    title={SOAL #2 \hfill \normalfont\sffamily\footnotesize #1},
+    boxrule=0.8pt,
+    titlerule=0pt,
+    coltitle=white,
+    colbacktitle=primaryblue,
+    arc=1.5mm,
+    left=3.5mm,
+    right=3.5mm,
+    top=2.5mm,
+    bottom=2.5mm,
+    before skip=3mm,
+    after skip=3mm
+}
+
+\newtcolorbox{solusibox}[1][]{
+    enhanced,
+    breakable,
+    colback=greenbg,
+    colframe=darkgreen,
+    fonttitle=\bfseries\sffamily\small,
+    title={PEMBAHASAN LENGKAP: SOAL #1},
+    boxrule=0.8pt,
+    titlerule=0pt,
+    coltitle=white,
+    colbacktitle=darkgreen,
+    arc=1.5mm,
+    left=3.5mm,
+    right=3.5mm,
+    top=2.5mm,
+    bottom=2.5mm,
+    before skip=3mm,
+    after skip=3.5mm
+}
+
+\newtcolorbox{konsepbox}[1][]{
+    enhanced,
+    breakable,
+    colback=amberbg,
+    colframe=darkamber,
+    fonttitle=\bfseries\sffamily\small,
+    title={KONSEP KUNCI \& STRATEGI: #1},
+    boxrule=0.7pt,
+    titlerule=0pt,
+    coltitle=white,
+    colbacktitle=darkamber,
+    arc=1.5mm,
+    left=3mm,
+    right=3mm,
+    top=2mm,
+    bottom=2mm,
+    before skip=2mm,
+    after skip=2mm
+}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primaryblue,
+    urlcolor=secondaryblue,
+    pdftitle={AK2161 - Latihan Soal UAS Topik 3: Obligasi},
+    pdfauthor={Persiapan UAS AK2161}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ==================== HEADER UTAMA ====================
+\begin{tcolorbox}[
+    enhanced,
+    colback=primaryblue,
+    colframe=primaryblue,
+    arc=2mm,
+    left=4mm,right=4mm,top=3.5mm,bottom=3.5mm,
+    boxrule=0pt
+]
+\begin{center}
+    {\fontsize{14}{17}\selectfont\bfseries\color{white} PERSIAPAN UAS AK2161 TEORI SUKU BUNGA}\\[1.2mm]
+    {\fontsize{12.5}{15}\selectfont\bfseries\color{amberbg} TOPIK 3: OBLIGASI (FOKUS POLA UAS)}\\[1.2mm]
+    {\fontsize{9.5}{12}\selectfont\color{white} Cakupan: Bab 12--14 \& SAP Mg 12--13 (Harga, Amortisasi, Valuasi Antar Kupon, Callable/Putable, \& Serial Bonds)}
+\end{center}
+\end{tcolorbox}
+
+\begin{konsepbox}[Peta Soal Obligasi pada UAS AK2161 (2020--2025)]
+Materi Obligasi selalu hadir sebanyak \textbf{2--3 soal di setiap UAS} dengan pola yang sangat khas:
+\begin{itemize}[leftmargin=5mm, itemsep=1pt, topsep=2pt]
+    \item \textbf{Valuasi Antar Tanggal Kupon (Teoritis \& Semi-Teoritis):} Muncul hampir di setiap tahun (UAS 2020/2021, 2022/2023, 2023/2024, 2024/2025).
+    \item \textbf{Amortisasi Diskon/Premium \& Porsi Pokok:} Menentukan jadwal amortisasi 2 tahun pertama (UAS 2022/2023, 2025/2026) atau porsi pokok kupon ke-$t$ (UAS 2024/2025).
+    \item \textbf{Kupon Bertahap \& Sensitivitas Yield:} Kupon berbeda per blok tahun (UAS 2025/2026) serta dampak perubahan \textit{yield} terhadap harga (UAS 2024/2025).
+    \item \textbf{Callable/Putable \& Serial Bonds:} Penentuan harga teraman (\textit{yield to worst}) dengan \textit{call premium} bertingkat (UAS 2020/2021, 2023/2024) dan rumus Makeham.
+\end{itemize}
+\end{konsepbox}
+
+\section*{BAGIAN I: KUMPULAN SOAL LATIHAN}
+
+% --- SOAL 1 ---
+\begin{naskahsoalbox}[Pola UAS 2022/2023 \& 2025/2026: Harga, Diskon \& Jadwal Amortisasi $\vert$ Mudah--Sedang]{1}
+Sebuah obligasi memiliki nilai par Rp10.000.000, kupon $6\%$ per tahun dibayar tahunan, jatuh tempo 5 tahun, dan dibeli untuk menghasilkan \textit{yield} efektif $8\%$ per tahun. Tentukan:
+\begin{enumerate}[label=(\alph*), leftmargin=6mm, itemsep=1pt]
+    \item Harga obligasi ($P$).
+    \item Besar diskon obligasi serta jelaskan apakah obligasi mengalami \textit{writing up} atau \textit{writing down}.
+    \item Jadwal amortisasi diskon untuk 2 tahun pertama.
+\end{enumerate}
+\end{naskahsoalbox}
+
+% --- SOAL 2 ---
+\begin{naskahsoalbox}[Pola UAS 2024/2025: Porsi Pokok Kupon ke-$t$ $\vert$ Sedang]{2}
+Sebuah obligasi 12 tahun dengan nilai par Rp10.000.000 memiliki tingkat kupon tahunan $8\%$ (dibayarkan setiap akhir tahun). Obligasi ini dibeli dengan tingkat imbal hasil efektif $5\%$ per tahun.
+\begin{enumerate}[label=(\alph*), leftmargin=6mm, itemsep=1pt]
+    \item Tentukan porsi pokok (penyesuaian nilai buku) dan porsi bunga pada pembayaran kupon ke-9.
+    \item Tentukan nilai buku ($B_9$) obligasi tepat setelah pembayaran kupon ke-9.
+\end{enumerate}
+\end{naskahsoalbox}
+
+% --- SOAL 3 ---
+\begin{naskahsoalbox}[Pola UAS 2024/2025: Dampak Penurunan Yield terhadap Harga $\vert$ Sedang]{3}
+Diketahui harga semula dari sebuah obligasi 10 tahun dengan nilai par \$1.000 dan tingkat kupon $6\%$ yang dibayarkan semesteran adalah \$1.030. Jika tingkat imbal hasil nominal (\textit{yield rate}) dari obligasi tersebut turun $0{,}5\%$ dari semula, bagaimanakah dampak terhadap harga obligasi tersebut? (Hitung \textit{yield} awal, harga baru, selisih harga, dan persentase perubahannya).
+\end{naskahsoalbox}
+
+% --- SOAL 4 ---
+\begin{naskahsoalbox}[Pola UAS 2025/2026: Obligasi Kupon Bertahap $\vert$ Sedang]{4}
+Sebuah obligasi memiliki nilai par \$1.000, jatuh tempo 12 tahun, dan \textit{yield} efektif $6\%$ per tahun, dengan kupon tahunan sebagai berikut:
+\begin{itemize}[leftmargin=5mm, itemsep=1pt]
+    \item $4\%$ untuk 4 tahun pertama (tahun ke-1 s.d. ke-4),
+    \item $6\%$ untuk 4 tahun berikutnya (tahun ke-5 s.d. ke-8),
+    \item $8\%$ untuk 4 tahun terakhir (tahun ke-9 s.d. ke-12).
+\end{itemize}
+Tentukan:
+\begin{enumerate}[label=(\alph*), leftmargin=6mm, itemsep=1pt]
+    \item Harga obligasi saat awal penerbitan ($t = 0$).
+    \item Harga (nilai buku) obligasi tepat setelah pembayaran kupon ke-3 ($t = 3$).
+\end{enumerate}
+\end{naskahsoalbox}
+
+% --- SOAL 5 ---
+\begin{naskahsoalbox}[Pola UAS 2020--2025: Valuasi di Antara Dua Kupon $\vert$ Sedang]{5}
+Diketahui suatu obligasi dengan nilai par \$10.000 dan waktu penebusan (\textit{redemption}) pada nilai par di akhir tahun ke-2. Obligasi ini memiliki tingkat kupon $8\%$ \textit{convertible semiannually} dan \textit{yield rate} $6\%$ \textit{convertible semiannually}. Saat $5$ bulan setelah diterbitkan, tentukan \textit{flat price}, \textit{accrued coupon}, dan \textit{market price} menggunakan:
+\begin{enumerate}[label=(\alph*), leftmargin=6mm, itemsep=1pt]
+    \item Metode \textbf{teoritis}.
+    \item Metode \textbf{semi-teoritis} dan metode \textbf{praktis}.
+\end{enumerate}
+\end{naskahsoalbox}
+
+% --- SOAL 6 ---
+\begin{naskahsoalbox}[Pola UAS 2020/2021 \& 2023/2024: Callable Bond Bertingkat $\vert$ Sedang--Sulit]{6}
+Sebuah obligasi \textit{callable} 10 tahun bernilai par \$1.500 dengan kupon $8\%$ \textit{convertible semiannually} dapat ditebus pada nilai par jika dimiliki hingga jatuh tempo. Penerbit dapat menebus obligasi pada akhir tahun ke-4 dan ke-5 dengan \textit{call premium} \$75, tahun ke-6 dan ke-7 dengan \textit{call premium} \$50, tahun ke-8 dan ke-9 dengan \textit{call premium} \$4, serta tahun ke-10 pada nilai par. Apabila \textit{yield rate} yang diinginkan investor adalah $7\%$ \textit{convertible semiannually}, tentukan harga obligasi yang menjamin investor memperoleh paling sedikit \textit{yield} tersebut.
+\end{naskahsoalbox}
+
+% --- SOAL 7 ---
+\begin{naskahsoalbox}[Pola UAS 2020/2021: Putable Bond $\vert$ Sedang]{7}
+Suatu obligasi berjangka 8 tahun bernilai par \$544 dengan kupon nominal $11\%$ dibayar 2 kali setahun, memiliki nilai penebusan saat jatuh tempo \$581. Obligasi ini bersifat \textit{putable} setiap saat (pada tanggal kupon) mulai 5 tahun dari tanggal diterbitkan dengan nilai penebusan yang sama (\$581). Bila \textit{yield rate} nominal adalah $12\%$ \textit{convertible semiannually}, tentukan harga obligasi yang adil bagi investor.
+\end{naskahsoalbox}
+
+% --- SOAL 8 ---
+\begin{naskahsoalbox}[SAP Mg 13: Serial Bonds (Rumus Makeham) $\vert$ Sedang]{8}
+Suatu seri obligasi (\textit{serial bonds}) senilai total \$100.000 terdiri dari 10 lembar obligasi masing-masing bernilai par \$10.000 yang jatuh tempo berturut-turut setiap akhir tahun dari tahun ke-1 hingga tahun ke-10 (ditebus pada nilai par). Kupon tahunan adalah $7\%$ dan \textit{yield} efektif yang diinginkan investor adalah $5\%$ per tahun. Gunakan \textbf{rumus Makeham} untuk menentukan harga total seri obligasi tersebut.
+\end{naskahsoalbox}
+
+\newpage
+\section*{BAGIAN II: PEMBAHASAN LENGKAP}
+
+% --- SOLUSI 1 ---
+\begin{solusibox}[1 (Harga, Diskon \& Jadwal Amortisasi)]
+Diketahui $F = C = 10$ juta, kupon $Fr = 10 \times 6\% = 0{,}6$ juta, $n = 5$, $i = 8\%$.
+
+\textbf{(a) Harga obligasi ($P$):}
+\[
+P = 0{,}6 \cdot a_{\angl{5}|0{,}08} + 10 \cdot (1{,}08)^{-5} = 0{,}6(3{,}992710) + 10(0{,}680583) = 2{,}395626 + 6{,}805832 = \mathbf{Rp9{,}2015 \text{ juta}}.
+\]
+
+\textbf{(b) Besar diskon:}
+\[
+\text{Diskon} = C - P = 10 - 9{,}201458 = \mathbf{Rp0{,}7985 \text{ juta}} \text{ (Rp798.542)}.
+\]
+Karena $P < C$ ($r = 6\% < i = 8\%$), obligasi dibeli pada harga diskon dan mengalami \textbf{\textit{writing up}} (nilai buku naik menuju Rp10 juta saat jatuh tempo).
+
+\textbf{(c) Jadwal amortisasi diskon 2 tahun pertama (dalam juta rupiah):}
+\begin{center}
+\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Tahun ($t$) & Kupon ($Fr$) & Bunga ($I_t = 0{,}08 B_{t-1}$) & Penyesuaian ($P_{\text{adj},t} = Fr - I_t$) & Nilai Buku ($B_t = B_{t-1} - P_{\text{adj},t}$) \\
+\midrule
+0 & --- & --- & --- & $9{,}2015$ \\
+1 & $0{,}6000$ & $0{,}7361$ & $-0{,}1361$ & $9{,}3376$ \\
+2 & $0{,}6000$ & $0{,}7470$ & $-0{,}1470$ & $9{,}4846$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+(Catatan: nilai akumulasi diskon yang ditambahkan ke nilai buku adalah $|P_{\text{adj},1}| = 0{,}1361$ juta dan $|P_{\text{adj},2}| = 0{,}1470$ juta.)
+\end{solusibox}
+
+% --- SOLUSI 2 ---
+\begin{solusibox}[2 (Porsi Pokok Kupon ke-9)]
+Diketahui $F = C = 10$ juta, $Fr = 0{,}8$ juta, $n = 12$, $i = 5\%$.
+Karena $r = 8\% > i = 5\%$, obligasi ini adalah obligasi \textbf{premium}.
+
+\textbf{(a) Porsi pokok (amortisasi premium) dan bunga pada kupon ke-9 ($t=9$):}
+\[
+P_{\text{adj}, 9} = (Fr - C i) \, v^{n - t + 1} = (0{,}8 - 10 \times 0{,}05)(1{,}05)^{-(12 - 9 + 1)} = 0{,}3 \times (1{,}05)^{-4} = \mathbf{Rp0{,}2468 \text{ juta}}.
+\]
+Porsi bunga pada kupon ke-9:
+\[
+I_9 = Fr - P_{\text{adj}, 9} = 0{,}8 - 0{,}246811 = \mathbf{Rp0{,}5532 \text{ juta}}.
+\]
+
+\textbf{(b) Nilai buku tepat setelah kupon ke-9 ($B_9$, sisa 3 periode):}
+\[
+B_9 = C + (Fr - Ci)\,a_{\angl{3}|0{,}05} = 10 + 0{,}3(2{,}723248) = \mathbf{Rp10{,}8170 \text{ juta}}.
+\]
+\end{solusibox}
+
+% --- SOLUSI 3 ---
+\begin{solusibox}[3 (Sensitivitas Harga terhadap Perubahan Yield)]
+Diketahui $F = C = 1.000$, $n = 20$ semester, kupon per semester $Fr = 1.000 \times 3\% = \$30$, dan $P_0 = \$1.030$.
+
+\textbf{Langkah 1: Mencari \textit{yield} semula ($j_{\text{lama}}$ per semester):}
+Persamaan harga: $30\,a_{\angl{20}|j} + 1.000(1+j)^{-20} = 1.030$.
+Dengan interpolasi atau kalkulator finansial, diperoleh:
+\[
+j_{\text{lama}} \approx 0{,}028020 \text{ per semester} \implies y_{\text{lama}}^{(2)} = 2 j_{\text{lama}} \approx \mathbf{5{,}6041\%}.
+\]
+
+\textbf{Langkah 2: Menghitung harga baru jika \textit{yield} nominal turun $0{,}5\%$:}
+\textit{Yield} nominal baru $y_{\text{baru}}^{(2)} = 5{,}6041\% - 0{,}5\% = 5{,}1041\%$, sehingga $j_{\text{baru}} = \frac{5{,}1041\%}{2} = 0{,}025520$.
+\[
+P_{\text{baru}} = 30\,a_{\angl{20}|0{,}025520} + 1.000(1{,}025520)^{-20} = 30(15{,}5095) + 1.000(0{,}604208) = \mathbf{\$1.069{,}49}.
+\]
+
+\textbf{Kesimpulan Dampak:} Harga obligasi \textbf{naik} sebesar $\$1.069{,}49 - \$1.030 = \mathbf{+\$39{,}49}$ atau meningkat sekitar $\mathbf{3{,}83\%}$.
+\end{solusibox}
+
+% --- SOLUSI 4 ---
+\begin{solusibox}[4 (Obligasi Kupon Bertahap)]
+Diketahui $F = C = 1.000$, $i = 6\%$, $v = 1/1{,}06$, kupon $40$ ($t=1..4$), $60$ ($t=5..8$), dan $80$ ($t=9..12$).
+
+\textbf{(a) Harga saat penerbitan ($t = 0$):}
+\[
+P_0 = 40\,a_{\angl{4}|0{,}06} + 60\,v^4 a_{\angl{4}|0{,}06} + 80\,v^8 a_{\angl{4}|0{,}06} + 1.000\,v^{12}.
+\]
+Dengan $a_{\angl{4}|0{,}06} = 3{,}465106$, $v^4 = 0{,}792094$, $v^8 = 0{,}627412$, $v^{12} = 0{,}496969$:
+\[
+P_0 = 40(3{,}465106) + 60(0{,}792094)(3{,}465106) + 80(0{,}627412)(3{,}465106) + 496{,}969 = \mathbf{\$974{,}18}.
+\]
+
+\textbf{(b) Harga tepat setelah kupon ke-3 ($t = 3$, metode prospektif):}
+Sisa arus kas: $40$ di $t=4$ (1 thn lagi), $60$ di $t=5..8$ (2 s.d. 5 thn lagi), $80$ di $t=9..12$ (6 s.d. 9 thn lagi), dan $1.000$ di $t=12$ (9 thn lagi):
+\[
+B_3 = 40v + 60v\,a_{\angl{4}|0{,}06} + 80v^5 a_{\angl{4}|0{,}06} + 1.000v^9 = 37{,}7358 + 196{,}1381 + 207{,}1495 + 591{,}8985 = \mathbf{\$1.032{,}92}.
+\]
+\end{solusibox}
+
+% --- SOLUSI 5 ---
+\begin{solusibox}[5 (Valuasi di Antara Dua Tanggal Kupon)]
+Diketahui $F = C = 10.000$, $n = 4$ semester, $Fr = 10.000 \times 4\% = 400$, $j = 3\%$ per semester, dan $k = \frac{5}{6}$.
+Harga awal pada $t = 0$:
+\[
+B_0 = 400\,a_{\angl{4}|0{,}03} + 10.000(1{,}03)^{-4} = 400(3{,}717098) + 8.884{,}8705 = \$10.371{,}71.
+\]
+
+\textbf{(a) Metode Teoritis:}
+\begin{itemize}[leftmargin=5mm, itemsep=1pt]
+    \item \textit{Flat price:} $B_{5/6}^f = B_0 (1+j)^k = 10.371{,}7098 \times (1{,}03)^{5/6} = \mathbf{\$10.630{,}36}$.
+    \item \textit{Accrued coupon:} $Fr_{5/6} = Fr \cdot \frac{(1+j)^k - 1}{j} = 400 \cdot \frac{(1{,}03)^{5/6} - 1}{0{,}03} = \mathbf{\$332{,}51}$.
+    \item \textit{Market price:} $B_{5/6}^m = B_{5/6}^f - Fr_{5/6} = 10.630{,}3618 - 332{,}5096 = \mathbf{\$10.297{,}85}$.
+\end{itemize}
+
+\textbf{(b) Metode Semi-Teoritis \& Praktis:}
+\begin{itemize}[leftmargin=5mm, itemsep=1pt]
+    \item \textbf{Semi-Teoritis:} $B^f = \mathbf{\$10.630{,}36}$, \quad $Fr_{5/6}^{\text{prak}} = k \cdot Fr = \frac{5}{6}(400) = \mathbf{\$333{,}33}$, \quad $B^m = 10.630{,}36 - 333{,}33 = \mathbf{\$10.297{,}03}$.
+    \item \textbf{Praktis:} $B^f = B_0(1 + k j) = 10.371{,}7098(1 + \frac{5}{6}(0{,}03)) = \mathbf{\$10.631{,}00}$, \quad $Fr_{5/6}^{\text{prak}} = \mathbf{\$333{,}33}$, \quad $B^m = \mathbf{\$10.297{,}67}$.
+\end{itemize}
+\end{solusibox}
+
+% --- SOLUSI 6 ---
+\begin{solusibox}[6 (Callable Bond Bertingkat)]
+Diketahui $F = 1.500$, kupon semesteran $Fr = 1.500 \times 4\% = 60$, \textit{yield} semesteran $j = 3{,}5\%$.
+Cek rasio kupon yang disesuaikan terhadap \textit{yield}: untuk setiap $C \in \{1.575, 1.550, 1.504, 1.500\}$, nilai $g = \frac{60}{C} \ge \frac{60}{1.575} = 3{,}81\% > j = 3{,}5\%$. Artinya obligasi selalu berada pada kondisi \textbf{premium} ($g > j$), sehingga penerbit cenderung menebus \textbf{secepat mungkin} pada tiap blok harga penebusan.
+
+Kita evaluasi harga pada awal (dan akhir untuk pengecekan) tiap blok waktu dalam satuan semester ($n = 2t$):
+\begin{itemize}[leftmargin=5mm, itemsep=1pt]
+    \item Tahun ke-4 ($n=8$, $C=1.575$): $P_8 = 60\,a_{\angl{8}|0{,}035} + 1.575(1{,}035)^{-8} = \mathbf{\$1.608{,}51}$.
+    \item Tahun ke-6 ($n=12$, $C=1.550$): $P_{12} = 60\,a_{\angl{12}|0{,}035} + 1.550(1{,}035)^{-12} = \mathbf{\$1.605{,}56}$.
+    \item Tahun ke-8 ($n=16$, $C=1.504$): $P_{16} = 60\,a_{\angl{16}|0{,}035} + 1.504(1{,}035)^{-16} = \mathbf{\$1.593{,}01}$.
+    \item Tahun ke-10 ($n=20$, $C=1.500$): $P_{20} = 60\,a_{\angl{20}|0{,}035} + 1.500(1{,}035)^{-20} = \mathbf{\$1.606{,}59}$.
+\end{itemize}
+Untuk menjamin investor memperoleh paling sedikit $7\%$ \textit{convertible semiannually} kapan pun obligasi ditebus, harga yang diambil adalah nilai minimum: $\mathbf{P = \$1.593{,}01}$ (terjadi jika ditebus pada tahun ke-8).
+\end{solusibox}
+
+% --- SOLUSI 7 ---
+\begin{solusibox}[7 (Putable Bond)]
+Diketahui $F = 544$, $C = 581$, kupon per semester $Fr = 544 \times \frac{11\%}{2} = 29{,}92$, \textit{yield} per semester $j = \frac{12\%}{2} = 6\%$.
+Rasio kupon yang disesuaikan adalah $g = \frac{29{,}92}{581} = 5{,}1497\% < j = 6\%$, sehingga obligasi berada pada kondisi \textbf{diskon} ($P < C$).
+
+Pada \textit{putable bond}, hak opsi ada di tangan \textbf{investor} (pemegang obligasi) untuk menjual kembali lebih awal dengan harga \$581. Karena $P < C$ dan harga naik menuju $C$ seiring mendekatnya waktu penebusan, investor akan menebus secepat mungkin ($n = 10$ semester / tahun ke-5) untuk segera memperoleh \$581.
+Maka harga yang adil (nilai maksimum bagi investor) adalah:
+\[
+P = \max_{n \in \{10, \dots, 16\}} P_n = P_{10} = 29{,}92\,a_{\angl{10}|0{,}06} + 581(1{,}06)^{-10} = 29{,}92(7{,}360087) + 581(0{,}558395) = \mathbf{\$544{,}64}.
+\]
+\end{solusibox}
+
+% --- SOLUSI 8 ---
+\begin{solusibox}[8 (Serial Bonds — Rumus Makeham)]
+Total nilai penebusan seluruh seri adalah $C_{\text{tot}} = 10 \times 10.000 = \$100.000$, dengan $r = 7\%$ dan $i = 5\%$.
+Nilai kini dari seluruh nilai penebusan ($K_{\text{tot}}$) adalah nilai kini dari 10 pembayaran sebesar \$10.000 pada akhir tahun ke-1 hingga ke-10:
+\[
+K_{\text{tot}} = \sum_{t=1}^{10} 10.000(1{,}05)^{-t} = 10.000 \cdot a_{\angl{10}|0{,}05} = 10.000(7{,}721735) = \$77.217{,}35.
+\]
+Dengan rumus Makeham untuk seri obligasi:
+\[
+P_{\text{tot}} = K_{\text{tot}} + \frac{r}{i}\left(C_{\text{tot}} - K_{\text{tot}}\right) = 77.217{,}35 + \frac{0{,}07}{0{,}05}(100.000 - 77.217{,}35) = 77.217{,}35 + 1{,}4(22.782{,}65) = \mathbf{\$109.113{,}06}.
+\]
+\end{solusibox}
+
+\end{document}

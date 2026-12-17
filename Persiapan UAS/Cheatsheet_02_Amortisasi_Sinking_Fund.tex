@@ -1,0 +1,219 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{geometry}
+\usepackage{tcolorbox}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\geometry{
+    top=0.8cm,
+    bottom=0.8cm,
+    left=0.85cm,
+    right=0.85cm
+}
+\setlength{\columnsep}{4.2mm}
+\pagestyle{empty}
+
+\tcbuselibrary{skins}
+
+\definecolor{primaryblue}{RGB}{20, 60, 110}
+\definecolor{secondaryblue}{RGB}{41, 128, 185}
+\definecolor{boxbg}{RGB}{246, 249, 253}
+\definecolor{darkgreen}{RGB}{24, 120, 64}
+\definecolor{greenbg}{RGB}{243, 250, 245}
+\definecolor{darkred}{RGB}{175, 30, 30}
+\definecolor{redbg}{RGB}{253, 245, 245}
+\definecolor{darkamber}{RGB}{185, 100, 10}
+\definecolor{amberbg}{RGB}{254, 250, 242}
+
+\newcommand{\angl}[1]{\overline{#1|}}
+
+\newtcolorbox{cbox}[2][primaryblue]{
+    enhanced,
+    colback=boxbg,
+    colframe=#1,
+    fonttitle=\bfseries\sffamily\footnotesize,
+    title={#2},
+    boxrule=0.6pt,
+    titlerule=0pt,
+    coltitle=white,
+    colbacktitle=#1,
+    arc=1mm,
+    left=1.8mm,
+    right=1.8mm,
+    top=1.1mm,
+    bottom=1.1mm,
+    before skip=1.2mm,
+    after skip=1.5mm
+}
+
+\newtcolorbox{gbox}[1]{
+    enhanced,
+    colback=greenbg,
+    colframe=darkgreen,
+    fonttitle=\bfseries\sffamily\footnotesize,
+    title={#1},
+    boxrule=0.6pt,
+    titlerule=0pt,
+    coltitle=white,
+    colbacktitle=darkgreen,
+    arc=1mm,
+    left=1.8mm,
+    right=1.8mm,
+    top=1.1mm,
+    bottom=1.1mm,
+    before skip=1.2mm,
+    after skip=1.5mm
+}
+
+\newtcolorbox{rbox}[1]{
+    enhanced,
+    colback=redbg,
+    colframe=darkred,
+    fonttitle=\bfseries\sffamily\footnotesize,
+    title={#1},
+    boxrule=0.6pt,
+    titlerule=0pt,
+    coltitle=white,
+    colbacktitle=darkred,
+    arc=1mm,
+    left=1.8mm,
+    right=1.8mm,
+    top=1.1mm,
+    bottom=1.1mm,
+    before skip=1.2mm,
+    after skip=1.5mm
+}
+
+\newtcolorbox{abox}[1]{
+    enhanced,
+    colback=amberbg,
+    colframe=darkamber,
+    fonttitle=\bfseries\sffamily\footnotesize,
+    title={#1},
+    boxrule=0.6pt,
+    titlerule=0pt,
+    coltitle=white,
+    colbacktitle=darkamber,
+    arc=1mm,
+    left=1.8mm,
+    right=1.8mm,
+    top=1.1mm,
+    bottom=1.1mm,
+    before skip=1.2mm,
+    after skip=1.5mm
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.2pt}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primaryblue,
+    pdftitle={AK2161 - Cheatsheet UAS Topik 2: Amortisasi dan Sinking Fund}
+}
+
+\begin{document}
+\footnotesize
+
+\twocolumn[{
+\begin{tcolorbox}[
+    enhanced,
+    colback=primaryblue,
+    colframe=primaryblue,
+    arc=1.2mm,
+    left=3mm,right=3mm,top=1.6mm,bottom=1.6mm,
+    boxrule=0pt,
+    before skip=0mm,
+    after skip=1.5mm
+]
+\begin{center}
+    {\small\bfseries\color{white} CHEATSHEET UAS AK2161 --- TOPIK 2: AMORTISASI \& SINKING FUND}\\[0.3mm]
+    {\scriptsize\color{amberbg} Bab 09--11 \& SAP Mg 10--11 $\bullet$ Prioritas Tinggi (2--3 Soal per UAS)}
+\end{center}
+\end{tcolorbox}
+}]
+
+\begin{cbox}{1. Metode Amortisasi (Cicilan Tetap $R$)}
+Untuk pinjaman awal $L$, tenor $n$ periode, suku bunga efektif $i$ per periode:
+\[
+R = \frac{L}{a_{\angl{n}|i}}, \qquad I_t = i \cdot B_{t-1}, \qquad P_t = R - I_t, \qquad B_t = B_{t-1} - P_t
+\]
+\textbf{Rumus Langsung Tanpa Tabel (Cicilan Tetap $R$):}
+\begin{itemize}[leftmargin=3mm, itemsep=0.5pt, topsep=0.5pt]
+    \item \textbf{Porsi Pokok ke-$t$:} $P_t = R\,v^{n-t+1} = P_1(1+i)^{t-1}$
+    \item \textbf{Porsi Bunga ke-$t$:} $I_t = R\left(1 - v^{n-t+1}\right)$
+    \item \textbf{Sisa Hutang (Prospektif):} $B_t^{\text{pro}} = R\,a_{\angl{n-t}|i}$ \;(PV sisa cicilan)
+    \item \textbf{Sisa Hutang (Retrospektif):} $B_t^{\text{ret}} = L(1+i)^t - R\,s_{\angl{t}|i}$
+\end{itemize}
+\end{cbox}
+
+\begin{gbox}{2. Skenario Revisi di Tengah Tenor (Langganan UAS!)}
+Selalu hitung $B_k$ tepat pada saat kejadian (pakai $R$ dan $i$ lama), lakukan penyesuaian, lalu bagi dengan $a_{\angl{n-k}|i_{\text{baru}}}$:
+\begin{enumerate}[leftmargin=3.5mm, itemsep=0.5pt, topsep=0.5pt]
+    \item \textbf{Bunga berubah di $t=k$ ($i \to i'$):}
+    $B_k = R_{\text{lama}}\,a_{\angl{n-k}|i} \implies R_{\text{baru}} = \dfrac{B_k}{a_{\angl{n-k}|i'}}$.
+    \item \textbf{Pelunasan tambahan $X$ di $t=k$:}
+    $B_k^{\text{baru}} = B_k - X \implies R_{\text{baru}} = \dfrac{B_k^{\text{baru}}}{a_{\angl{n-k}|i}}$.
+    \item \textbf{Gagal bayar pada periode $k+1, \dots, m$:}
+    Saldo hanya berbunga: $B_m = B_k(1+i)^{m-k}$, lalu $R_{\text{baru}} = \dfrac{B_m}{a_{\angl{n-m}|i}}$.
+\end{enumerate}
+\end{gbox}
+
+\begin{cbox}{3. Metode Sinking Fund ($j$ vs $i$)}
+Peminjam membayar \textbf{bunga pinjaman} ke kreditur ($L \cdot i$) setiap periode dan menyetor \textbf{deposit} $D$ ke tabungan SF berbunga $j$:
+\[
+D = \frac{L}{s_{\angl{n}|j}}, \qquad \text{Total Bayar/Periode} = L \cdot i + \frac{L}{s_{\angl{n}|j}}
+\]
+\textbf{Saldo SF \& Saldo Hutang Bersih setelah $t$ periode:}
+\begin{itemize}[leftmargin=3mm, itemsep=0.5pt, topsep=0.5pt]
+    \item \textbf{Saldo SF:} $SF_t = D\,s_{\angl{t}|j}$
+    \item \textbf{Saldo Hutang Bersih (Net Balance):} $NB_t = L - SF_t$
+    \item \textbf{Bunga SF periode ke-$t$:} $j \cdot SF_{t-1}$
+    \item \textbf{SF Bunga Berubah ($j_1$ utk $k$ thn, lalu $j_2$ utk $n-k$ thn):}
+    \[ SF_n = D\,s_{\angl{k}|j_1}(1+j_2)^{n-k} + D\,s_{\angl{n-k}|j_2} \]
+\end{itemize}
+\end{cbox}
+
+\begin{abox}{4. Perbandingan Amortisasi vs Sinking Fund}
+Identitas fundamental: $\dfrac{1}{a_{\angl{n}|i}} = i + \dfrac{1}{s_{\angl{n}|i}}$.
+\begin{itemize}[leftmargin=3mm, itemsep=0.5pt, topsep=0.5pt]
+    \item Jika $j = i$: Total pembayaran amortisasi $=$ Total pembayaran SF.
+    \item Jika $j > i$: \textbf{SF lebih murah} (cicilan SF $<$ cicilan amortisasi; atau lunas lebih cepat jika cicilan disamakan).
+    \item Jika $j < i$: \textbf{Amortisasi lebih murah}.
+    \item \textbf{Pinjaman Hibrida ($\alpha L$ amortisasi, $(1-\alpha)L$ SF):}
+    \[ R_{\text{total}} = \frac{\alpha L}{a_{\angl{n}|i_1}} + (1-\alpha)L\left(i_2 + \frac{1}{s_{\angl{n}|j}}\right) \]
+\end{itemize}
+\end{abox}
+
+\begin{cbox}{5. Amortisasi Pembayaran Bervariasi ($R_t$ Tidak Tetap)}
+Jika cicilan berubah-ubah ($R_1, R_2, \dots, R_n$), \textbf{rumus langsung $P_t = R v^{n-t+1}$ TIDAK BERLAKU}. Gunakan:
+\begin{itemize}[leftmargin=3mm, itemsep=0.5pt, topsep=0.5pt]
+    \item $L = \sum_{t=1}^n R_t v^t$ (misal $(Da)_{\angl{n}}$ atau $(Ia)_{\angl{n}}$).
+    \item Untuk mencari $I_t$ dan $P_t$: hitung $B_{t-1}$ secara prospektif (PV dari $R_t, R_{t+1}, \dots, R_n$ di $t-1$), lalu:
+    \[ I_t = i \cdot B_{t-1}, \qquad P_t = R_t - I_t \]
+\end{itemize}
+\end{cbox}
+
+\begin{cbox}{6. Amortisasi Kontinu (SAP Mg 11)}
+Untuk pinjaman $L$ selama $T$ tahun dengan laju pembayaran $\bar{R}$ per tahun pada \textit{force of interest} $\delta$:
+\[
+\bar{R} = \frac{L}{\bar{a}_{\angl{T}|\delta}} = \frac{L\,\delta}{1 - e^{-\delta T}}, \qquad \bar{B}_t = \bar{R}\,\bar{a}_{\angl{T-t}|\delta}
+\]
+Persamaan diferensial saldo hutang: $\dfrac{d\bar{B}_t}{dt} = \delta \bar{B}_t - \bar{R}$.
+\end{cbox}
+
+\begin{rbox}{7. Jebakan Klasik Amortisasi \& SF}
+\begin{enumerate}[leftmargin=3.5mm, itemsep=0.5pt, topsep=0.5pt]
+    \item \textbf{Frekuensi bayar $\neq$ konversi bunga:} Misal cicilan bulanan, bunga \textit{convertible quarterly} (UAS 2022/2023 \& 2025/2026). Selalu konversi ke bunga efektif per periode bayar dulu: $i_m = (1 + i^{(4)}/4)^{1/3} - 1$.
+    \item \textbf{Sinking Fund gagal bayar setoran:} Bunga hutang tetap dibayar, tetapi saldo SF yang sudah ada tetap berbunga $j$ walau setoran baru $0$.
+    \item \textbf{Lump-sum di $t=k$:} Kurangkan $X$ dari $B_k$ \emph{setelah} pembayaran ke-$k$ (bukan dari $L$ di $t=0$).
+\end{enumerate}
+\end{rbox}
+
+\end{document}

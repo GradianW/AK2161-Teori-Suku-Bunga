@@ -1,0 +1,389 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{geometry}
+\usepackage{tcolorbox}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usepackage{xcolor}
+
+\geometry{
+    top=1.8cm,
+    bottom=1.8cm,
+    left=1.6cm,
+    right=1.6cm
+}
+
+\tcbuselibrary{skins,breakable}
+
+\definecolor{primaryblue}{RGB}{20, 60, 110}
+\definecolor{secondaryblue}{RGB}{41, 128, 185}
+\definecolor{boxbg}{RGB}{248, 250, 254}
+\definecolor{darkgreen}{RGB}{22, 115, 60}
+\definecolor{greenbg}{RGB}{244, 251, 246}
+\definecolor{darkamber}{RGB}{185, 105, 10}
+\definecolor{amberbg}{RGB}{254, 251, 243}
+\definecolor{darkred}{RGB}{165, 35, 35}
+\definecolor{redbg}{RGB}{254, 246, 246}
+
+\newcommand{\angl}[1]{\overline{#1|}}
+
+\newtcolorbox{naskahsoalbox}[2][]{
+    enhanced,
+    breakable,
+    colback=boxbg,
+    colframe=primaryblue,
+    fonttitle=\bfseries\sffamily\small,
+    title={SOAL #2 \hfill \normalfont\sffamily\footnotesize #1},
+    boxrule=0.8pt,
+    titlerule=0pt,
+    coltitle=white,
+    colbacktitle=primaryblue,
+    arc=1.5mm,
+    left=3.5mm,
+    right=3.5mm,
+    top=2.5mm,
+    bottom=2.5mm,
+    before skip=3mm,
+    after skip=3mm
+}
+
+\newtcolorbox{solusibox}[1][]{
+    enhanced,
+    breakable,
+    colback=greenbg,
+    colframe=darkgreen,
+    fonttitle=\bfseries\sffamily\small,
+    title={PEMBAHASAN LENGKAP: SOAL #1},
+    boxrule=0.8pt,
+    titlerule=0pt,
+    coltitle=white,
+    colbacktitle=darkgreen,
+    arc=1.5mm,
+    left=3.5mm,
+    right=3.5mm,
+    top=2.5mm,
+    bottom=2.5mm,
+    before skip=3mm,
+    after skip=3.5mm
+}
+
+\newtcolorbox{konsepbox}[1][]{
+    enhanced,
+    breakable,
+    colback=amberbg,
+    colframe=darkamber,
+    fonttitle=\bfseries\sffamily\small,
+    title={KONSEP KUNCI \& STRATEGI: #1},
+    boxrule=0.7pt,
+    titlerule=0pt,
+    coltitle=white,
+    colbacktitle=darkamber,
+    arc=1.5mm,
+    left=3mm,
+    right=3mm,
+    top=2mm,
+    bottom=2mm,
+    before skip=2mm,
+    after skip=2mm
+}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primaryblue,
+    urlcolor=secondaryblue,
+    pdftitle={AK2161 - Latihan Soal UAS Topik 1: Anuitas},
+    pdfauthor={Persiapan UAS AK2161}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ==================== HEADER UTAMA ====================
+\begin{tcolorbox}[
+    enhanced,
+    colback=primaryblue,
+    colframe=primaryblue,
+    arc=2mm,
+    left=4mm,right=4mm,top=3.5mm,bottom=3.5mm,
+    boxrule=0pt
+]
+\begin{center}
+    {\fontsize{14}{17}\selectfont\bfseries\color{white} PERSIAPAN UAS AK2161 TEORI SUKU BUNGA}\\[1.2mm]
+    {\fontsize{12.5}{15}\selectfont\bfseries\color{amberbg} TOPIK 1: ANUITAS (LEBIH UMUM \& IRISAN UTS)}\\[1.2mm]
+    {\fontsize{9.5}{12}\selectfont\color{white} Cakupan: Bab 05--08 \& SAP Mg 9 (Anuitas Dasar, Frekuensi Berbeda, Bertumbuh, Kontinu, \& Inflasi)}
+\end{center}
+\end{tcolorbox}
+
+\begin{konsepbox}[Peta Soal Anuitas pada UAS \& Irisan UTS]
+Meskipun anuitas dasar sudah diujikan di UTS, konsepnya menjadi fondasi utama soal UAS (terutama pada perhitungan sisa hutang amortisasi, harga obligasi, dan valuasi arus kas kontinu). Soal-soal di modul ini dirancang mengikuti pola arsip UTS \& UAS ITB (2020--2026) meliputi:
+\begin{itemize}[leftmargin=5mm, itemsep=1pt, topsep=2pt]
+    \item \textbf{Irisan UTS:} Perpetuitas beda periode, perubahan suku bunga di tengah periode, dan diagram waktu terputus.
+    \item \textbf{Anuitas Umum:} Frekuensi pembayaran $\neq$ pemajemukan ($a_{\angl{n}}^{(m)}$, $s_{\angl{n}}^{(m)}$), deret aritmatika $(Ia)_{\angl{n}}, (Da)_{\angl{n}}$, dan geometrik.
+    \item \textbf{Anuitas Kontinu (SAP Mg 9):} Persamaan $\bar{s}_{\angl{n}}$, pembayaran fungsi kontinu $f(t)$, serta \textit{force of interest} variabel $\delta_t$.
+\end{itemize}
+\end{konsepbox}
+
+\section*{BAGIAN I: KUMPULAN SOAL LATIHAN}
+
+% --- SOAL 1 ---
+\begin{naskahsoalbox}[Irisan UTS: Perpetuitas \& Konversi Frekuensi $\vert$ Mudah--Sedang]{1}
+Sebuah perpetuitas yang membayar Rp15.000.000 setiap 3 tahun dengan pembayaran pertama terjadi 3 tahun dari sekarang memiliki nilai kini Rp48.000.000. Dengan menggunakan tingkat suku bunga yang sama, tentukan nilai kini dari perpetuitas yang membayar Rp2.000.000 setiap 4 bulan dengan pembayaran pertama terjadi 4 bulan dari sekarang.
+\end{naskahsoalbox}
+
+% --- SOAL 2 ---
+\begin{naskahsoalbox}[Irisan UTS: Anuitas dengan Perubahan Suku Bunga $\vert$ Sedang]{2}
+Tentukan \textit{present value} dari \textit{10-year annuity-due} dengan pembayaran \$250 per tahun, jika suku bunga efektif adalah $4\%$ per tahun untuk 5 tahun pertama dan $5\%$ per tahun untuk 5 tahun berikutnya. Hitung juga \textit{accumulated value} dari anuitas tersebut pada akhir tahun ke-10.
+\end{naskahsoalbox}
+
+% --- SOAL 3 ---
+\begin{naskahsoalbox}[Irisan UTS: Anuitas Terputus \& Diagram Waktu $\vert$ Sedang]{3}
+Suatu anuitas membayar sebesar $1$ pada waktu $t = 1, 2, 3, 4$ dan pada waktu $t = 10, 11, 12, 13, 14$ dengan suku bunga efektif $i = 6\%$ per tahun.
+\begin{enumerate}[label=(\alph*), leftmargin=6mm, itemsep=1pt]
+    \item Nyatakan nilai anuitas tersebut pada saat $t = 2$ dalam notasi anuitas standar (\textit{annuity-immediate} atau \textit{annuity-due}).
+    \item Hitung nilai numerik anuitas tersebut pada $t = 0$, $t = 2$, dan $t = 14$.
+\end{enumerate}
+\end{naskahsoalbox}
+
+% --- SOAL 4 ---
+\begin{naskahsoalbox}[Anuitas Frekuensi Pembayaran $\neq$ Pemajemukan $\vert$ Sedang]{4}
+Seorang nasabah menabung Rp2.000.000 setiap akhir kuartal selama 6 tahun di sebuah lembaga keuangan yang memberikan suku bunga nominal $8\%$ \textit{convertible semiannually}.
+\begin{enumerate}[label=(\alph*), leftmargin=6mm, itemsep=1pt]
+    \item Hitung nilai akumulasi tabungan pada akhir tahun ke-6 menggunakan notasi $s_{\angl{n}}^{(m)}$.
+    \item Jika setelah tahun ke-6 ia ingin menarik uangnya secara bulanan di setiap awal bulan (\textit{annuity-due}) selama 5 tahun dengan tingkat bunga yang sama, berapakah besar penarikan bulanan yang dapat dilakukan?
+\end{enumerate}
+\end{naskahsoalbox}
+
+% --- SOAL 5 ---
+\begin{naskahsoalbox}[Anuitas Bertumbuh Aritmatika: Increasing \& Decreasing $\vert$ Sedang]{5}
+Sebuah investasi memberikan pembayaran tahunan di akhir tahun selama 12 tahun: pembayaran pertama Rp10 juta, pembayaran kedua Rp13 juta, pembayaran ketiga Rp16 juta, dan seterusnya naik Rp3 juta setiap tahun. Dengan suku bunga efektif $7\%$ per tahun:
+\begin{enumerate}[label=(\alph*), leftmargin=6mm, itemsep=1pt]
+    \item Hitung nilai kini ($PV$) dan nilai akumulasi ($AV$) pada akhir tahun ke-12.
+    \item Bandingkan nilai $PV$-nya apabila urutan pembayaran dibalik (menurun dari Rp43 juta pada tahun ke-1, Rp40 juta pada tahun ke-2, hingga Rp10 juta pada tahun ke-12).
+\end{enumerate}
+\end{naskahsoalbox}
+
+% --- SOAL 6 ---
+\begin{naskahsoalbox}[Anuitas Bertumbuh Geometrik \& Dampak Inflasi $\vert$ Sedang--Sulit]{6}
+Seorang pekerja muda merencanakan dana pensiun dengan menyetor Rp12.000.000 pada akhir tahun ke-1, dan setiap tahun berikutnya setoran dinaikkan sebesar $6\%$ untuk menyesuaikan kenaikan gaji, selama 15 tahun. Dana diinvestasikan dengan imbal hasil efektif $9\%$ per tahun.
+\begin{enumerate}[label=(\alph*), leftmargin=6mm, itemsep=1pt]
+    \item Tentukan nilai akumulasi dana pada akhir tahun ke-15.
+    \item Jika rata-rata laju inflasi selama 15 tahun adalah $3{,}5\%$ per tahun, berapakah \textit{real value} (nilai daya beli pada $t=0$) dari akumulasi dana tersebut?
+\end{enumerate}
+\end{naskahsoalbox}
+
+% --- SOAL 7 ---
+\begin{naskahsoalbox}[Pola UAS: Anuitas Kontinu $\bar{s}_{\angl{n}}$ $\vert$ Sedang]{7}
+Diketahui persamaan anuitas kontinu $\bar{s}_{\angl{40}} - 4\bar{s}_{\angl{20}} = 0$ pada \textit{force of interest} konstan $\delta > 0$.
+\begin{enumerate}[label=(\alph*), leftmargin=6mm, itemsep=1pt]
+    \item Tentukan nilai \textit{force of interest} $\delta$ dan suku bunga efektif tahunan $i$ yang bersesuaian.
+    \item Apabila uang sebesar Rp50.000.000 per tahun diinvestasikan secara kontinu selama 20 tahun dengan tingkat $\delta$ tersebut, berapakah nilai akumulasinya pada akhir tahun ke-20?
+\end{enumerate}
+\end{naskahsoalbox}
+
+% --- SOAL 8 ---
+\begin{naskahsoalbox}[Pola UAS: Arus Kas Kontinu $f(t)$ \& Force of Interest Variabel $\delta_t$ $\vert$ Sulit]{8}
+\begin{enumerate}[label=(\alph*), leftmargin=6mm, itemsep=1pt]
+    \item Sebuah aliran dana kontinu memiliki laju pembayaran $f(t) = 100t$ (dalam ribuan rupiah per tahun) selama $0 \le t \le 5$ tahun, dengan \textit{force of interest} konstan $\delta = 0{,}10$. Hitung nilai sekarang (\textit{present value}) dari aliran dana tersebut.
+    \item Apabila \textit{force of interest} tidak konstan melainkan $\delta_t = 0{,}04 + 0{,}006t$, berapakah nilai akumulasi dari investasi tunggal Rp10.000.000 yang disimpan dari $t = 0$ hingga $t = 5$?
+\end{enumerate}
+\end{naskahsoalbox}
+
+\newpage
+\section*{BAGIAN II: PEMBAHASAN LENGKAP}
+
+% --- SOLUSI 1 ---
+\begin{solusibox}[1 (Perpetuitas \& Konversi Frekuensi)]
+\textbf{Langkah 1: Mencari faktor akumulasi 3-tahunan dari perpetuitas pertama.}
+Misalkan $i_3$ adalah suku bunga efektif per 3 tahun, sehingga $(1+i_3) = (1+i)^3$. Nilai kini perpetuitas-immediate setiap 3 tahun sebesar Rp15 juta adalah:
+\[
+PV = \frac{15}{i_3} = 48 \implies i_3 = \frac{15}{48} = 0{,}3125 \implies (1+i)^3 = 1{,}3125.
+\]
+(Catatan: $i = (1{,}3125)^{1/3} - 1 \approx 9{,}4880\%$ per tahun.)
+
+\textbf{Langkah 2: Mencari suku bunga efektif per 4 bulan ($j$).}
+Dalam 3 tahun terdapat $3 \times 3 = 9$ periode 4-bulanan. Maka:
+\[
+(1+j)^9 = (1+i)^3 = 1{,}3125 \implies j = (1{,}3125)^{1/9} - 1 \approx 0{,}030676 \text{ (atau } 3{,}0676\%).
+\]
+
+\textbf{Langkah 3: Menghitung nilai kini perpetuitas kedua.}
+Pembayaran Rp2 juta terjadi setiap 4 bulan (dimulai 4 bulan dari sekarang, yaitu \textit{perpetuity-immediate}):
+\[
+PV_2 = \frac{2}{j} = \frac{2}{0{,}030676} \approx \mathbf{Rp65{,}1976 \text{ juta}} \text{ (atau Rp65.197.637)}.
+\]
+\end{solusibox}
+
+% --- SOLUSI 2 ---
+\begin{solusibox}[2 (Anuitas dengan Perubahan Suku Bunga)]
+Pembayaran \textit{10-year annuity-due} sebesar \$250 terjadi pada $t = 0, 1, 2, 3, 4$ (5 pembayaran pertama) dan $t = 5, 6, 7, 8, 9$ (5 pembayaran berikutnya).
+
+\textbf{Langkah 1: Menghitung \textit{Present Value} ($PV$).}
+\begin{itemize}[leftmargin=5mm, itemsep=1pt]
+    \item 5 pembayaran pertama berada di zona bunga $4\%$: nilainya di $t=0$ adalah $250\,\ddot{a}_{\angl{5}|0{,}04}$.
+    \item 5 pembayaran kedua berada di zona bunga $5\%$: nilainya di $t=5$ adalah $250\,\ddot{a}_{\angl{5}|0{,}05}$, lalu didiskontokan ke $t=0$ dengan faktor $(1{,}04)^{-5}$.
+\end{itemize}
+\[
+\ddot{a}_{\angl{5}|0{,}04} = \frac{1 - (1{,}04)^{-5}}{0{,}04 / 1{,}04} = 4{,}629895, \qquad \ddot{a}_{\angl{5}|0{,}05} = \frac{1 - (1{,}05)^{-5}}{0{,}05 / 1{,}05} = 4{,}545951.
+\]
+\[
+PV = 250 \left[ 4{,}629895 + (1{,}04)^{-5} \times 4{,}545951 \right] = 250 \left[ 4{,}629895 + 0{,}821927 \times 4{,}545951 \right] = \mathbf{\$2.091{,}58}.
+\]
+
+\textbf{Langkah 2: Menghitung \textit{Accumulated Value} ($AV$) pada $t=10$.}
+\[
+AV = PV \cdot (1{,}04)^5 (1{,}05)^5 = 2.091{,}5838 \times 1{,}216653 \times 1{,}276282 = \mathbf{\$3.247{,}79}.
+\]
+\end{solusibox}
+
+% --- SOLUSI 3 ---
+\begin{solusibox}[3 (Anuitas Terputus \& Diagram Waktu)]
+\textbf{(a) Notasi pada $t = 2$:}
+Kelompok pembayaran pertama ($t = 1, 2, 3, 4$) dievaluasi pada $t=2$: pembayaran $t=1, 2$ diakumulasikan ke $t=2$ menjadi $s_{\angl{2}}$, sedangkan $t=3, 4$ didiskontokan ke $t=2$ menjadi $a_{\angl{2}}$. Kelompok kedua ($t = 10, 11, 12, 13, 14$) bernilai $a_{\angl{5}}$ pada $t=9$, lalu didiskontokan 7 tahun ke $t=2$:
+\[
+V(2) = s_{\angl{2}} + a_{\angl{2}} + v^7 a_{\angl{5}} \quad \text{(atau setara dengan } (1+i)^2 a_{\angl{4}} + v^7 a_{\angl{5}}\text{)}.
+\]
+
+\textbf{(b) Nilai numerik pada $t=0$, $t=2$, dan $t=14$ ($i=6\%$):}
+\begin{itemize}[leftmargin=5mm, itemsep=1pt]
+    \item $V(0) = a_{\angl{4}|0{,}06} + v^9 a_{\angl{5}|0{,}06} = 3{,}465106 + (1{,}06)^{-9}(4{,}212364) = 3{,}465106 + 2{,}493291 = \mathbf{5{,}9584}$.
+    \item $V(2) = V(0)\cdot (1{,}06)^2 = 5{,}958397 \times 1{,}1236 = \mathbf{6{,}6949}$.
+    \item $V(14) = V(0)\cdot (1{,}06)^{14} = 5{,}958397 \times 2{,}260904 = \mathbf{13{,}4714}$.
+\end{itemize}
+\end{solusibox}
+
+% --- SOLUSI 4 ---
+\begin{solusibox}[4 (Anuitas Frekuensi Berbeda)]
+Diketahui $i^{(2)} = 8\% \implies$ suku bunga efektif per semester $j_2 = 4\%$. Maka suku bunga efektif tahunan adalah:
+\[
+1 + i = (1{,}04)^2 = 1{,}0816 \implies i = 8{,}16\%.
+\]
+
+\textbf{(a) Akumulasi tabungan kuartalan ($m=4$, $n=6$ tahun):}
+Total setoran per tahun adalah $4 \times 2 = \text{Rp8 juta}$. Suku bunga nominal konversi kuartalan ekuivalen:
+\[
+i^{(4)} = 4\left[(1{,}0816)^{1/4} - 1\right] = 4(1{,}019804 - 1) = 0{,}079216.
+\]
+\[
+s_{\angl{6}|i}^{(4)} = \frac{(1{,}0816)^6 - 1}{i^{(4)}} = \frac{1{,}601032 - 1}{0{,}079216} = 7{,}587295.
+\]
+\[
+AV = 8 \times 7{,}587295 = \mathbf{Rp60{,}6984 \text{ juta}} \text{ (atau Rp60.698.361)}.
+\]
+
+\textbf{(b) Penarikan bulanan (\textit{annuity-due}, $m=12$, $n=5$ tahun):}
+Misalkan penarikan tiap awal bulan adalah $X$, sehingga total penarikan tahunan $12X$. Kita hitung $d^{(12)}$:
+\[
+d^{(12)} = 12\left[1 - (1{,}0816)^{-1/12}\right] = 12(1 - 0{,}993485) = 0{,}078186.
+\]
+\[
+\ddot{a}_{\angl{5}|i}^{(12)} = \frac{1 - (1{,}0816)^{-5}}{d^{(12)}} = \frac{1 - 0{,}675564}{0{,}078186} = 4{,}149560.
+\]
+Dengan menyamakan $60{,}698361 = 12X \cdot \ddot{a}_{\angl{5}}^{(12)}$:
+\[
+X = \frac{60{,}698361}{12 \times 4{,}149560} = \mathbf{Rp1{,}2190 \text{ juta/bulan}} \text{ (atau Rp1.218.972)}.
+\]
+\end{solusibox}
+
+% --- SOLUSI 5 ---
+\begin{solusibox}[5 (Anuitas Bertumbuh Aritmatika)]
+Diketahui $n = 12$, $i = 7\%$, $v = 1/1{,}07$.
+Terlebih dahulu hitung komponen dasar:
+\[
+a_{\angl{12}|0{,}07} = \frac{1 - (1{,}07)^{-12}}{0{,}07} = 7{,}942686, \qquad \ddot{a}_{\angl{12}|0{,}07} = 1{,}07 \times 7{,}942686 = 8{,}498674.
+\]
+
+\textbf{(a) Pembayaran meningkat $10, 13, 16, \dots, 43$:}
+Pecah menjadi anuitas konstan $7$ per tahun ditambah $3$ kali $(Ia)_{\angl{12}}$ (pembayaran $1, 2, \dots, 12$):
+\[
+(Ia)_{\angl{12}} = \frac{\ddot{a}_{\angl{12}} - 12 v^{12}}{0{,}07} = \frac{8{,}498674 - 12(0{,}444012)}{0{,}07} = 45{,}293298.
+\]
+\[
+PV_a = 7(7{,}942686) + 3(45{,}293298) = 55{,}5988 + 135{,}8799 = \mathbf{Rp191{,}4787 \text{ juta}}.
+\]
+\[
+AV_a = PV_a \cdot (1{,}07)^{12} = 191{,}4787 \times 2{,}252192 = \mathbf{Rp431{,}2467 \text{ juta}}.
+\]
+
+\textbf{(b) Pembayaran menurun $43, 40, \dots, 10$:}
+Pecah menjadi anuitas konstan $7$ ditambah $3$ kali $(Da)_{\angl{12}}$ (pembayaran $12, 11, \dots, 1$):
+\[
+(Da)_{\angl{12}} = \frac{12 - a_{\angl{12}}}{0{,}07} = \frac{12 - 7{,}942686}{0{,}07} = 57{,}961624.
+\]
+\[
+PV_b = 7(7{,}942686) + 3(57{,}961624) = 55{,}5988 + 173{,}8849 = \mathbf{Rp229{,}4837 \text{ juta}}.
+\]
+Terlihat $PV_b > PV_a$ karena pada skema menurun, pembayaran yang lebih besar diterima lebih awal.
+\end{solusibox}
+
+% --- SOLUSI 6 ---
+\begin{solusibox}[6 (Anuitas Geometrik \& Inflasi)]
+\textbf{(a) Nilai akumulasi dana pada $t = 15$:}
+Setoran pertama $P_1 = 12$ juta, laju pertumbuhan $g = 6\%$, bunga $i = 9\%$, $n = 15$. Nilai kini pada $t=0$:
+\[
+PV = P_1 \frac{1 - \left(\frac{1+g}{1+i}\right)^n}{i - g} = 12 \times \frac{1 - \left(\frac{1{,}06}{1{,}09}\right)^{15}}{0{,}09 - 0{,}06} = 12 \times \frac{1 - 0{,}657946}{0{,}03} = 136{,}821443 \text{ juta}.
+\]
+Nilai akumulasi pada akhir tahun ke-15:
+\[
+AV = PV \cdot (1{,}09)^{15} = 136{,}821443 \times 3{,}642482 = \mathbf{Rp498{,}3697 \text{ juta}}.
+\]
+
+\textbf{(b) Nilai riil terhadap inflasi $r = 3{,}5\%$ per tahun:}
+\[
+\text{Real Value} = \frac{AV}{(1 + r)^{15}} = \frac{498{,}369707}{(1{,}035)^{15}} = \frac{498{,}369707}{1{,}675349} = \mathbf{Rp297{,}4722 \text{ juta}}.
+\]
+\end{solusibox}
+
+% --- SOLUSI 7 ---
+\begin{solusibox}[7 (Anuitas Kontinu $\bar{s}_{\angl{n}}$)]
+\textbf{(a) Mencari $\delta$ dan $i$:}
+Gunakan definisi $\bar{s}_{\angl{n}} = \frac{e^{\delta n} - 1}{\delta}$:
+\[
+\frac{e^{40\delta} - 1}{\delta} - 4 \cdot \frac{e^{20\delta} - 1}{\delta} = 0.
+\]
+Karena $\delta > 0$ dan $e^{40\delta} - 1 = (e^{20\delta} - 1)(e^{20\delta} + 1)$, bagi kedua ruas dengan $\frac{e^{20\delta}-1}{\delta} \neq 0$:
+\[
+(e^{20\delta} + 1) - 4 = 0 \implies e^{20\delta} = 3 \implies \delta = \frac{\ln 3}{20} \approx \mathbf{0{,}054931} \text{ (atau } 5{,}4931\%).
+\]
+Suku bunga efektif tahunan:
+\[
+i = e^{\delta} - 1 = e^{0{,}054931} - 1 \approx \mathbf{0{,}056467} \text{ (atau } 5{,}6467\%).
+\]
+
+\textbf{(b) Nilai akumulasi investasi kontinu Rp50 juta/tahun selama 20 tahun:}
+\[
+AV = 50 \cdot \bar{s}_{\angl{20}} = 50 \cdot \frac{e^{20\delta} - 1}{\delta} = 50 \cdot \frac{3 - 1}{0{,}054931} = 50 \times 36{,}409569 = \mathbf{Rp1.820{,}4785 \text{ juta}}.
+\]
+\end{solusibox}
+
+% --- SOLUSI 8 ---
+\begin{solusibox}[8 (Arus Kas Kontinu $f(t)$ \& $\delta_t$ Variabel)]
+\textbf{(a) Nilai sekarang aliran dana $f(t) = 100t$ pada $0 \le t \le 5$ dengan $\delta = 0{,}10$:}
+\[
+PV = \int_{0}^{5} f(t) e^{-\delta t}\,dt = \int_{0}^{5} 100t \, e^{-0{,}10 t}\,dt.
+\]
+Gunakan integral parsial ($\int t e^{-\delta t}\,dt = -\frac{t}{\delta}e^{-\delta t} - \frac{1}{\delta^2}e^{-\delta t}$), atau rumus $(\bar{I}\bar{a})_{\angl{n}} = \frac{\bar{a}_{\angl{n}} - n e^{-\delta n}}{\delta}$:
+\[
+PV = 100 \left[ \frac{1 - e^{-0{,}10(5)}(1 + 0{,}10 \times 5)}{(0{,}10)^2} \right] = 100 \left[ \frac{1 - e^{-0{,}5}(1{,}5)}{0{,}01} \right] = 100 \left[ \frac{1 - 0{,}909796}{0{,}01} \right] = \mathbf{902{,}0401 \text{ ribu}} \text{ (Rp902.040)}.
+\]
+
+\textbf{(b) Akumulasi dengan $\delta_t = 0{,}04 + 0{,}006t$ dari $t=0$ ke $t=5$:}
+\[
+a(5) = \exp\left(\int_{0}^{5} \delta_t\,dt\right) = \exp\left(\int_{0}^{5} (0{,}04 + 0{,}006t)\,dt\right) = \exp\left(\left[0{,}04t + 0{,}003t^2\right]_{0}^{5}\right).
+\]
+\[
+a(5) = \exp(0{,}20 + 0{,}075) = e^{0{,}275} \approx 1{,}316531.
+\]
+Nilai akumulasi dari pokok Rp10 juta:
+\[
+AV = 10 \times 1{,}316531 = \mathbf{Rp13{,}1653 \text{ juta}}.
+\]
+\end{solusibox}
+
+\end{document}

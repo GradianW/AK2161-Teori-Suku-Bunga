@@ -49,6 +49,9 @@ Struktur direktori disusun secara modular per topik perkuliahan:
 - **`14 Callable dan Putable Bond/`**
   - `slides/`: Slide perkuliahan (`14 Callable dan Putable Bond.pdf`).
   - `catatan/` & `tugas-dan-latihan/`: Valuasi obligasi dengan fitur opsi penebusan (callable & putable) serta yield to worst.
+- **`15 Term Structure of Interest Rate/`**
+  - `slides/`: Slide perkuliahan (`15 Term Structure of Interest Rate.pdf`).
+  - `catatan/` & `tugas-dan-latihan/`: Analisis keuangan tingkat lanjut meliputi pengenalan inflasi, *yield curve* (*spot* & *forward rates*), durasi (*Macaulay* & *modified*), konveksitas, imunisasi (termasuk imunisasi lengkap), serta pencocokan aset dan kewajiban (*asset-liability matching*).
 - **`Past Problems/`**
   - Arsip soal latihan, ujian (UTS/UAS), dan soal ujian profesi/aktuarial sebelumnya.
 - **`Persiapan UTS/`**

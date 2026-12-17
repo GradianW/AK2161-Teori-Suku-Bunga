@@ -1,0 +1,190 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+\usepackage[top=1.5cm,bottom=1.5cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+
+\tcbset{
+    colback=gray!5,
+    colframe=black!75,
+    boxrule=0.6pt,
+    arc=1.5mm,
+    left=2.5mm,
+    right=2.5mm,
+    top=1.5mm,
+    bottom=1.5mm
+}
+
+\newcommand{\angl}[1]{\overline{#1|}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{Tugas Teori Suku Bunga (AK2161)}}\\[0.2em]
+    {\normalsize Topik 15: Durasi dan Konveksitas Obligasi (Slide Hal. 26 No. 1 \& 2)}
+\end{center}
+\vspace{-0.3em}
+\hrule
+\vspace{0.5em}
+
+% =============================================================
+% KOTAK SOAL
+% =============================================================
+\begin{tcolorbox}
+\textbf{Soal (Slide Hal. 26 No. 1 \& 2):} Dengan asumsi tingkat bunga efektif adalah $i = 8\%$ per tahun, tinjau dua instrumen obligasi berikut:
+\begin{enumerate}[label=\textbf{\arabic*.}, topsep=2pt, itemsep=1pt]
+    \item Obligasi tanpa bunga (\textit{zero-coupon bond}) berjangka waktu $10$ tahun.
+    \item Obligasi $10$ tahun dengan kupon $8\%$ per tahun (dibayar tahunan).
+\end{enumerate}
+\textbf{Diminta:}
+\begin{enumerate}[label=(\alph*), topsep=2pt, itemsep=1pt]
+    \item Hitung durasi Macaulay ($\bar{d}$) dari kedua obligasi tersebut.
+    \item Hitung lengkap parameter $\bar{d}$, $\bar{v}$ (durasi dimodifikasi), dan $\bar{c}$ (konveksitas) dari kedua obligasi.
+    \item Jelaskan interpretasi masing-masing parameter $\bar{d}$, $\bar{v}$, dan $\bar{c}$ untuk kedua obligasi.
+    \item Jelaskan perbedaan konveksitas (serta kompleksitas struktur dan perhitungannya) antara Obligasi 1 dan Obligasi 2.
+\end{enumerate}
+\end{tcolorbox}
+
+% =============================================================
+% BAGIAN 1: OBLIGASI 1 (ZERO-COUPON BOND 10 TAHUN)
+% =============================================================
+\section*{1. Obligasi 1: Obligasi Tanpa Bunga (\textit{Zero-Coupon Bond}) 10 Tahun}
+
+\textbf{Diketahui:} $n = 10$ tahun, $i = 8\% = 0{,}08$, $v = \frac{1}{1+i} = \frac{1}{1{,}08} \approx 0{,}925926$.\\
+Per $\$1$ nilai penebusan di akhir tahun ke-$10$, hanya ada satu arus kas tunggal $R_{10} = 1$ (dan $R_t = 0$ untuk $t = 1, \dots, 9$). Fungsi harga terhadap suku bunga $i$ adalah:
+\[
+    P_1(i) = (1+i)^{-10} = v^{10} \implies P_1(0{,}08) = (1{,}08)^{-10} = 0{,}463193.
+\]
+Turunan pertama dan kedua terhadap $i$:
+\[
+    P_1'(i) = -10(1+i)^{-11}, \qquad P_1''(i) = 10 \cdot 11 (1+i)^{-12} = 110(1+i)^{-12}.
+\]
+
+\textbf{Jawab (Perhitungan Parameter $\bar{d}_1$, $\bar{v}_1$, $\bar{c}_1$):}
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.4em, itemsep=3pt]
+    \item \textbf{Durasi Macaulay ($\bar{d}_1$):}
+    \[
+        \bar{d}_1 = \frac{\sum_{t=1}^{10} t\, v^t R_t}{\sum_{t=1}^{10} v^t R_t} = \frac{10 \cdot v^{10} \cdot 1}{v^{10} \cdot 1} = \mathbf{10{,}00\text{ tahun}}.
+    \]
+    \item \textbf{Durasi Dimodifikasi / Volatilitas ($\bar{v}_1$):}
+    \[
+        \bar{v}_1 = -\frac{P_1'(0{,}08)}{P_1(0{,}08)} = \frac{\bar{d}_1}{1 + i} = \frac{10}{1{,}08} = \mathbf{9{,}2593}.
+    \]
+    \item \textbf{Konveksitas ($\bar{c}_1$):}
+    \[
+        \bar{c}_1 = \frac{P_1''(0{,}08)}{P_1(0{,}08)} = \frac{110(1{,}08)^{-12}}{(1{,}08)^{-10}} = \frac{110}{(1{,}08)^2} = \frac{110}{1{,}1664} = \mathbf{94{,}3073 \approx 94{,}31}.
+    \]
+    \textit{(Catatan tambahan: konveksitas Macaulay $\bar{c}_{\text{Mac},1} = \frac{10^2 v^{10}}{v^{10}} = 100$ dan varians waktu pembayaran $\sigma_1^2 = \bar{c}_{\text{Mac},1} - \bar{d}_1^2 = 100 - 10^2 = 0$.)}
+\end{enumerate}
+
+\textbf{Interpretasi Obligasi 1:}
+Nilai $\bar{d}_1 = 10{,}00$ tahun menunjukkan bahwa karena tidak ada pembayaran kupon sebelum jatuh tempo, rata-rata waktu pengembalian investasi sama persis dengan masa jatuh temponya dan tidak bergantung pada suku bunga $i$. Dengan durasi dimodifikasi $\bar{v}_1 = 9{,}2593$, harga obligasi ini sangat sensitif terhadap perubahan bunga: kenaikan suku bunga $1\%$ akan menurunkan harga secara linear sekitar $9{,}26\%$. Sementara itu, konveksitas yang tinggi ($\bar{c}_1 = 94{,}31$) menandakan kurva harga--yield melengkung tajam ke atas, sehingga pada perubahan $\Delta i = \pm 1\%$ terdapat koreksi positif $+0{,}47\%$ (harga naik $+9{,}75\%$ saat bunga turun $1\%$ dan hanya turun $-8{,}81\%$ saat bunga naik $1\%$).
+
+\newpage
+
+% =============================================================
+% BAGIAN 2: OBLIGASI 2 (OBLIGASI KUPON 8% 10 TAHUN)
+% =============================================================
+\section*{2. Obligasi 2: Obligasi 10 Tahun dengan Kupon 8\% Tahunan}
+
+\textbf{Diketahui:} $n = 10$ tahun, laju kupon tahunan $r = 8\% = 0{,}08$, tingkat bunga efektif $i = 8\% = 0{,}08$, $v = \frac{1}{1{,}08} = 0{,}925926$, dan $v^{10} = (1{,}08)^{-10} = 0{,}463193$.\\
+Per $\$1$ nilai penebusan, arus kasnya adalah $R_t = 0{,}08$ untuk $t = 1, 2, \dots, 9$ dan $R_{10} = 1 + 0{,}08 = 1{,}08$.
+
+Pertama, hitung komponen anuitas pada $i = 0{,}08$:
+\begin{align*}
+    a_{\angl{10}|0{,}08} &= \frac{1 - (1{,}08)^{-10}}{0{,}08} = \frac{1 - 0{,}463193}{0{,}08} = 6{,}710081, \\
+    \ddot{a}_{\angl{10}|0{,}08} &= (1{,}08)\, a_{\angl{10}|0{,}08} = 1{,}08 \times 6{,}710081 = 7{,}246888, \\
+    (Ia)_{\angl{10}|0{,}08} &= \frac{\ddot{a}_{\angl{10}|0{,}08} - 10\,v^{10}}{0{,}08} = \frac{7{,}246888 - 10(0{,}463193)}{0{,}08} = \frac{2{,}614955}{0{,}08} = 32{,}6869 \approx 32{,}6872.
+\end{align*}
+Harga obligasi per $\$1$ nilai penebusan (karena $r = i = 8\%$, obligasi dijual \textit{at par}):
+\[
+    P_2(0{,}08) = 0{,}08\, a_{\angl{10}|0{,}08} + v^{10} = 0{,}08(6{,}710081) + 0{,}463193 = 0{,}536807 + 0{,}463193 = \mathbf{1{,}000000}.
+\]
+
+\textbf{Jawab (Perhitungan Parameter $\bar{d}_2$, $\bar{v}_2$, $\bar{c}_2$):}
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.4em, itemsep=3pt]
+    \item \textbf{Durasi Macaulay ($\bar{d}_2$):}
+    \begin{align*}
+        \bar{d}_2 &= \frac{\sum_{t=1}^{10} t\, v^t R_t}{P_2(0{,}08)} = \frac{0{,}08\,(Ia)_{\angl{10}|0{,}08} + 10\,v^{10}}{0{,}08\,a_{\angl{10}|0{,}08} + v^{10}} \\
+                  &= \frac{0{,}08(32{,}6872) + 10(0{,}463193)}{1{,}000000} = \frac{2{,}614976 + 4{,}631933}{1{,}000000} = \mathbf{7{,}2469 \approx 7{,}25\text{ tahun}}.
+    \end{align*}
+    \textit{(Cara cepat khusus obligasi par dengan $r = i$: $\bar{d}_2 = \ddot{a}_{\angl{10}|0{,}08} = (1{,}08)(6{,}710081) = 7{,}2469$ tahun.)}
+
+    \item \textbf{Durasi Dimodifikasi / Volatilitas ($\bar{v}_2$):}
+    \[
+        \bar{v}_2 = -\frac{P_2'(0{,}08)}{P_2(0{,}08)} = \frac{\bar{d}_2}{1 + i} = \frac{7{,}246888}{1{,}08} = \mathbf{6{,}7101}.
+    \]
+
+    \item \textbf{Konveksitas ($\bar{c}_2$):} Dihitung menggunakan rumus $\bar{c}_2 = \dfrac{\sum_{t=1}^{10} t(t+1)v^{t+2}R_t}{P_2(0{,}08)}$ melalui tabel arus kas per $\$1$ penebusan berikut:
+
+    \begin{center}
+    \footnotesize
+    \begin{tabular}{@{}rrrrrr@{}}
+    \toprule
+    $t$ & $R_t$ & $v^t = (1{,}08)^{-t}$ & $v^t R_t$ & $t v^{t+1} R_t$ & $t(t+1) v^{t+2} R_t$ \\ \midrule
+    1  & $0{,}08$ & $0{,}925926$ & $0{,}074074$ & $0{,}068587$ & $0{,}127013$ \\
+    2  & $0{,}08$ & $0{,}857339$ & $0{,}068587$ & $0{,}127013$ & $0{,}352814$ \\
+    3  & $0{,}08$ & $0{,}793832$ & $0{,}063507$ & $0{,}176407$ & $0{,}653360$ \\
+    4  & $0{,}08$ & $0{,}735030$ & $0{,}058802$ & $0{,}217787$ & $1{,}008271$ \\
+    5  & $0{,}08$ & $0{,}680583$ & $0{,}054447$ & $0{,}252068$ & $1{,}400377$ \\
+    6  & $0{,}08$ & $0{,}630170$ & $0{,}050414$ & $0{,}280075$ & $1{,}815303$ \\
+    7  & $0{,}08$ & $0{,}583490$ & $0{,}046679$ & $0{,}302551$ & $2{,}241115$ \\
+    8  & $0{,}08$ & $0{,}540269$ & $0{,}043222$ & $0{,}320159$ & $2{,}667994$ \\
+    9  & $0{,}08$ & $0{,}500249$ & $0{,}040020$ & $0{,}333499$ & $3{,}087957$ \\
+    10 & $1{,}08$ & $0{,}463193$ & $0{,}500249$ & $4{,}631935$ & $47{,}177115$ \\ \midrule
+    $\Sigma$ & & & $\mathbf{1{,}000000}$ & $\mathbf{6{,}710081}$ & $\mathbf{60{,}531320}$ \\ \bottomrule
+    \end{tabular}
+    \end{center}
+
+    Dari jumlah kolom tabel di atas diperoleh pengecekan dan konveksitas:
+    \begin{align*}
+        \bar{v}_2 &= \frac{\sum t v^{t+1} R_t}{P_2(0{,}08)} = \frac{6{,}710081}{1{,}000000} = 6{,}7101 \implies \bar{d}_2 = (1{,}08)(6{,}7101) = 7{,}25\text{ tahun}, \\
+        \bar{c}_2 &= \frac{\sum t(t+1) v^{t+2} R_t}{P_2(0{,}08)} = \frac{60{,}531320}{1{,}000000} = \mathbf{60{,}5313 \approx 60{,}53}.
+    \end{align*}
+    \textit{(Catatan tambahan: konveksitas Macaulay $\bar{c}_{\text{Mac},2} = \bar{c}_2(1+i)^2 - \bar{d}_2 = 60{,}531320(1{,}08)^2 - 7{,}246888 = 63{,}3568$ dan varians waktu arus kas $\sigma_2^2 = \bar{c}_{\text{Mac},2} - \bar{d}_2^2 = 63{,}356844 - (7{,}246888)^2 = 10{,}8395$.)}
+\end{enumerate}
+
+\textbf{Interpretasi Obligasi 2:}
+Meskipun berjangka waktu $10$ tahun, pembayaran kupon $8\%$ setiap tahun mempercepat pengembalian nilai kini sehingga durasi Macaulay-nya menjadi lebih singkat, yaitu $\bar{d}_2 = 7{,}25$ tahun ($2{,}75$ tahun lebih cepat daripada Obligasi 1) dan lebih likuid. Durasi dimodifikasi $\bar{v}_2 = 6{,}7101$ berarti harganya lebih stabil terhadap fluktuasi suku bunga: kenaikan suku bunga $1\%$ hanya menurunkan harga secara linear sekitar $6{,}71\%$. Konveksitas $\bar{c}_2 = 60{,}53$ menunjukkan kurva harga--yield tetap cembung ke atas namun lebih landai, memberikan koreksi positif $+0{,}30\%$ pada $\Delta i = \pm 1\%$ (harga naik $+7{,}02\%$ saat bunga turun $1\%$ dan turun $-6{,}42\%$ saat bunga naik $1\%$).
+
+% =============================================================
+% BAGIAN 3: PERBANDINGAN & PERBEDAAN KONVEKSITAS / KOMPLEKSITAS
+% =============================================================
+\section*{3. Perbandingan dan Perbedaan Konveksitas (serta Kompleksitas) Obligasi 1 vs. 2}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Parameter / Ukuran} & \textbf{Obligasi 1 (\textit{Zero-Coupon} 10 th)} & \textbf{Obligasi 2 (Kupon 8\%, 10 th)} \\ \midrule
+Durasi Macaulay ($\bar{d}$) & $10{,}00\text{ tahun}$ & $7{,}25\text{ tahun}$ \\
+Durasi Dimodifikasi ($\bar{v}$) & $9{,}2593$ & $6{,}7101$ \\
+Konveksitas ($\bar{c}$) & $94{,}31$ & $60{,}53$ \\
+Konveksitas Macaulay ($\bar{c}_{\text{Mac}}$) & $100{,}00$ & $63{,}36$ \\
+Varians Waktu Arus Kas ($\sigma^2$) & $0{,}00$ & $10{,}84$ \\
+Perubahan Harga Eksak ($\Delta i = -1\%$ / $+1\%$) & $+9{,}75\%$ / $-8{,}81\%$ & $+7{,}02\%$ / $-6{,}42\%$ \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Perbedaan Utama antara Obligasi 1 dan Obligasi 2:}
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.4em, itemsep=3pt]
+    \item \textbf{Perbedaan Konveksitas ($\bar{c}_1 = 94{,}31 > \bar{c}_2 = 60{,}53$):}
+    \begin{itemize}[leftmargin=1.2em, itemsep=1.5pt]
+        \item Secara matematis, konveksitas memenuhi hubungan $\bar{c} = \dfrac{\bar{c}_{\text{Mac}} + \bar{d}}{(1+i)^2} = \dfrac{\sigma^2 + \bar{d}^2 + \bar{d}}{(1+i)^2}$. Meskipun sebaran waktu arus kas Obligasi 1 bernilai nol ($\sigma_1^2 = 0$), nilai durasinya yang jauh lebih besar ($\bar{d}_1 = 10$ vs. $\bar{d}_2 = 7{,}25$) membuat suku $\bar{d}^2 + \bar{d}$ Obligasi 1 ($110$) jauh melampaui Obligasi 2 ($10{,}84 + 52{,}52 + 7{,}25 = 70{,}61$).
+        \item Secara finansial, untuk jatuh tempo yang sama ($10$ tahun), \textit{zero-coupon bond} selalu memiliki konveksitas lebih tinggi karena seluruh pembayaran terkonsentrasi di periode paling akhir ($t=10$), di mana faktor diskonto $(1+i)^{-10}$ sangat sensitif secara non-linear terhadap perubahan $i$. Akibatnya, Obligasi 1 memiliki kelengkungan kurva harga--yield yang lebih tajam dan efek asimetri keuntungan (naik lebih tinggi saat bunga turun, turun lebih tertahan relatif terhadap garis singgung saat bunga naik) yang lebih besar.
+    \end{itemize}
+
+    \item \textbf{Perbedaan Kompleksitas Struktur dan Perhitungan:}
+    \begin{itemize}[leftmargin=1.2em, itemsep=1.5pt]
+        \item \textbf{Obligasi 1 (Struktur Sederhana):} Hanya memiliki $1$ arus kas tunggal di $t=10$, sehingga tidak mengandung risiko reinvestasi kupon. Perhitungan $\bar{d}$, $\bar{v}$, dan $\bar{c}$ dapat diselesaikan langsung dengan rumus turunan aljabar tertutup tanpa memerlukan tabel arus kas.
+        \item \textbf{Obligasi 2 (Struktur Lebih Kompleks):} Memiliki $10$ arus kas yang tersebar di $t = 1, 2, \dots, 10$ ($\sigma_2^2 = 10{,}84 > 0$), sehingga memunculkan risiko reinvestasi atas kupon yang diterima lebih awal dan membuat perhitungannya membutuhkan tabel penjumlahan arus kas atau rumus anuitas meningkat $(Ia)_{\angl{10}|i}$.
+    \end{itemize}
+\end{enumerate}
+
+\end{document}

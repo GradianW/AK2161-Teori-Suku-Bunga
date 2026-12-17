@@ -1,0 +1,802 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{geometry}
+\usepackage{tcolorbox}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning}
+
+\geometry{
+    top=2.5cm,
+    bottom=2.5cm,
+    left=2.5cm,
+    right=2.5cm
+}
+
+\tcbuselibrary{skins,breakable}
+
+% Skema Warna Harmonis (Konsisten dengan modul perkuliahan sebelumnya)
+\definecolor{primaryblue}{RGB}{24, 76, 120}
+\definecolor{accentblue}{RGB}{70, 130, 180}
+\definecolor{boxbg}{RGB}{245, 248, 252}
+\definecolor{darkgreen}{RGB}{34, 139, 34}
+\definecolor{greenbg}{RGB}{245, 252, 245}
+\definecolor{darkred}{RGB}{178, 34, 34}
+\definecolor{redbg}{RGB}{254, 246, 246}
+\definecolor{darkorange}{RGB}{205, 92, 0}
+\definecolor{orangebg}{RGB}{255, 250, 242}
+
+% Notasi Aktuaria Standar
+\newcommand{\angl}[1]{\overline{#1|}}
+
+% Lingkungan Kotak Khusus (Custom Environments)
+\newtcolorbox{definitionbox}[1][]{
+    enhanced,
+    breakable,
+    colback=boxbg,
+    colframe=primaryblue,
+    fonttitle=\bfseries\sffamily,
+    title={#1},
+    boxrule=0.8pt,
+    titlerule=0pt,
+    coltitle=white,
+    colbacktitle=primaryblue,
+    arc=3mm,
+    boxsep=2mm
+}
+
+\newtcolorbox{examplebox}[1][]{
+    enhanced,
+    breakable,
+    colback=white,
+    colframe=accentblue,
+    fonttitle=\bfseries\sffamily,
+    title={#1},
+    boxrule=0.8pt,
+    arc=2mm,
+    coltitle=white,
+    colbacktitle=accentblue,
+    boxsep=2mm
+}
+
+\newtcolorbox{theorembox}[1][]{
+    enhanced,
+    breakable,
+    colback=greenbg,
+    colframe=darkgreen,
+    fonttitle=\bfseries\sffamily,
+    title={#1},
+    boxrule=0.8pt,
+    arc=2mm,
+    coltitle=white,
+    colbacktitle=darkgreen,
+    boxsep=2mm
+}
+
+\newtcolorbox{notebox}[1][]{
+    enhanced,
+    breakable,
+    colback=white,
+    colframe=gray!60,
+    fonttitle=\bfseries\sffamily,
+    title={#1},
+    boxrule=0.5pt,
+    arc=2mm,
+    coltitle=black!80,
+    colbacktitle=gray!20,
+    boxsep=2mm
+}
+
+\newtcolorbox{warningbox}[1][]{
+    enhanced,
+    breakable,
+    colback=orangebg,
+    colframe=darkorange,
+    fonttitle=\bfseries\sffamily,
+    title={#1},
+    boxrule=0.8pt,
+    arc=2mm,
+    coltitle=white,
+    colbacktitle=darkorange,
+    boxsep=2mm
+}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primaryblue,
+    urlcolor=accentblue,
+    citecolor=primaryblue,
+    pdftitle={Catatan Kuliah AK2161: 15 Term Structure of Interest Rate},
+    pdfauthor={Teori Suku Bunga ITB}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\title{\textbf{\LARGE Catatan Kuliah Teori Suku Bunga}\\[0.3em]
+\Large Pertemuan 15: \textit{Term Structure of Interest Rate}\\[0.15em]
+\Large \& Analisis Keuangan Tingkat Lanjut\\[0.2em]
+\large Inflasi, \textit{Yield Curve}, Durasi, Konveksitas, Imunisasi, ALM, \& Imunisasi Lengkap}
+\author{\textbf{Referensi:} Stephen G. Kellison, \textit{The Theory of Interest} (3rd ed., Bab 9)\\[0.1em]
+\& Slide Perkuliahan AK2161 ITB}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\vspace{1em}
+\noindent\rule{\textwidth}{0.4pt}
+\vspace{1.2em}
+
+% =========================================================================
+% BAGIAN 1: PENGENALAN INFLASI
+% =========================================================================
+\section{Pengenalan Inflasi (Slide Hal. 4--9)}
+
+Pada pertemuan-pertemuan sebelumnya, kita selalu menggunakan satu tingkat suku bunga yang dianggap mewakili imbal hasil pasar secara langsung tanpa memperhitungkan perubahan daya beli uang. Dalam realitas ekonomi, terdapat korelasi positif yang kuat antara tingkat suku bunga pasar dan tingkat inflasi: ketika inflasi meningkat, pemberi pinjaman menuntut suku bunga yang lebih tinggi untuk mengkompensasi penurunan daya beli modal mereka, sementara peminjam bersedia membayar suku bunga lebih tinggi karena mereka akan melunasi utang dengan uang yang daya belinya lebih rendah.
+
+\subsection{Suku Bunga Nominal, Suku Bunga Riil, dan Persamaan Fisher}
+
+\begin{definitionbox}[Definisi Tingkat Bunga Nominal, Riil, dan Inflasi]
+Misalkan untuk satu periode pengukuran:
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item $i$: \textbf{tingkat suku bunga nominal} (\textit{nominal interest rate}), yakni suku bunga yang tercatat dan berlaku di pasar.
+    \item $r$: \textbf{tingkat inflasi} (\textit{rate of inflation}), yang diasumsikan konstan per periode.
+    \item $i'$: \textbf{tingkat suku bunga riil} (\textit{real interest rate}), yakni tingkat suku bunga murni setelah pengaruh inflasi dihilangkan.
+\end{itemize}
+\end{definitionbox}
+
+Hubungan eksak antara ketiga besaran di atas dinyatakan oleh \textbf{Persamaan Fisher}:
+\begin{equation}
+    1 + i = (1 + i')(1 + r)
+\end{equation}
+Dengan menguraikan ruas kanan dan menyelesaikan masing-masing variabel, diperoleh:
+\begin{align}
+    i &= i' + r + i'r \\
+    1 + i' &= \frac{1 + i}{1 + r} \\
+    i' &= \frac{i - r}{1 + r}
+\end{align}
+
+\begin{notebox}[Catatan Praktis \& Aproksimasi Kasar]
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Aproksimasi:} Dalam praktik sering digunakan aturan praktis $i' \approx i - r$, namun rumus ini sedikit \textbf{melebih-lebihkan} nilai $i'$ yang sebenarnya ketika $r > 0$, karena mengabaikan pembagi $(1+r)$.
+    \item \textbf{Keterbatasan empiris:} Hubungan $1+i = (1+i')(1+r)$ tidak bersifat eksak secara empiris karena suku bunga riil tidak sepenuhnya konstan dari waktu ke waktu, adanya masalah pengukuran indeks harga (seperti IHK/CPI), serta jeda waktu (\textit{time lag}) antara inflasi yang diharapkan dan realisasinya.
+    \item \textbf{Suku bunga riil negatif:} Meskipun biasanya diasumsikan $i > r > 0$ sehingga $i' > 0$, pada periode inflasi tinggi (misalnya AS tahun 1979--1981 dengan inflasi $>10\%$ sedangkan bunga tabungan $\approx 7\%$), dapat terjadi $i < r$ sehingga $i' < 0$: nilai \textit{nominal} tabungan naik, tetapi \textit{daya beli riil}-nya justru turun!
+\end{itemize}
+\end{notebox}
+
+\subsection{Nilai Kini Anuitas Terindeks Inflasi \& Daya Beli Masa Depan}
+
+Misalkan suatu kewajiban membayar jumlah dasar $R$ pada waktu $0$, namun setiap pembayaran di akhir periode $t = 1, 2, \dots, n$ disesuaikan (\textit{indexed}) terhadap inflasi $r$, sehingga pembayaran aktual pada akhir periode ke-$t$ adalah $R(1+r)^t$. Jika didiskontokan pada tingkat bunga nominal pasar $i$, maka nilai kini (\textit{present value}) kewajiban tersebut dapat dihitung dengan dua cara yang \textbf{ekuivalen secara numerik}:
+
+\begin{theorembox}[Ekuivalensi Valuasi Nominal vs. Riil (Slide Hal. 6--7)]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item \textbf{Pendekatan Nominal} (mendiskontokan arus kas berinflasi dengan bunga nominal $i$):
+    \begin{equation}
+        PV = R \left[ \frac{1+r}{1+i} + \left(\frac{1+r}{1+i}\right)^2 + \dots + \left(\frac{1+r}{1+i}\right)^n \right] = R(1+r)\frac{1 - \left(\frac{1+r}{1+i}\right)^n}{i - r}
+    \end{equation}
+    \item \textbf{Pendekatan Riil} (mendiskontokan arus kas dasar tanpa inflasi dengan bunga riil $i' = \frac{i-r}{1+r}$):
+    \begin{equation}
+        PV = R \left[ \frac{1}{1+i'} + \frac{1}{(1+i')^2} + \dots + \frac{1}{(1+i')^n} \right] = R\, a_{\angl{n}|i'}
+    \end{equation}
+\end{enumerate}
+\end{theorembox}
+
+\begin{warningbox}[Koreksi Tipografi Slide Hal. 6 \& Tiga Aturan Emas Diskonto]
+Pada Slide Hal. 6 Persamaan (3), penyebut tertulis $1 - r$, yang seharusnya adalah \textbf{$i - r$} karena jumlah deret geometri $R \sum_{t=1}^n \left(\frac{1+r}{1+i}\right)^t = R\frac{1+r}{1+i} \cdot \frac{1 - \left(\frac{1+r}{1+i}\right)^n}{1 - \frac{1+r}{1+i}} = R(1+r)\frac{1 - \left(\frac{1+r}{1+i}\right)^n}{i - r}$.
+
+\vspace{0.4em}
+\textbf{Tiga Aturan Praktis Mendiskontokan Arus Kas:}
+\begin{enumerate}[leftmargin=1.5em, itemsep=1pt]
+    \item Jika pembayaran masa depan \textbf{tidak} dipengaruhi inflasi (tetap dalam nominal), diskontokan dengan \textbf{suku bunga nominal $i$}.
+    \item Jika pembayaran masa depan \textbf{sudah} disesuaikan terhadap inflasi dalam nominal pembayarannya, diskontokan juga dengan \textbf{suku bunga nominal $i$}.
+    \item Jika pembayaran masa depan terpengaruh inflasi \textbf{tetapi} penyesuaiannya \textbf{belum} tercermin dalam angka pembayaran (masih dalam daya beli hari ini), diskontokan dengan \textbf{suku bunga riil $i'$}.
+\end{enumerate}
+\end{warningbox}
+
+Sementara itu, untuk investasi sebesar $A$ dolar selama $n$ periode pada bunga nominal $i$ dan inflasi $r$:
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Nilai Masa Depan Nominal:} $FV_{\text{nom}} = A(1+i)^n$.
+    \item \textbf{Daya Beli Riil di Akhir Periode ke-$n$:} $FV_{\text{riil}} = A \frac{(1+i)^n}{(1+r)^n} = A(1+i')^n$.
+\end{itemize}
+
+\begin{examplebox}[Contoh 1: Kewajiban Klaim Asuransi Terindeks IHK (Slide Hal. 9)]
+Sebuah perusahaan asuransi melakukan pembayaran tahunan atas penyelesaian gugatan cedera pribadi. Pembayaran sebesar $\$24.000$ baru saja dilakukan (waktu $t=0$), dan masih tersisa $10$ pembayaran lagi yang jatuh tempo pada akhir tahun ke-$1, 2, \dots, 10$. Pembayaran masa depan diindeks ke IHK yang diasumsikan naik $5\%$ per tahun. Tentukan nilai sekarang dari sisa kewajiban jika suku bunga pasar $i = 8\%$.
+
+\textbf{Penyelesaian:}
+Diketahui $R = 24.000$, $n = 10$, $r = 0{,}05$, dan $i = 0{,}08$.
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Cara 1 (Pendekatan Nominal):}
+    \begin{align*}
+        PV &= 24.000(1{,}05)\frac{1 - \left(\frac{1{,}05}{1{,}08}\right)^{10}}{0{,}08 - 0{,}05} = 25.200 \times \frac{1 - 0{,}754476}{0{,}03} \\
+           &= \mathbf{\$206.225{,}56} \approx \mathbf{\$206.226}.
+    \end{align*}
+    \item \textbf{Cara 2 (Pendekatan Riil):} Hitung suku bunga riil terlebih dahulu:
+    \[
+        i' = \frac{0{,}08 - 0{,}05}{1 + 0{,}05} = \frac{0{,}03}{1{,}05} \approx 0{,}02857143 \ (2{,}8571\%).
+    \]
+    Maka nilai sekarangnya adalah:
+    \begin{align*}
+        PV &= 24.000 \, a_{\angl{10}|0{,}02857143} = 24.000 \cdot \frac{1 - (1{,}02857143)^{-10}}{0{,}02857143} \\
+           &= \mathbf{\$206.225{,}56} \approx \mathbf{\$206.226}.
+    \end{align*}
+\end{itemize}
+Kedua pendekatan menghasilkan nilai yang persis sama.
+\end{examplebox}
+
+% =========================================================================
+% BAGIAN 2: YIELD CURVE, SPOT RATE, DAN FORWARD RATE
+% =========================================================================
+\section{\textit{Yield Curve}, \textit{Spot Rate}, dan \textit{Forward Rate} (Slide Hal. 10--19)}
+
+Dalam dunia nyata, suku bunga tidak hanya bergantung pada risiko kredit atau inflasi, tetapi juga pada \textbf{lama periode investasi} (\textit{tenor}). Hubungan antara suku bunga dan jangka waktu investasi pada satu titik waktu tertentu disebut \textbf{struktur jangka waktu suku bunga} (\textit{term structure of interest rates}), yang representasi grafisnya disebut \textbf{\textit{yield curve}}.
+
+\subsection{Bentuk \textit{Yield Curve}, Teori Penjelas, dan \textit{Stripped Treasury}}
+
+\begin{table}[h!]
+\centering
+\caption{Struktur Jangka Waktu Hipotetis Suku Bunga (Slide Tabel 1)}
+\label{tab:spot_rates}
+\begin{tabular}{@{}cc@{}}
+\toprule
+\textbf{Lama Investasi ($t$)} & \textbf{\textit{Spot Rate} ($i_t$)} \\ \midrule
+1 tahun & $7{,}00\%$ \\
+2 tahun & $8{,}00\%$ \\
+3 tahun & $8{,}75\%$ \\
+4 tahun & $9{,}25\%$ \\
+5 tahun & $9{,}50\%$ \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.78\textwidth,
+    height=5.8cm,
+    xlabel={Jangka Waktu Investasi $t$ (tahun)},
+    ylabel={Tingkat Bunga Spot $i_t$ (\%)},
+    xmin=1, xmax=5,
+    ymin=6.2, ymax=10.2,
+    xtick={1,2,3,4,5},
+    ytick={6.5,7.0,7.5,8.0,8.5,9.0,9.5,10.0},
+    grid=major,
+    grid style={dashed, gray!35},
+    legend pos=south east,
+    legend style={font=\footnotesize, draw=gray!50, fill=white, fill opacity=0.9}
+]
+% Normal yield curve (Table 1)
+\addplot[color=primaryblue, very thick, mark=*, mark size=2.2pt, smooth] coordinates {
+    (1, 7.00) (2, 8.00) (3, 8.75) (4, 9.25) (5, 9.50)
+};
+\addlegendentry{Normal (\textit{Upward Sloping}, Tabel 1)}
+
+% Flat yield curve
+\addplot[color=darkgreen, thick, dashed, mark=square*, mark size=1.8pt] coordinates {
+    (1, 8.25) (2, 8.25) (3, 8.25) (4, 8.25) (5, 8.25)
+};
+\addlegendentry{Datar (\textit{Flat})}
+
+% Inverted yield curve
+\addplot[color=darkred, thick, dashdotted, mark=triangle*, mark size=2.2pt, smooth] coordinates {
+    (1, 9.60) (2, 8.90) (3, 8.30) (4, 7.80) (5, 7.40)
+};
+\addlegendentry{Terbalik (\textit{Inverted})}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+Terdapat tiga bentuk utama \textit{yield curve}:
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{\textit{Normal Yield Curve} (Meningkat):} Suku bunga jangka panjang lebih tinggi daripada jangka pendek (paling umum di pasar). Dijelaskan oleh tiga teori klasik:
+    \begin{itemize}[leftmargin=1.2em, itemsep=1pt]
+        \item \textbf{Teori Ekspektasi (\textit{Expectations Theory}):} Mayoritas pelaku pasar memperkirakan suku bunga akan naik di masa depan.
+        \item \textbf{Teori Preferensi Likuiditas (\textit{Liquidity Preference Theory}):} Investor lebih suka memegang aset jangka pendek yang lebih likuid, sehingga menuntut imbal hasil lebih tinggi untuk bersedia mengunci dananya lebih lama.
+        \item \textbf{Teori Premi Inflasi (\textit{Inflation Premium Theory}):} Ketidakpastian inflasi jangka panjang membuat investor meminta kompensasi lebih besar, karena aset jangka panjang lebih sensitif terhadap gejolak suku bunga.
+    \end{itemize}
+    \item \textbf{\textit{Inverted Yield Curve} (Terbalik / Menurun):} Suku bunga jangka pendek melebihi jangka panjang (misalnya di AS awal 1980-an akibat kebijakan moneter ketat dan inflasi tinggi sementara suku bunga jangka panjang diperkirakan turun kembali ke kondisi normal).
+    \item \textbf{\textit{Flat Yield Curve} (Datar):} Suku bunga relatif sama lintas tenor; terjadi pada masa stabilitas ekonomi di mana pasar tidak memperkirakan perubahan drastis inflasi.
+\end{enumerate}
+
+\textbf{\textit{Stripped Treasury} (STRIPS):} Di pasar obligasi, \textit{spot rate} bebas risiko untuk berbagai tenor diamati langsung dari imbal hasil \textit{zero-coupon bond} hasil pemisahan (\textit{stripping}) setiap kupon dan pokok penebusan sekuritas pemerintah (\textit{Treasury}) menjadi sekuritas tanpa kupon terpisah.
+
+\subsection{Valuasi dengan \textit{Spot Rate} vs. \textit{Yield Rate} Konstan}
+
+Menggunakan satu \textit{yield rate} konstan $i$ (IRR) pada persamaan $P(i) = \sum_{t=0}^n v^t R_t$ mengabaikan perbedaan nilai uang berdasarkan jatuh tempo masing-masing arus kas. Prosedur yang lebih akurat secara ekonomi adalah mendiskontokan setiap arus kas $R_t$ dengan \textbf{\textit{spot rate}} $i_t$ yang sesuai dengan jatuh temponya:
+\begin{equation}
+    P(i_*) = \sum_{t=0}^n (1 + i_t)^{-t} R_t
+\end{equation}
+Implikasi pentingnya: dua obligasi berdurasi jatuh tempo sama (misal 10 tahun) dengan kupon berbeda ($5\%$ vs $10\%$) mungkin tampak setara pada satu YTM yang sama, tetapi ketika dinilai memakai \textit{yield curve} yang menanjak, kesetaraan tersebut hilang karena obligasi berkupon $5\%$ memiliki proporsi arus kas lebih besar di akhir (lebih ``panjang'') dibanding obligasi berkupon $10\%$.
+
+\subsection{Tingkat Bunga \textit{Forward} (\textit{Forward Rate})}
+
+\begin{definitionbox}[Definisi \& Rumus \textit{Forward Rate}]
+\textbf{\textit{Forward rate}} adalah tingkat suku bunga \textit{spot} yang disepakati saat ini untuk transaksi peminjaman atau reinvestasi yang baru akan dimulai di masa depan (ditangguhkan).
+
+Misalkan $f_{[t, t+k]}$ menyatakan \textit{forward rate} efektif per periode untuk interval dari waktu $t$ hingga $t+k$ (yaitu suku bunga \textit{spot} berjangka $k$ tahun yang ditangguhkan selama $t$ tahun). Prinsip bebas arbitrase mensyaratkan strategi investasi langsung $(t+k)$ tahun harus ekuivalen dengan investasi $t$ tahun lalu digulung (\textit{roll over}) selama $k$ tahun pada laju $f_{[t,t+k]}$:
+\begin{equation}
+    (1 + i_{t+k})^{t+k} = (1 + i_t)^t \left(1 + f_{[t, t+k]}\right)^k
+\end{equation}
+Khusus untuk $k = 1$ (suku bunga \textit{forward} 1 tahun pada tahun ke-$(t+1)$):
+\begin{equation}
+    1 + f_{[t, t+1]} = \frac{(1 + i_{t+1})^{t+1}}{(1 + i_t)^t} \implies f_{[t, t+1]} = \frac{(1 + i_{t+1})^{t+1}}{(1 + i_t)^t} - 1
+\end{equation}
+Untuk $k \ge 1$ secara umum:
+\begin{equation}
+    f_{[t, t+k]} = \left[\frac{(1 + i_{t+k})^{t+k}}{(1 + i_t)^t}\right]^{1/k} - 1
+\end{equation}
+\end{definitionbox}
+
+\textbf{Contoh Keputusan Peminjaman (Slide Hal. 16):} Berdasarkan Tabel~\ref{tab:spot_rates}, $i_1 = 7\%$ dan $i_2 = 8\%$. Perusahaan yang ingin meminjam selama 2 tahun memiliki dua opsi: (1) meminjam langsung 2 tahun di bunga $8\%$, atau (2) meminjam 1 tahun di bunga $7\%$ lalu meminjam ulang di tahun ke-2 pada suku bunga \textit{spot} 1 tahun yang berlaku saat itu. Suku bunga \textit{forward} impasnya adalah:
+\[
+    (1{,}08)^2 = (1{,}07)(1 + f_{[1,2]}) \implies f_{[1,2]} = \frac{1{,}1664}{1{,}07} - 1 = 0{,}090093 \approx \mathbf{9{,}01\%}.
+\]
+(Catatan: pada Slide Hal. 16 terdapat salah ketik desimal $0{,}091$, nilai tepatnya adalah $0{,}090093 = 9{,}01\%$.)
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item Jika perusahaan memperkirakan suku bunga tahun ke-2 aktual $> 9{,}01\%$, pilih \textbf{Opsi 1} (kunci bunga $8\%$ selama 2 tahun).
+    \item Jika perusahaan memperkirakan suku bunga tahun ke-2 aktual $< 9{,}01\%$, pilih \textbf{Opsi 2} (pinjam 1 tahun dulu lalu \textit{roll over}).
+\end{itemize}
+
+\begin{examplebox}[Contoh 2 \& 3: Valuasi Anuitas Menggunakan \textit{Spot} dan \textit{Forward Curve} (Slide Hal. 18--19)]
+\textbf{(a) Contoh 2:} Hitung nilai kini dari pembayaran $\$1.000$ setiap akhir tahun selama $5$ tahun menggunakan \textit{spot rate} Tabel~\ref{tab:spot_rates}, dan tentukan \textit{yield rate} tunggal yang ekuivalen!
+\[
+    PV = 1.000\left[(1{,}07)^{-1} + (1{,}08)^{-2} + (1{,}0875)^{-3} + (1{,}0925)^{-4} + (1{,}095)^{-5}\right] = \mathbf{\$3.906{,}63}.
+\]
+\textit{Yield rate} tunggal $i$ memenuhi $1.000\,a_{\angl{5}|i} = 3.906{,}63 \implies a_{\angl{5}|i} = 3{,}90663$. Dengan iterasi numerik (Newton-Raphson / biseksi), diperoleh $i \approx \mathbf{8{,}83\%}$.
+
+\vspace{0.4em}
+\textbf{(b) Contoh 3:} Tentukan nilai kini sisa pembayaran anuitas di atas tepat setelah $2$ pembayaran dilakukan (pada $t=2$), jika kurva \textit{forward} yang berlaku di $t=2$ diperkirakan $1\%$ lebih tinggi daripada \textit{spot rate} saat ini untuk seluruh tenor!
+\textit{Jawab:} Pada $t=2$, tersisa $3$ pembayaran (jatuh tempo $1, 2, 3$ tahun lagi dari $t=2$). Suku bunga yang dipakai adalah \textit{spot rate} tenor $1, 2, 3$ tahun (bukan $3, 4, 5$ tahun!) ditambah $1\%$, yaitu $8{,}00\%$, $9{,}00\%$, dan $9{,}75\%$:
+\[
+    PV_2 = 1.000\left[(1{,}08)^{-1} + (1{,}09)^{-2} + (1{,}0975)^{-3}\right] = \mathbf{\$2.524{,}07}.
+\]
+\end{examplebox}
+
+% =========================================================================
+% BAGIAN 3: DURASI (DURATION)
+% =========================================================================
+\section{Durasi (\textit{Duration}) (Slide Hal. 20--27)}
+
+Untuk membandingkan ``panjang efektif'' dua portofolio atau obligasi dengan jatuh tempo sama tetapi pola kupon berbeda, jangka waktu jatuh tempo (\textit{term to maturity}) saja tidak memadai. Kita memerlukan rata-rata tertimbang waktu arus kas.
+
+\subsection{Metode Waktu yang Disamakan, Durasi Macaulay, dan Durasi Dimodifikasi}
+
+\begin{definitionbox}[Tiga Ukuran Waktu Arus Kas (Slide Hal. 20--24)]
+Misalkan suatu instrumen menghasilkan arus kas $R_1, R_2, \dots, R_n$ pada waktu $1, 2, \dots, n$, dan $P(i) = \sum_{t=1}^n v^t R_t$ adalah nilai kininya pada tingkat bunga efektif $i$ (dengan $v = (1+i)^{-1}$).
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.5em, itemsep=3pt]
+    \item \textbf{Metode Waktu yang Disamakan (\textit{Method of Equated Time}):} Rata-rata tertimbang waktu dengan bobot nominal pembayaran $R_t$ (tanpa pendiskontoan):
+    \begin{equation}
+        \bar{t} = \frac{\sum_{t=1}^n t \cdot R_t}{\sum_{t=1}^n R_t}
+    \end{equation}
+    \item \textbf{Durasi Macaulay ($\bar{d}$):} Rata-rata tertimbang waktu dengan bobot \textbf{nilai kini} masing-masing pembayaran $v^t R_t$:
+    \begin{equation}
+        \bar{d} = \frac{\sum_{t=1}^n t v^t R_t}{\sum_{t=1}^n v^t R_t} = \frac{\sum_{t=1}^n t (1+i)^{-t} R_t}{P(i)}
+    \end{equation}
+    \item \textbf{Durasi yang Dimodifikasi / Volatilitas ($\bar{v}$):} Ukuran laju perubahan relatif nilai kini terhadap perubahan tingkat bunga $i$:
+    \begin{equation}
+        \bar{v} = -\frac{P'(i)}{P(i)} = \frac{\sum_{t=1}^n t (1+i)^{-t-1} R_t}{\sum_{t=1}^n (1+i)^{-t} R_t} = \frac{\bar{d}}{1 + i}
+    \end{equation}
+\end{enumerate}
+\end{definitionbox}
+
+\begin{notebox}[Perbandingan Obligasi Kupon $5\%$ vs. $10\%$ dengan $\bar{t}$ (Slide Hal. 21)]
+Untuk obligasi 10 tahun bernilai par $100$ dengan kupon tahunan:
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item Kupon $5\%$: $\bar{t} = \dfrac{1\cdot 5 + 2\cdot 5 + \dots + 10\cdot 5 + 10\cdot 100}{5 + 5 + \dots + 5 + 100} = \dfrac{275 + 1.000}{50 + 100} = \mathbf{8{,}50\text{ tahun}}$.
+    \item Kupon $10\%$: $\bar{t} = \dfrac{1\cdot 10 + 2\cdot 10 + \dots + 10\cdot 10 + 10\cdot 100}{10 + 10 + \dots + 10 + 100} = \dfrac{550 + 1.000}{100 + 100} = \mathbf{7{,}75\text{ tahun}}$.
+\end{itemize}
+Obligasi berkupon lebih kecil memiliki rata-rata waktu pembayaran lebih panjang.
+\end{notebox}
+
+\subsection{Sifat-Sifat Penting, Aproksimasi Linear, dan Durasi Portofolio}
+
+\begin{theorembox}[Sifat Fundamental Durasi Macaulay \& Sensitivitas (Slide Hal. 22--25)]
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Jika $i = 0$:} $v = 1$, sehingga $\bar{d} = \bar{t}$. Metode waktu yang disamakan adalah kasus khusus durasi saat bunga diabaikan.
+    \item \textbf{Pembayaran tunggal ($R_n > 0$ saja):} $\bar{d} = n$ (tidak bergantung pada $i$ maupun besarnya pembayaran; berlaku untuk \textit{zero-coupon bond}).
+    \item \textbf{Kemonotonan terhadap $i$:} $\bar{d}$ adalah fungsi \textbf{menurun} terhadap $i$:
+    \begin{equation}
+        \frac{d\bar{d}}{di} = -v\,\frac{\left[\sum v^t R_t\right]\left[\sum t^2 v^t R_t\right] - \left[\sum t v^t R_t\right]^2}{\left[\sum v^t R_t\right]^2} = -v\,\sigma^2 < 0
+    \end{equation}
+    di mana $\sigma^2 \ge 0$ adalah varians waktu pembayaran dengan bobot distribusi nilai kini $v^t R_t / P(i)$.
+    \item \textbf{Aproksimasi Harga Orde-1:} Untuk perubahan kecil $h = \Delta i$,
+    \begin{equation}
+        P(i + h) \approx P(i)\left(1 - h\bar{v}\right) \iff \frac{\Delta P}{P(i)} \approx -h\bar{v} = -\frac{\bar{d}}{1+i}\Delta i
+    \end{equation}
+    \item \textbf{Durasi Portofolio:} Jika suatu portofolio terdiri dari $m$ aset bernilai kini $P_1, \dots, P_m$ dengan total nilai $P_{\text{port}} = \sum_{k=1}^m P_k$ dan bobot nilai $w_k = P_k / P_{\text{port}}$, maka:
+    \begin{equation}
+        \bar{d}_{\text{port}} = \sum_{k=1}^m w_k \bar{d}_k \qquad \text{dan} \qquad \bar{v}_{\text{port}} = \sum_{k=1}^m w_k \bar{v}_k
+    \end{equation}
+    \item \textbf{Batasan Asumsi:} Seluruh rumus di atas mengasumsikan arus kas $R_t$ \textbf{tidak bergantung pada $i$}. Untuk instrumen dengan opsi tertanam seperti \textit{callable bond} atau hipotek dengan fitur pelunasan dipercepat (\textit{prepayment}), rumus ini tidak lagi valid secara langsung.
+\end{enumerate}
+\end{theorembox}
+
+\begin{examplebox}[Contoh 4: Perhitungan Durasi Empat Instrumen Investasi pada $i = 8\%$ (Slide Hal. 26--27)]
+Hitunglah durasi Macaulay $\bar{d}$ keempat investasi berikut pada suku bunga efektif $i = 8\%$:
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.5em, itemsep=4pt]
+    \item \textbf{Obligasi tanpa kupon (\textit{zero-coupon}) 10 tahun:} Hanya ada satu arus kas di $t = 10$, maka $\bar{d} = \mathbf{10{,}00\text{ tahun}}$.
+    \item \textbf{Obligasi 10 tahun dengan kupon $8\%$ per tahun:} Per $\$1$ nilai penebusan ($R_t = 0{,}08$ untuk $t=1\dots 9$, dan $R_{10} = 1{,}08$):
+    \[
+        \bar{d} = \frac{0{,}08\,(Ia)_{\angl{10}|0{,}08} + 10\,v^{10}}{0{,}08\,a_{\angl{10}|0{,}08} + v^{10}} = \frac{0{,}08(32{,}6872) + 10(0{,}463193)}{0{,}08(6{,}710081) + 0{,}463193} = \frac{7{,}2469}{1{,}0000} = \mathbf{7{,}25\text{ tahun}}.
+    \]
+    (Lebih pendek daripada obligasi tanpa kupon karena adanya pembayaran kupon sebelum jatuh tempo.)
+    \item \textbf{Hipotek (\textit{level mortgage}) 10 tahun:} Cicilan sama besar setiap tahun ($R_t = 1$ per $\$1$ cicilan):
+    \[
+        \bar{d} = \frac{(Ia)_{\angl{10}|0{,}08}}{a_{\angl{10}|0{,}08}} = \frac{32{,}6872}{6{,}7101} = \mathbf{4{,}87\text{ tahun}}.
+    \]
+    (Jauh lebih pendek daripada obligasi kupon 10 tahun karena setiap cicilan hipotek langsung mengangsur sebagian pokok, tidak menunggu $t=10$.)
+    \item \textbf{Saham preferen (perpetuitas dividen tetap):} Dividen tetap selamanya ($R_t = 1$ untuk $t = 1, 2, \dots$):
+    \[
+        \bar{d} = \frac{(Ia)_{\angl{\infty}|0{,}08}}{a_{\angl{\infty}|0{,}08}} = \frac{(1 + i)/i^2}{1/i} = \frac{1 + i}{i} = \frac{1{,}08}{0{,}08} = \mathbf{13{,}50\text{ tahun}}.
+    \]
+\end{enumerate}
+\end{examplebox}
+
+% =========================================================================
+% BAGIAN 4: KONVEKSITAS (CONVEXITY)
+% =========================================================================
+\section{Konveksitas (\textit{Convexity}) (Slide Hal. 28--39)}
+
+Aproksimasi linear menggunakan durasi yang dimodifikasi ($\bar{v}$) hanya akurat untuk perubahan tingkat bunga yang sangat kecil, karena kurva harga terhadap suku bunga $P(i)$ berbentuk \textbf{melengkung cembung ke atas} (\textit{convex}). Untuk menangkap kelengkungan ini, diperlukan turunan kedua $P''(i)$ melalui ekspansi deret Taylor orde dua:
+\begin{equation}
+    P(i + h) \approx P(i) + h P'(i) + \frac{h^2}{2} P''(i)
+\end{equation}
+
+\subsection{Definisi Konveksitas, Konveksitas Macaulay, dan Aproksimasi Kuadratik}
+
+\begin{definitionbox}[Konveksitas ($\bar{c}$) dan Konveksitas Macaulay ($\bar{c}_{\text{Mac}}$)]
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.5em, itemsep=3pt]
+    \item \textbf{Konveksitas Nilai Kini ($\bar{c}$):}
+    \begin{equation}
+        \bar{c} = \frac{P''(i)}{P(i)} = \frac{\sum_{t=1}^n t(t+1)(1+i)^{-t-2} R_t}{\sum_{t=1}^n (1+i)^{-t} R_t} = \frac{\sum_{t=1}^n t(t+1) v^{t+2} R_t}{P(i)}
+    \end{equation}
+    \item \textbf{Aproksimasi Harga Orde-2 (Kuadratik):}
+    \begin{equation}
+        P(i+h) - P(i) \approx P(i)\left(-h\bar{v} + \frac{h^2}{2}\bar{c}\right) \implies P(i+h) \approx P(i)\left[1 - h\bar{v} + \frac{h^2}{2}\bar{c}\right]
+    \end{equation}
+    \item \textbf{Konveksitas Macaulay ($\bar{c}_{\text{Mac}}$)} menggunakan \textit{force of interest} $\delta = \ln(1+i)$, di mana $P(\delta) = \sum_{t=1}^n e^{-\delta t} R_t$, $P'(\delta) = -\sum_{t=1}^n t e^{-\delta t} R_t$, dan $P''(\delta) = \sum_{t=1}^n t^2 e^{-\delta t} R_t$:
+    \begin{equation}
+        \bar{c}_{\text{Mac}} = \frac{P''(\delta)}{P(\delta)} = \frac{\sum_{t=1}^n t^2 e^{-\delta t} R_t}{\sum_{t=1}^n e^{-\delta t} R_t} = \frac{\sum_{t=1}^n t^2 v^t R_t}{P(i)}
+    \end{equation}
+    Dalam sistem berbasis $\delta$, durasi Macaulay sama dengan durasi dimodifikasi ($-\frac{P'(\delta)}{P(\delta)} = \bar{d}$), sedangkan konveksitas biasa $\bar{c}$ berhubungan dengan $\bar{c}_{\text{Mac}}$ melalui:
+    \begin{equation}
+        \bar{c} = \frac{\bar{c}_{\text{Mac}} + \bar{d}}{(1+i)^2}
+    \end{equation}
+\end{enumerate}
+\end{definitionbox}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.78\textwidth,
+    height=5.8cm,
+    xlabel={Tingkat Suku Bunga $i$},
+    ylabel={Harga Obligasi $P(i)$},
+    xmin=0.04, xmax=0.14,
+    ymin=0.55, ymax=1.45,
+    xtick={0.05,0.08,0.11,0.14},
+    xticklabels={$5\%$, $i_0=8\%$, $11\%$, $14\%$},
+    ytick={0.7,1.0,1.3},
+    grid=major,
+    grid style={dashed, gray!35},
+    legend pos=north east,
+    legend style={font=\footnotesize, draw=gray!50, fill=white, fill opacity=0.9}
+]
+% Exact P(i) for 10-yr 8% par bond (per $1) -> at i=0.08, P=1, vbar=6.7101, c=60.5313
+\addplot[color=primaryblue, very thick, domain=0.045:0.135, samples=50] {
+    0.08*(1-(1+x)^(-10))/x + (1+x)^(-10)
+};
+\addlegendentry{Harga Eksak $P(i)$}
+
+% Quadratic approx (Duration + Convexity)
+\addplot[color=darkgreen, thick, dashed, domain=0.045:0.135, samples=50] {
+    1 - 6.7101*(x - 0.08) + 0.5*60.5313*(x - 0.08)^2
+};
+\addlegendentry{Aproksimasi Kuadratik ($\bar{v}$ + $\bar{c}$)}
+
+% Linear approx (Duration only)
+\addplot[color=darkred, thick, dashdotted, domain=0.045:0.135, samples=20] {
+    1 - 6.7101*(x - 0.08)
+};
+\addlegendentry{Garis Singgung Linear ($\bar{v}$ saja)}
+
+\addplot[only marks, mark=*, mark size=2.5pt, color=black] coordinates {(0.08, 1.0)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\subsection{Sensitivitas Durasi, Varians Arus Kas, dan Penjumlahan Per Bagian}
+
+Dengan mendiferensialkan $\bar{v} = -P'(i)/P(i)$ terhadap $i$, dan $\bar{d} = -P'(\delta)/P(\delta)$ terhadap $\delta$, diperoleh dua hubungan penting:
+\begin{align}
+    \frac{d\bar{v}}{di} &= \frac{-P(i)P''(i) + [P'(i)]^2}{[P(i)]^2} = \bar{v}^2 - \bar{c} \\
+    \frac{d\bar{d}}{d\delta} &= -\left[ \frac{\sum t^2 e^{-\delta t} R_t}{\sum e^{-\delta t} R_t} - \left(\frac{\sum t e^{-\delta t} R_t}{\sum e^{-\delta t} R_t}\right)^2 \right] = -\left(\bar{c}_{\text{Mac}} - \bar{d}^2\right) = -\sigma^2 < 0
+\end{align}
+Artinya, secara statistik $\bar{d} = E[t]$ dan $\bar{c}_{\text{Mac}} = E[t^2]$ terhadap distribusi bobot nilai kini, sehingga \textbf{konveksitas mengukur penyebaran (varians) waktu arus kas di sekitar durasinya}! Selain itu, untuk portofolio aset berbobot $w_k = P_k / P_{\text{port}}$:
+\begin{equation}
+    \bar{c}_{\text{port}} = \sum_{k=1}^m w_k \bar{c}_k \qquad \text{dan} \qquad \bar{c}_{\text{Mac, port}} = \sum_{k=1}^m w_k \bar{c}_{\text{Mac}, k}.
+\end{equation}
+
+\begin{warningbox}[Koreksi Beberapa Kesalahan Ketik di Slide Bab Konveksitas]
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item \textbf{Slide Hal. 28 Pers. (17a):} Tertulis $+P(i)\frac{h^2}{\bar{c}}$, yang benar adalah \textbf{$+P(i)\frac{h^2}{2}\bar{c}$}.
+    \item \textbf{Slide Hal. 29 Pers. (18):} Tertulis $\bar{v}^2 - \bar{c}^2$ dan $[\frac{P'(i)}{P(i)}]$ tanpa kuadrat; yang benar adalah \textbf{$\bar{v}^2 - \bar{c}$}.
+    \item \textbf{Slide Hal. 29 Pers. (19):} Tertulis faktor $t$ berlebih pada $P(i) = \sum t(1+i)^{-t}R_t$; yang benar adalah \textbf{$P(i) = \sum_{t=1}^n (1+i)^{-t} R_t$}.
+    \item \textbf{Slide Hal. 31 Pers. (26):} Pada baris ketiga hilang tanda kuadrat dan tanda minus di antara kedua kurung: harusnya $-\left[\frac{\sum t^2 e^{-\delta t}R_t}{\sum e^{-\delta t}R_t} - \left(\frac{\sum t e^{-\delta t}R_t}{\sum e^{-\delta t}R_t}\right)^2\right] = -\sigma^2$.
+    \item \textbf{Slide Hal. 38--39:} Untuk menghitung $P''(i)$ dari pembayaran level (\textit{perpetuity}), cara tercepat tanpa penjumlahan per bagian adalah mendiferensialkan langsung $P(i) = i^{-1} \implies P'(i) = -i^{-2} \implies P''(i) = 2i^{-3}$, sehingga $\bar{c} = \frac{2i^{-3}}{i^{-1}} = \frac{2}{i^2}$!
+\end{itemize}
+\end{warningbox}
+
+\begin{examplebox}[Contoh 5: Konveksitas Empat Investasi pada $i = 8\%$ (Slide Hal. 33--39)]
+Melanjutkan Contoh 4 pada $i = 8\%$ ($v = 1/1{,}08 = 0{,}925926$):
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.5em, itemsep=3pt]
+    \item \textbf{Obligasi tanpa kupon 10 tahun:} $P(i) = (1+i)^{-10}$, $P''(i) = 10\cdot 11(1+i)^{-12}$, maka:
+    \[
+        \bar{c} = \frac{110(1{,}08)^{-12}}{(1{,}08)^{-10}} = 110(1{,}08)^{-2} = \mathbf{94{,}31}.
+    \]
+    \item \textbf{Obligasi 10 tahun kupon $8\%$:} Dari Tabel~\ref{tab:konveksitas_bond} (jumlah kolom: $P = 1{,}000000$, $\sum t v^{t+1} R_t = 6{,}710081$, $\sum t(t+1)v^{t+2}R_t = 60{,}531320$):
+    \[
+        \bar{v} = \frac{6{,}710081}{1{,}000000} = 6{,}7101, \quad \bar{d} = 1{,}08 \times 6{,}7101 = 7{,}25, \quad \bar{c} = \frac{60{,}531320}{1{,}000000} = \mathbf{60{,}53}.
+    \]
+    \item \textbf{Hipotek 10 tahun ($R_t = 1$):} Dari Tabel~\ref{tab:konveksitas_bond} (perbaikan atas salah salin di Slide Tabel 3 pada baris $t=4$ dan $t=7\dots 10$):
+    \[
+        P = 6{,}710081, \quad \bar{v} = \frac{30{,}265660}{6{,}710081} = 4{,}5105, \quad \bar{d} = 4{,}87, \quad \bar{c} = \frac{210{,}610084}{6{,}710081} = \mathbf{31{,}39}.
+    \]
+    \item \textbf{Saham preferen (perpetuitas):} $P(i) = \frac{1}{i} = 12{,}50$, $P''(i) = \frac{2}{i^3} = 3.906{,}25$, maka:
+    \[
+        \bar{c} = \frac{P''(i)}{P(i)} = \frac{2}{i^2} = \frac{2}{(0{,}08)^2} = \mathbf{312{,}50}.
+    \]
+\end{enumerate}
+
+\begin{center}
+\footnotesize
+\captionof{table}{Ringkasan Tabel Perhitungan Konveksitas Obligasi 8\% \& Hipotek 10 Tahun (Slide Tabel 2 \& Tabel 3 Terkoreksi)}
+\label{tab:konveksitas_bond}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{Obligasi Kupon 8\% ($R_1..R_9=0{,}08, R_{10}=1{,}08$)}} & \multicolumn{3}{c}{\textbf{Hipotek Level ($R_t=1$)}} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+$t$ & $v^t R_t$ & $t v^{t+1} R_t$ & $t(t+1) v^{t+2} R_t$ & $v^t R_t$ & $t v^{t+1} R_t$ & $t(t+1) v^{t+2} R_t$ \\ \midrule
+1 & $0{,}074074$ & $0{,}068587$ & $0{,}127013$ & $0{,}925926$ & $0{,}857339$ & $1{,}587664$ \\
+2 & $0{,}068587$ & $0{,}127013$ & $0{,}352814$ & $0{,}857339$ & $1{,}587664$ & $4{,}410179$ \\
+3 & $0{,}063507$ & $0{,}176407$ & $0{,}653360$ & $0{,}793832$ & $2{,}205090$ & $8{,}166998$ \\
+4 & $0{,}058802$ & $0{,}217787$ & $1{,}008271$ & $0{,}735030$ & $2{,}722333$ & $12{,}603393$ \\
+5 & $0{,}054447$ & $0{,}252068$ & $1{,}400377$ & $0{,}680583$ & $3{,}150848$ & $17{,}504712$ \\
+6 & $0{,}050414$ & $0{,}280075$ & $1{,}815303$ & $0{,}630170$ & $3{,}500942$ & $22{,}691293$ \\
+7 & $0{,}046679$ & $0{,}302551$ & $2{,}241115$ & $0{,}583490$ & $3{,}781882$ & $28{,}013942$ \\
+8 & $0{,}043222$ & $0{,}320159$ & $2{,}667994$ & $0{,}540269$ & $4{,}001992$ & $33{,}349931$ \\
+9 & $0{,}040020$ & $0{,}333499$ & $3{,}087957$ & $0{,}500249$ & $4{,}168741$ & $38{,}599457$ \\
+10 & $0{,}500249$ & $4{,}631935$ & $47{,}177115$ & $0{,}463193$ & $4{,}288829$ & $43{,}682513$ \\ \midrule
+$\Sigma$ & $\mathbf{1{,}000000}$ & $\mathbf{6{,}710081}$ & $\mathbf{60{,}531320}$ & $\mathbf{6{,}710081}$ & $\mathbf{30{,}265660}$ & $\mathbf{210{,}610084}$ \\ \bottomrule
+\end{tabular}
+\end{center}
+\end{examplebox}
+
+% =========================================================================
+% BAGIAN 5: IMUNISASI (REDINGTON IMMUNIZATION)
+% =========================================================================
+\section{Imunisasi (\textit{Redington Immunization}) (Slide Hal. 40--47)}
+
+Lembaga keuangan seperti bank, asuransi, dan dana pensiun memiliki arus kas masuk dari aset ($A_1, \dots, A_n$) dan arus kas keluar kewajiban/liabilitas ($L_1, \dots, L_n$). Jika durasi aset tidak seimbang dengan durasi liabilitas:
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item \textbf{Aset berinvestasi ``terlalu lama'' ($\bar{d}_A > \bar{d}_L$):} Rentan merugi saat suku bunga \textbf{naik} (harus menjual aset jangka panjang dengan harga terdiskon tajam untuk membayar kewajiban yang lebih awal).
+    \item \textbf{Aset berinvestasi ``terlalu pendek'' ($\bar{d}_A < \bar{d}_L$):} Rentan merugi saat suku bunga \textbf{turun} (dana cair lebih cepat dan harus direinvestasikan pada suku bunga lebih rendah, sehingga tidak cukup menutupi bunga yang dijamin pada liabilitas).
+\end{itemize}
+
+\subsection{Tiga Syarat Imunisasi Redington}
+
+Definisikan arus kas bersih pada waktu $t$ sebagai $R_t = A_t - L_t$, dan nilai kini bersih (\textit{surplus}) pada suku bunga $i$ sebagai:
+\begin{equation}
+    P(i) = PV_A(i) - PV_L(i) = \sum_{t=1}^n (1+i)^{-t}(A_t - L_t)
+\end{equation}
+Dengan ekspansi Taylor di sekitar $i$: $P(i+\epsilon) = P(i) + \epsilon P'(i) + \frac{\epsilon^2}{2} P''(i+\xi)$ untuk suatu $0 < |\xi| < |\epsilon|$. Agar $P(i)$ memiliki \textbf{minimum lokal} bernilai nol pada $i_0$—sehingga perubahan kecil $\epsilon$ ke arah mana pun ($\epsilon > 0$ maupun $\epsilon < 0$) justru membuat surplus $P(i_0 + \epsilon) > 0$—diperlukan tiga kondisi:
+
+\begin{theorembox}[Tiga Kondisi Imunisasi Klasik (Redington) (Slide Hal. 42--43)]
+Pada tingkat suku bunga acuan $i_0$:
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.5em, itemsep=2pt]
+    \item $P(i_0) = 0 \iff \mathbf{PV_A(i_0) = PV_L(i_0)}$ (nilai kini aset sama dengan nilai kini liabilitas).
+    \item $P'(i_0) = 0 \iff \mathbf{\bar{v}_A = \bar{v}_L}$ atau $\mathbf{\bar{d}_A = \bar{d}_L}$ (sensitivitas harga / durasi dimodifikasi aset sama dengan liabilitas).
+    \item $P''(i_0) > 0 \iff \mathbf{\bar{c}_A > \bar{c}_L}$ (konveksitas aset lebih besar daripada konveksitas liabilitas).
+\end{enumerate}
+\end{theorembox}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.72\textwidth,
+    height=4.8cm,
+    xlabel={Tingkat Suku Bunga $i$},
+    ylabel={Surplus $P(i) = PV_A(i) - PV_L(i)$},
+    xmin=0.06, xmax=0.14,
+    ymin=-0.02, ymax=0.16,
+    xtick={0.08, 0.10, 0.12},
+    xticklabels={$8\%$, $i_0=10\%$, $12\%$},
+    ytick={0, 0.05, 0.10, 0.15},
+    grid=major,
+    grid style={dashed, gray!35}
+]
+% Plot scaled P(i) from Slide 47 example: (500 + 605/(1+i)^2 - 1100/(1+i)) / 1000 * 100
+\addplot[color=primaryblue, very thick, domain=0.06:0.14, samples=60] {
+    (500 + 605*(1+x)^(-2) - 1100*(1+x)^(-1))/1
+};
+\addplot[only marks, mark=*, mark size=2.5pt, color=darkred] coordinates {(0.10, 0.0)};
+\node[above, yshift=5pt, font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:0.10, 0.006) {Minimum Lokal $P(i_0)=0$};
+\addplot[dashed, color=gray] coordinates {(0.06,0) (0.14,0)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\subsection{Tujuh Keterbatasan Praktis Imunisasi (Slide Hal. 44--45)}
+\begin{enumerate}[leftmargin=1.5em, itemsep=1pt]
+    \item Pemilihan suku bunga acuan $i$ tidak selalu jelas dan memengaruhi komposisi portofolio.
+    \item Hanya dijamin bekerja untuk \textbf{perubahan kecil} pada $i$ (perubahan besar memerlukan \textit{imunisasi lengkap}).
+    \item Mengasumsikan seluruh \textit{yield curve} datar dan bergeser secara paralel (\textit{parallel shift}).
+    \item Memerlukan penyeimbangan ulang (\textit{rebalancing}) secara berkala karena durasi tiap aset berubah dengan laju berbeda seiring waktu.
+    \item Arus kas bisa tidak pasti (misalnya \textit{prepayment} hipotek atau opsi \textit{call} pada obligasi).
+    \item Secara teoretis tampak menjanjikan keuntungan bebas risiko ke dua arah (seolah melanggar prinsip bebas arbitrase di pasar efisien).
+    \item Aset dengan jatuh tempo yang cocok (terutama untuk liabilitas berdurasi sangat panjang) mungkin tidak tersedia di pasar.
+\end{enumerate}
+
+\begin{examplebox}[Contoh 6: Program Imunisasi Kewajiban $\$1.100$ (Slide Hal. 46--47)]
+A berutang kepada B sebesar $\$1.100$ pada akhir tahun ke-$1$. Investasi yang tersedia hanyalah reksa dana pasar uang (imbal hasil $10\%$ saat ini, tingkat bunga berubah harian sehingga nilainya selalu setara tunai di $t=0$) dan obligasi tanpa kupon $2$ tahun yang menghasilkan $10\%$. Susun portofolio terimunisasi pada $i = 10\%$!
+
+\textbf{Penyelesaian:}
+Misalkan $x$ diinvestasikan di reksa dana pasar uang ($t=0$, nilai kini $x$ tetap konstan terhadap perubahan $i$) dan $y$ diinvestasikan di obligasi tanpa kupon 2 tahun (nilai jatuh tempo di $t=2$ adalah $1{,}21y$). Fungsi surplusnya adalah:
+\begin{align*}
+    P(i) &= x + 1{,}21y(1+i)^{-2} - 1.100(1+i)^{-1} \\
+    P'(i) &= -2{,}42y(1+i)^{-3} + 1.100(1+i)^{-2} \\
+    P''(i) &= 7{,}26y(1+i)^{-4} - 2.200(1+i)^{-3}.
+\end{align*}
+(Catatan: pada Slide Hal. 46, persamaan $P(0{,}1)$ tertulis $y - 1000 = 0$; seharusnya \textbf{$x + y - 1000 = 0$}.)
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+    \item Syarat $P(0{,}1) = 0$: $x + \frac{1{,}21y}{1{,}21} - \frac{1.100}{1{,}1} = 0 \implies x + y = 1.000$.
+    \item Syarat $P'(0{,}1) = 0$: $-\frac{2{,}42y}{(1{,}1)^3} + \frac{1.100}{(1{,}1)^2} = 0 \implies -\frac{2y}{1{,}1} + \frac{1.000}{1{,}1} = 0 \implies \mathbf{y = \$500} \implies \mathbf{x = \$500}$.
+    \item Uji konveksitas $P''(0{,}1) > 0$:
+    \[
+        P''(0{,}1) = \frac{7{,}26(500)}{(1{,}1)^4} - \frac{2.200}{(1{,}1)^3} = 2.479{,}34 - 1.652{,}89 = \mathbf{826{,}45 > 0} \quad (\text{Terpenuhi!}).
+    \]
+    \item Uji empiris untuk perubahan $1\%$ ke dua arah:
+    \begin{align*}
+        P(0{,}11) &= 500 + \frac{605}{(1{,}11)^2} - \frac{1.100}{1{,}11} = \mathbf{0{,}0406 > 0}, \\
+        P(0{,}09) &= 500 + \frac{605}{(1{,}09)^2} - \frac{1.100}{1{,}09} = \mathbf{0{,}0421 > 0}.
+    \end{align*}
+\end{enumerate}
+Surplus bernilai positif saat suku bunga naik maupun turun.
+\end{examplebox}
+
+% =========================================================================
+% BAGIAN 6: PENCOCOKAN ASET DAN KEWAJIBAN (ASSET-LIABILITY MATCHING)
+% =========================================================================
+\section{Pencocokan Aset dan Kewajiban (\textit{Asset-Liability Matching}) (Slide Hal. 48--52)}
+
+Selain imunisasi klasik, terdapat dua pendekatan non-stokastik untuk mengelola risiko suku bunga antara aset dan liabilitas.
+
+\subsection{Pencocokan Absolut (\textit{Absolute Matching / Dedication})}
+
+\begin{definitionbox}[Pencocokan Absolut (\textit{Dedication})]
+Menyusun portofolio aset (umumnya obligasi bermutu tinggi yang \textit{non-callable}, atau deretan \textit{zero-coupon bond}) sehingga arus kas masuk aset \textbf{sama persis} dengan arus kas keluar kewajiban pada setiap periode:
+\begin{equation}
+    A_t = L_t \qquad \text{untuk seluruh } t = 1, 2, \dots, n.
+\end{equation}
+\end{definitionbox}
+
+Jika dedikasi tercapai (misal pada dana pensiun tertutup), perusahaan terlindungi \textbf{sepenuhnya} dari pergerakan suku bunga apa pun. Namun, terdapat tiga masalah praktis:
+\begin{enumerate}[leftmargin=1.5em, itemsep=1pt]
+    \item Arus kas sering kali sulit diprediksi secara pasti di sisi aset maupun liabilitas.
+    \item Untuk liabilitas berjangka sangat panjang, aset dengan jatuh tempo yang cocok sering tidak tersedia tanpa memunculkan risiko reinvestasi.
+    \item Pembatasan ketat dedikasi sering menurunkan \textit{yield rate} portofolio dibanding strategi investasi yang lebih fleksibel.
+\end{enumerate}
+
+\subsection{Pendekatan Skenario Dinamis J. A. Tilley (1980)}
+
+J. A. Tilley mengusulkan cara menyeimbangkan dua risiko yang berlawanan: risiko \textbf{reinvestasi di bunga lebih rendah} jika bunga turun (mendorong aset jangka panjang) dan risiko \textbf{penarikan dini / jual rugi} jika bunga naik (mendorong aset jangka pendek). Fitur baru model ini adalah memasukkan secara eksplisit: (1) tingkat penarikan masa depan oleh nasabah ($s_t$) dan (2) tingkat bunga \textit{forward}/reinvestasi ($f$).
+
+\begin{examplebox}[Ilustrasi Model Tilley: Sertifikat Deposito Bank 2 Tahun (Slide Hal. 50--52)]
+Sebuah bank menerbitkan CD 2 tahun dengan jaminan bunga efektif $8\%$ (nasabah boleh menarik dana tanpa penalti di akhir tahun ke-1 atau ke-2). Bank hanya dapat berinvestasi pada CD 1 tahun ($8\%$) dengan proporsi $p_1$ dan CD 2 tahun ($8{,}5\%$) dengan proporsi $p_2 = 1 - p_1$.
+
+Untuk setiap $\$1$ simpanan nasabah, misalkan $s_1$ dan $s_2$ adalah penarikan di akhir tahun ke-1 dan ke-2, maka:
+\[
+    1 = (1{,}08)^{-1}s_1 + (1{,}08)^{-2}s_2 \implies s_2 = (1{,}08)^2 - 1{,}08 s_1.
+\]
+Jika $f$ adalah tingkat bunga reinvestasi pada tahun ke-2, akumulasi dana bersih (\textit{surplus}) bank di akhir tahun ke-2 adalah:
+\begin{align*}
+    A_2 &= [p_1(1{,}08) - s_1](1+f) + [p_2(1{,}085)^2 - s_2] \\
+        &= [(1{,}08)(1+f) - (1{,}085)^2] p_1 + s_1(0{,}08 - f) + (1{,}085)^2 - (1{,}08)^2.
+\end{align*}
+(Catatan: pada Slide Hal. 52 tertulis $A_1 = \dots$ dua kali; yang dimaksud adalah \textbf{$A_2$}.)
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Skenario Suku Bunga Turun ($f = 7\%$, penarikan rendah $s_1 = 0{,}10$):}
+    \[
+        A_2 = -0{,}021625\, p_1 + 0{,}011825 > 0 \implies p_1 < \frac{0{,}011825}{0{,}021625} = \mathbf{0{,}5468}.
+    \]
+    \item \textbf{Skenario Suku Bunga Naik ($f = 9{,}5\%$, penarikan tinggi $s_1 = 0{,}90$):}
+    \[
+        A_2 = 0{,}005375\, p_1 - 0{,}002675 > 0 \implies p_1 > \frac{0{,}002675}{0{,}005375} = \mathbf{0{,}4977}.
+    \]
+\end{itemize}
+\textbf{Rekomendasi Alokasi:} Bank harus memilih proporsi $p_1$ pada rentang \textbf{$0{,}4977 < p_1 < 0{,}5468$} (dan $p_2 = 1 - p_1$) agar tetap untung di kedua skenario. Strategi ini sangat sensitif terhadap asumsi $f$ dan $s_1$ yang ditetapkan manajer investasi.
+\end{examplebox}
+
+% =========================================================================
+% BAGIAN 7: APPENDIX — IMUNISASI LENGKAP (FULL IMMUNIZATION)
+% =========================================================================
+\section{Appendix: Imunisasi Lengkap (\textit{Full Immunization}) (Slide Hal. 53--56)}
+
+Jika imunisasi Redington hanya menjamin perlindungan untuk pergeseran $\epsilon$ yang \textbf{kecil}, \textbf{imunisasi lengkap} (\textit{full immunization}) menjamin $P(\delta') > 0$ untuk \textbf{pergeseran paralel sebesar apa pun} ($\forall\,\delta' \neq \delta$).
+
+\subsection{Formulasi Matematis dengan Dua Aset Pengapit}
+
+Misalkan terdapat satu liabilitas tunggal $L_k$ pada waktu $k$. Kita memegang dua aset: arus kas masuk $A$ pada waktu $k - a$ (sebelum $k$) dan $B$ pada waktu $k + b$ (sesudah $k$), dengan syarat $a > 0$, $b > 0$, dan $a \le k$.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+    \draw[thick, ->] (0,0) -- (10.5,0) node[right] {Waktu $t$};
+    % Ticks
+    \draw[thick] (0.8, 0.12) -- (0.8, -0.12) node[below] {$0$};
+    \draw[thick] (3.0, 0.12) -- (3.0, -0.12) node[below] {$k - a$};
+    \draw[thick] (5.5, 0.12) -- (5.5, -0.12) node[below left=1pt and 1pt] {$k$};
+    \draw[thick] (8.5, 0.12) -- (8.5, -0.12) node[below] {$k + b$};
+    % Arrows
+    \draw[very thick, primaryblue, ->] (3.0, 0.15) -- (3.0, 1.55) node[above] {Aset $A$};
+    \draw[very thick, darkred, ->] (5.5, -0.45) -- (5.5, -1.75) node[below] {Liabilitas $L_k$};
+    \draw[very thick, primaryblue, ->] (8.5, 0.15) -- (8.5, 1.45) node[above] {Aset $B$};
+    % Brackets / distances
+    \draw[<->, darkgreen, thick] (3.0, 0.55) -- (5.5, 0.55) node[midway, above, font=\small] {$a > 0$};
+    \draw[<->, darkgreen, thick] (5.5, 0.55) -- (8.5, 0.55) node[midway, above, font=\small] {$b > 0$};
+\end{tikzpicture}
+\end{center}
+
+Dengan menggunakan \textit{force of interest} $\delta = \ln(1+i)$ dan menjadikan waktu $k$ sebagai tanggal pembanding (\textit{comparison date}), fungsi nilai bersih $P(\delta)$ dan turunannya adalah:
+\begin{align}
+    P(\delta) &= A e^{a\delta} + B e^{-b\delta} - L_k = 0 \label{eq:full_P} \\
+    P'(\delta) &= A a e^{a\delta} - B b e^{-b\delta} = 0 \label{eq:full_Pp}
+\end{align}
+Sistem dua persamaan ini menghasilkan rumus tertutup yang sangat berguna apabila $a$ dan $b$ diketahui:
+\begin{equation}
+    A e^{a\delta} = \frac{b}{a+b} L_k \qquad \text{dan} \qquad B e^{-b\delta} = \frac{a}{a+b} L_k
+\end{equation}
+
+\subsection{Pembuktian Teorema Imunisasi Lengkap \& Analisis Keunikan Solusi}
+
+\begin{theorembox}[Teorema Imunisasi Lengkap (Slide Hal. 55--56)]
+Jika $(A, B, a, b)$ memenuhi $P(\delta)=0$ dan $P'(\delta)=0$ dengan $a, b > 0$, maka untuk \textbf{sembarang} \textit{force of interest} $\delta' \neq \delta$, berlaku:
+\[
+    P(\delta') = A e^{a\delta'} + B e^{-b\delta'} - L_k > 0.
+\]
+\end{theorembox}
+
+\textbf{Bukti Singkat:} Dari $P(\delta) = 0$ diperoleh $L_k = A e^{a\delta} + B e^{-b\delta}$, dan dari $P'(\delta) = 0$ diperoleh $B e^{-b\delta} = \frac{a}{b} A e^{a\delta}$. Substitusikan ke $P(\delta')$:
+\begin{align*}
+    P(\delta') &= A e^{a\delta'} + B e^{-b\delta'} - (A e^{a\delta} + B e^{-b\delta}) \\
+               &= A e^{a\delta} \left[ e^{a(\delta' - \delta)} + \frac{a}{b} e^{-b(\delta' - \delta)} - \left(1 + \frac{a}{b}\right) \right].
+\end{align*}
+Definisikan $f(x) = e^{ax} + \frac{a}{b} e^{-bx} - \left(1 + \frac{a}{b}\right)$ dengan $x = \delta' - \delta$. (Catatan: Slide Hal. 55 salah tulis $a^{ax}$, seharusnya $e^{ax}$ pada $f'(x) = a(e^{ax} - e^{-bx})$.) Terlihat bahwa $f(0) = 0$ dan:
+\[
+    f'(x) = a\left(e^{ax} - e^{-bx}\right)
+    \begin{cases}
+        < 0 & \text{untuk } x < 0, \\
+        = 0 & \text{untuk } x = 0, \\
+        > 0 & \text{untuk } x > 0.
+    \end{cases}
+\]
+Karena $f(0) = 0$ merupakan minimum global ketat, maka $f(x) > 0$ untuk semua $x \neq 0$, sehingga \textbf{$P(\delta') > 0$ untuk setiap $\delta' \neq \delta$}. (Slide Hal. 56 salah tulis $P'(\delta) > 0$; yang dibuktikan adalah $P(\delta') > 0$.)
+
+\begin{warningbox}[Analisis Keunikan Solusi (Koreksi Slide Hal. 56)]
+Persamaan \eqref{eq:full_P}--\eqref{eq:full_Pp} memiliki 4 parameter $(A, B, a, b)$, sehingga harus ada \textbf{2 parameter yang diketahui}. Terdapat $\binom{4}{2} = 6$ kemungkinan pasangan yang diketahui:
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item \textbf{Solusi Unik Selalu Ada (4 kasus):}
+    (1) \textbf{$(a, b)$} diketahui; \quad (2) \textbf{$(B, b)$} diketahui (asalkan $Be^{-b\delta} < L_k$); \quad (3) \textbf{$(A, a)$} diketahui (asalkan $Ae^{a\delta} < L_k$); \quad (4) \textbf{$(A, b)$} diketahui.
+    \item \textbf{Solusi Tidak Selalu Unik (2 kasus):}
+    (5) \textbf{$(B, a)$} diketahui; \quad (6) \textbf{$(A, B)$} diketahui. Pada dua kasus ini bisa terdapat $0$, $1$, atau $2$ solusi! (Slide Hal. 56 memuat salah ketik berulang ``(1) $a,b$'' dan ``(5) $a,b$ dan (6) $A,b$''; pasangan sebenarnya yang non-unik dalam Kellison Bab 9 adalah $(B,a)$ dan $(A,B)$.)
+\end{itemize}
+\end{warningbox}
+
+\end{document}

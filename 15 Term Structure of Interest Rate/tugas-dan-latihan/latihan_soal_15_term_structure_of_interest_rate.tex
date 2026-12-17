@@ -1,0 +1,723 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{geometry}
+\usepackage{tcolorbox}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tabularx}
+
+\geometry{
+    top=1.55cm,
+    bottom=1.55cm,
+    left=1.65cm,
+    right=1.65cm
+}
+
+\tcbuselibrary{skins,breakable}
+
+% Skema Warna Konsisten
+\definecolor{primaryblue}{RGB}{20, 60, 110}
+\definecolor{secondaryblue}{RGB}{41, 128, 185}
+\definecolor{boxbg}{RGB}{246, 249, 254}
+\definecolor{darkgreen}{RGB}{22, 115, 60}
+\definecolor{greenbg}{RGB}{245, 252, 247}
+\definecolor{darkamber}{RGB}{185, 105, 10}
+\definecolor{amberbg}{RGB}{254, 251, 243}
+\definecolor{darkred}{RGB}{165, 35, 35}
+\definecolor{redbg}{RGB}{254, 246, 246}
+
+% Notasi Aktuaria Standar
+\newcommand{\angl}[1]{\overline{#1|}}
+\newcommand{\rcite}[1]{\hyperlink{#1}{\textbf{[#1]}}}
+\newcommand{\rdef}[1]{\hypertarget{#1}{\textbf{[#1]}}}
+
+% Kotak Soal & Pembahasan
+\newtcolorbox{problembox}[2][]{
+    enhanced,
+    breakable,
+    colback=boxbg,
+    colframe=primaryblue,
+    fonttitle=\bfseries\sffamily\small,
+    title={SOAL #2 \hfill \normalfont\sffamily\footnotesize #1},
+    boxrule=0.9pt,
+    titlerule=0pt,
+    coltitle=white,
+    colbacktitle=primaryblue,
+    arc=1.8mm,
+    left=3.5mm, right=3.5mm, top=2.5mm, bottom=2.5mm,
+    before skip=3mm, after skip=2mm
+}
+
+\newtcolorbox{solutionbox}[1]{
+    enhanced,
+    breakable,
+    colback=greenbg,
+    colframe=darkgreen,
+    fonttitle=\bfseries\sffamily\small,
+    title={PEMBAHASAN: SOAL #1},
+    boxrule=0.8pt,
+    titlerule=0pt,
+    coltitle=white,
+    colbacktitle=darkgreen,
+    arc=1.8mm,
+    left=3.5mm, right=3.5mm, top=2.5mm, bottom=2.5mm,
+    before skip=1.5mm, after skip=4.5mm
+}
+
+\newtcolorbox{cheatbox}[1][]{
+    enhanced,
+    breakable,
+    colback=white,
+    colframe=primaryblue,
+    fonttitle=\bfseries\sffamily\small,
+    title={#1},
+    boxrule=0.7pt,
+    titlerule=0pt,
+    coltitle=white,
+    colbacktitle=primaryblue,
+    arc=1.5mm,
+    left=2.8mm, right=2.8mm, top=1.4mm, bottom=1.4mm,
+    before skip=1.4mm, after skip=1.6mm
+}
+
+\newtcolorbox{jebakanbox}[1][]{
+    enhanced,
+    breakable,
+    colback=redbg,
+    colframe=darkred,
+    fonttitle=\bfseries\sffamily\small,
+    title={#1},
+    boxrule=0.7pt,
+    titlerule=0pt,
+    coltitle=white,
+    colbacktitle=darkred,
+    arc=1.5mm,
+    left=2.8mm, right=2.8mm, top=1.4mm, bottom=1.4mm,
+    before skip=1.4mm, after skip=1.5mm
+}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primaryblue,
+    urlcolor=secondaryblue,
+    citecolor=primaryblue,
+    pdftitle={Cheatsheet, Latihan Soal & Pembahasan: 15 Term Structure of Interest Rate},
+    pdfauthor={AK2161 Teori Suku Bunga ITB}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ==================== HEADER UTAMA ====================
+\begin{tcolorbox}[
+    enhanced,
+    colback=primaryblue,
+    colframe=primaryblue,
+    arc=2mm,
+    left=4mm,right=4mm,top=3mm,bottom=3mm,
+    boxrule=0pt
+]
+\begin{center}
+    {\fontsize{14}{17}\selectfont\bfseries\color{white} TEORI SUKU BUNGA (AK2161) --- PERTEMUAN 15}\\[1mm]
+    {\fontsize{12.5}{15}\selectfont\bfseries\color{amberbg} CHEATSHEET, LATIHAN SOAL \& PEMBAHASAN: TERM STRUCTURE OF INTEREST RATE}\\[1mm]
+    {\fontsize{9}{11}\selectfont\color{white} Inflasi $\bullet$ \textit{Yield Curve} (\textit{Spot} \& \textit{Forward}) $\bullet$ Durasi $\bullet$ Konveksitas $\bullet$ Imunisasi Redington $\bullet$ ALM \& Model Tilley $\bullet$ Imunisasi Lengkap}
+\end{center}
+\end{tcolorbox}
+
+% ==================== HALAMAN AWAL: CHEATSHEET ====================
+\section*{CHEATSHEET MATERI 15 (PETA RUMUS CEPAT)}
+{\small Gunakan kode rumus \textbf{[R-X.Y]} di bawah ini sebagai rujukan cepat. Setiap pembahasan soal di bagian berikutnya mencantumkan tautan langsung ke kode rumus dan bagian materi yang digunakan.}
+
+\begin{cheatbox}[Bagian 1: Pengenalan Inflasi (Slide Hal. 4--9)]
+\small
+\begin{itemize}[leftmargin=4.5mm, topsep=1pt, itemsep=2pt]
+    \item \rdef{R-1.1} \textbf{Persamaan Fisher:} $1 + i = (1 + i')(1 + r) \iff i = i' + r + i'r$, dengan $i$ = bunga nominal, $i'$ = bunga riil, $r$ = inflasi.
+    \item \rdef{R-1.2} \textbf{Suku Bunga Riil Eksak:} $1 + i' = \dfrac{1+i}{1+r} \implies i' = \dfrac{i - r}{1 + r}$. \textit{(Catatan: $i' < 0$ jika $r > i$.)}
+    \item \rdef{R-1.3} \textbf{Nilai Kini Anuitas Terindeks Inflasi:} Pembayaran $R(1+r)^t$ pada $t=1\dots n$:
+    \[
+        PV = R(1+r)\frac{1 - \left(\frac{1+r}{1+i}\right)^n}{i - r} = R \, a_{\angl{n}|i'} \qquad \text{(Pendekatan Nominal $\equiv$ Pendekatan Riil)}.
+    \]
+    \item \rdef{R-1.4} \textbf{Daya Beli Masa Depan:} $FV_{\text{nom}} = A(1+i)^n$, sedangkan daya beli riil $FV_{\text{riil}} = A\dfrac{(1+i)^n}{(1+r)^n} = A(1+i')^n$.
+\end{itemize}
+\end{cheatbox}
+
+\begin{cheatbox}[Bagian 2: \textit{Yield Curve}, \textit{Spot Rate}, dan \textit{Forward Rate} (Slide Hal. 10--19)]
+\small
+\begin{itemize}[leftmargin=4.5mm, topsep=1pt, itemsep=2pt]
+    \item \rdef{R-2.1} \textbf{Valuasi dengan \textit{Spot Rate}:} $P(i_*) = \sum_{t=0}^n (1 + i_t)^{-t} R_t$, di mana $i_t$ adalah \textit{spot rate} untuk tenor $t$.
+    \item \rdef{R-2.2} \textbf{\textit{Yield Rate} Tunggal Ekuivalen (YTM):} Nilai $i$ konstan yang memenuhi $\sum_{t=0}^n (1+i)^{-t} R_t = P(i_*)$.
+    \item \rdef{R-2.3} \textbf{\textit{Forward Rate} Multi-Periode ($t$ ke $t+k$):} $(1 + i_{t+k})^{t+k} = (1 + i_t)^t (1 + f_{[t,t+k]})^k \implies f_{[t,t+k]} = \left[\dfrac{(1+i_{t+k})^{t+k}}{(1+i_t)^t}\right]^{1/k} - 1$.
+    \item \rdef{R-2.4} \textbf{\textit{Forward Rate} 1 Tahun ($k=1$):} $f_{[t,t+1]} = \dfrac{(1+i_{t+1})^{t+1}}{(1+i_t)^t} - 1$. \textit{(Aturan pinjam: pilih kunci jangka panjang jika ekspektasi bunga masa depan $> f$, dan pilih \textit{roll over} jika $< f$.)}
+\end{itemize}
+\end{cheatbox}
+
+\begin{cheatbox}[Bagian 3: Durasi (\textit{Duration}) (Slide Hal. 20--27)]
+\small
+\begin{itemize}[leftmargin=4.5mm, topsep=1pt, itemsep=2pt]
+    \item \rdef{R-3.1} \textbf{Metode Waktu yang Disamakan (\textit{Equated Time}):} $\bar{t} = \dfrac{\sum_{t=1}^n t R_t}{\sum_{t=1}^n R_t}$ (khusus $i=0$, berlaku $\bar{d} = \bar{t}$).
+    \item \rdef{R-3.2} \textbf{Durasi Macaulay ($\bar{d}$):} $\bar{d} = \dfrac{\sum_{t=1}^n t v^t R_t}{\sum_{t=1}^n v^t R_t} = \dfrac{\sum_{t=1}^n t(1+i)^{-t}R_t}{P(i)}$, dengan $v = (1+i)^{-1}$.
+    \item \rdef{R-3.3} \textbf{Durasi Dimodifikasi / Volatilitas ($\bar{v}$):} $\bar{v} = -\dfrac{P'(i)}{P(i)} = \dfrac{\sum_{t=1}^n t(1+i)^{-t-1} R_t}{P(i)} = \dfrac{\bar{d}}{1 + i}$.
+    \item \rdef{R-3.4} \textbf{Durasi Instrumen Khusus:}
+    (a) \textit{Zero-coupon} $n$ thn: $\bar{d} = n$; \quad
+    (b) Obligasi par kupon $i$: $\bar{d} = (1+i)a_{\angl{n}|i} = \ddot{a}_{\angl{n}|i}$; \quad
+    (c) Hipotek/anuitas tetap $n$ thn: $\bar{d} = \dfrac{(Ia)_{\angl{n}|i}}{a_{\angl{n}|i}}$; \quad
+    (d) Perpetuitas tetap: $\bar{d} = \dfrac{1+i}{i}$, $\bar{v} = \dfrac{1}{i}$.
+    \item \rdef{R-3.5} \textbf{Durasi Portofolio, Aproksimasi Linear, \& Sensitivitas:}
+    $\bar{d}_{\text{port}} = \sum w_k \bar{d}_k$, $\bar{v}_{\text{port}} = \sum w_k \bar{v}_k$ ($w_k = P_k / P_{\text{port}}$); \quad
+    $P(i+h) \approx P(i)(1 - h\bar{v})$; \quad
+    $\dfrac{d\bar{d}}{di} = -v\sigma^2 < 0$.
+\end{itemize}
+\end{cheatbox}
+
+\begin{cheatbox}[Bagian 4: Konveksitas (\textit{Convexity}) (Slide Hal. 28--39)]
+\small
+\begin{itemize}[leftmargin=4.5mm, topsep=1pt, itemsep=2pt]
+    \item \rdef{R-4.1} \textbf{Konveksitas ($\bar{c}$):} $\bar{c} = \dfrac{P''(i)}{P(i)} = \dfrac{\sum_{t=1}^n t(t+1)(1+i)^{-t-2} R_t}{P(i)} = \dfrac{\sum_{t=1}^n t(t+1) v^{t+2} R_t}{P(i)}$.
+    \item \rdef{R-4.2} \textbf{Konveksitas Macaulay ($\bar{c}_{\text{Mac}}$):} $\bar{c}_{\text{Mac}} = \dfrac{P''(\delta)}{P(\delta)} = \dfrac{\sum_{t=1}^n t^2 e^{-\delta t} R_t}{\sum_{t=1}^n e^{-\delta t} R_t} = \dfrac{\sum_{t=1}^n t^2 v^t R_t}{P(i)}$, serta hubungan $\bar{c} = \dfrac{\bar{c}_{\text{Mac}} + \bar{d}}{(1+i)^2}$.
+    \item \rdef{R-4.3} \textbf{Aproksimasi Kuadratik (Taylor Orde-2):} $P(i+h) \approx P(i)\left[1 - h\bar{v} + \dfrac{h^2}{2}\bar{c}\right]$.
+    \item \rdef{R-4.4} \textbf{Sensitivitas \& Varians Waktu:} $\dfrac{d\bar{v}}{di} = \bar{v}^2 - \bar{c}$, \quad $\dfrac{d\bar{d}}{d\delta} = -\left(\bar{c}_{\text{Mac}} - \bar{d}^2\right) = -\sigma^2 < 0$.
+    \item \rdef{R-4.5} \textbf{Konveksitas Khusus \& Portofolio:}
+    (a) \textit{Zero-coupon} $n$ thn: $\bar{c} = \dfrac{n(n+1)}{(1+i)^2}$, $\bar{c}_{\text{Mac}} = n^2$; \quad
+    (b) Perpetuitas tetap: $\bar{c} = \dfrac{2}{i^2}$; \quad
+    (c) Portofolio: $\bar{c}_{\text{port}} = \sum w_k \bar{c}_k$.
+\end{itemize}
+\end{cheatbox}
+
+\begin{cheatbox}[Bagian 5--7: Imunisasi Redington, ALM \& Tilley, serta Imunisasi Lengkap (Slide Hal. 40--56)]
+\small
+\begin{itemize}[leftmargin=4.5mm, topsep=1pt, itemsep=2pt]
+    \item \rdef{R-5.1} \textbf{Tiga Syarat Imunisasi Redington} pada $P(i) = PV_A(i) - PV_L(i)$ di suku bunga $i_0$:
+    \[
+        \text{(1) } P(i_0) = 0 \ (PV_A = PV_L), \qquad
+        \text{(2) } P'(i_0) = 0 \ (\bar{v}_A = \bar{v}_L \text{ atau } \bar{d}_A = \bar{d}_L), \qquad
+        \text{(3) } P''(i_0) > 0 \ (\bar{c}_A > \bar{c}_L).
+    \]
+    \item \rdef{R-6.1} \textbf{Pencocokan Absolut (\textit{Dedication}):} Susun portofolio aset agar arus kas masuk tepat sama dengan kewajiban tiap periode: $A_t = L_t$ untuk semua $t = 1, \dots, n$.
+    \item \rdef{R-6.2} \textbf{Model Skenario Tilley (CD 2 Tahun):} Penarikan memenuhi $s_2 = (1+i_g)^2 - (1+i_g)s_1$ dan surplus di $t=2$:
+    \[
+        A_2 = [p_1(1+i_1) - s_1](1+f) + [(1-p_1)(1+i_2)^2 - s_2] > 0 \quad \text{(diuji pada skenario bunga turun \& naik)}.
+    \]
+    \item \rdef{R-7.1} \textbf{Imunisasi Lengkap (\textit{Full Immunization}):} Liabilitas $L_k$ pada $t=k$ diapit aset $A$ di $k-a$ dan $B$ di $k+b$ ($a,b > 0$, $\delta = \ln(1+i)$):
+    \[
+        P(\delta) = A e^{a\delta} + B e^{-b\delta} - L_k = 0, \qquad P'(\delta) = A a e^{a\delta} - B b e^{-b\delta} = 0.
+    \]
+    Jika $a, b$ diketahui, solusi langsung: $A e^{a\delta} = \dfrac{b}{a+b} L_k$ dan $B e^{-b\delta} = \dfrac{a}{a+b} L_k \implies P(\delta') > 0,\ \forall\,\delta' \neq \delta$.
+    \item \rdef{R-7.2} \textbf{Keunikan Solusi (6 Pasangan Diketahui):} Solusi unik selalu ada untuk \textbf{$(a,b), (B,b), (A,a), (A,b)$} (dengan syarat PV aset tunggal $< L_k$); sedangkan untuk \textbf{$(B,a)$} dan \textbf{$(A,B)$} bisa ada $0$, $1$, atau $2$ solusi.
+\end{itemize}
+\end{cheatbox}
+
+\begin{jebakanbox}[Panduan Cepat \& 5 Jebakan Klasik yang Sering Muncul di Ujian]
+\footnotesize
+\begin{enumerate}[leftmargin=4.5mm, topsep=1pt, itemsep=1.5pt]
+    \item \textbf{Salah memakai $(1+i)$ vs. $i$ di Rumus Inflasi:} Rumus anuitas terindeks memakai pembilang $1 - (\frac{1+r}{1+i})^n$ dan penyebut \textbf{$i - r$} (bukan $1-r$), atau pakai $a_{\angl{n}|i'}$ dengan $i' = \frac{i-r}{1+r}$ (bukan $i-r$ saja!).
+    \item \textbf{Tertukar Durasi Macaulay ($\bar{d}$) dan Dimodifikasi ($\bar{v}$):} Untuk aproksimasi perubahan harga $\Delta P / P \approx -h \bar{v}$, wajib membagi $\bar{d}$ dengan $(1+i)$ terlebih dahulu!
+    \item \textbf{Tertukar Konveksitas ($\bar{c}$) dan Konveksitas Macaulay ($\bar{c}_{\text{Mac}}$):} $\bar{c}$ memakai faktor $t(t+1)v^{t+2}$ (dipakai di deret Taylor terhadap $i$), sedangkan $\bar{c}_{\text{Mac}}$ memakai $t^2 v^t$ (dipakai untuk varians $\sigma^2 = \bar{c}_{\text{Mac}} - \bar{d}^2$).
+    \item \textbf{Lupa menguji syarat ke-3 Redington:} Menyamakan $PV_A = PV_L$ dan $\bar{d}_A = \bar{d}_L$ saja belum cukup; wajib memeriksa $P''(i_0) > 0$ ($\bar{c}_A > \bar{c}_L$). Aset pengapit selalu mengalahkan liabilitas tunggal dalam hal konveksitas.
+    \item \textbf{Salah tanggal pembanding pada Imunisasi Lengkap:} Rumus $Ae^{a\delta} + Be^{-b\delta} - L_k = 0$ dievaluasi pada \textbf{waktu $k$} (jatuh tempo liabilitas), bukan $t=0$!
+\end{enumerate}
+\end{jebakanbox}
+
+\newpage
+
+% ==================== LATIHAN SOAL & PEMBAHASAN ====================
+\section*{KUMPULAN LATIHAN SOAL \& PEMBAHASAN TERSTRUKTUR}
+
+% ------------------- SOAL 1 -------------------
+\begin{problembox}[Bobot: Dasar $\bullet$ Pengenalan Inflasi]{1}
+Diketahui tingkat suku bunga nominal pasar adalah $i = 10\%$ per tahun dan laju inflasi konstan adalah $r = 4\%$ per tahun.
+\begin{enumerate}[label=(\alph*), topsep=2pt, itemsep=2pt]
+    \item Tentukan tingkat suku bunga riil ($i'$) yang tepat, dan bandingkan dengan aproksimasi kasar $i - r$!
+    \item Jika uang sebesar $\text{Rp}100\text{ juta}$ diinvestasikan selama $6$ tahun pada bunga nominal $10\%$, hitunglah nilai nominal di akhir tahun ke-$6$ serta daya beli riilnya dalam nilai uang hari ini!
+    \item Suatu kontrak membayar santunan tahunan dengan nilai dasar $\text{Rp}30\text{ juta}$ pada $t=0$, dan akan dibayarkan sebanyak $12$ kali pada setiap akhir tahun ke-$1, 2, \dots, 12$ yang diindeks penuh terhadap inflasi $4\%$ per tahun. Hitung nilai sekarang ($t=0$) kewajiban tersebut menggunakan pendekatan nominal maupun pendekatan riil!
+\end{enumerate}
+\end{problembox}
+
+\begin{solutionbox}{1}
+\textbf{Referensi Materi \& Rumus:} Materi Bagian 1 (Pengenalan Inflasi, Slide Hal. 4--9) $\bullet$ Cheatsheet \rcite{R-1.1}, \rcite{R-1.2}, \rcite{R-1.3}, \rcite{R-1.4}.
+\begin{enumerate}[label=(\alph*), leftmargin=5mm, topsep=2pt, itemsep=3pt]
+    \item Berdasarkan \rcite{R-1.2} (Suku Bunga Riil Eksak):
+    \[
+        i' = \frac{i - r}{1 + r} = \frac{0{,}10 - 0{,}04}{1 + 0{,}04} = \frac{0{,}06}{1{,}04} = 0{,}05769231 \approx \mathbf{5{,}7692\%}.
+    \]
+    Jika menggunakan aproksimasi kasar $i - r = 10\% - 4\% = 6{,}00\%$, nilai ini melebih-lebihkan suku bunga riil sebesar $0{,}2308\%$ poin.
+
+    \item Berdasarkan \rcite{R-1.4} (Daya Beli Masa Depan):
+    \begin{itemize}[leftmargin=4mm, itemsep=1pt]
+        \item Nilai nominal di akhir tahun ke-6: $FV_{\text{nom}} = 100(1{,}10)^6 = \mathbf{\text{Rp}177{,}1561\text{ juta}}$.
+        \item Daya beli riil: $FV_{\text{riil}} = 100\left(\dfrac{1{,}10}{1{,}04}\right)^6 = 100(1{,}05769231)^6 = \mathbf{\text{Rp}140{,}0090\text{ juta}}$.
+    \end{itemize}
+
+    \item Berdasarkan \rcite{R-1.3} (Nilai Kini Anuitas Terindeks Inflasi), dengan $R = 30$, $n = 12$, $r = 0{,}04$, $i = 0{,}10$:
+    \begin{itemize}[leftmargin=4mm, itemsep=1pt]
+        \item \textbf{Pendekatan Nominal:}
+        \[
+            PV = 30(1{,}04)\frac{1 - \left(\frac{1{,}04}{1{,}10}\right)^{12}}{0{,}10 - 0{,}04} = 31{,}2 \times \frac{1 - 0{,}51013684}{0{,}06} = \mathbf{\text{Rp}254{,}7281\text{ juta}}.
+        \]
+        \item \textbf{Pendekatan Riil} (memakai $i' = 0{,}05769231$):
+        \[
+            PV = 30\,a_{\angl{12}|0{,}05769231} = 30 \times \frac{1 - (1{,}05769231)^{-12}}{0{,}05769231} = \mathbf{\text{Rp}254{,}7281\text{ juta}}.
+        \]
+    \end{itemize}
+\end{enumerate}
+\end{solutionbox}
+
+% ------------------- SOAL 2 -------------------
+\begin{problembox}[Bobot: Menengah (Tipe UAS ITB) $\bullet$ Inflasi Implisit]{2}
+Suatu investasi memberikan pembayaran dasar sebesar $\$104$ setiap akhir semester selama $10$ tahun dengan tingkat suku bunga nominal $6\%$ \textit{convertible semiannually}.
+\begin{enumerate}[label=(\alph*), topsep=2pt, itemsep=2pt]
+    \item Tentukan nilai sekarang dari investasi tersebut jika tidak ada penyesuaian inflasi!
+    \item Apabila pembayaran masa depan diindeks penuh terhadap inflasi (dengan laju inflasi konstan per semester $r_s$) sehingga nilai sekarangnya menjadi $\$1.880{,}4479$, tentukan besar laju inflasi per semester ($r_s$) dan tingkat inflasi efektif per tahun ($r_{\text{tahunan}}$)!
+\end{enumerate}
+\end{problembox}
+
+\begin{solutionbox}{2}
+\textbf{Referensi Materi \& Rumus:} Materi Bagian 1 (Pengenalan Inflasi, Slide Hal. 5--7) $\bullet$ Cheatsheet \rcite{R-1.1}, \rcite{R-1.2}, \rcite{R-1.3}.
+\begin{enumerate}[label=(\alph*), leftmargin=5mm, topsep=2pt, itemsep=3pt]
+    \item Jumlah periode semester $n = 10 \times 2 = 20$ dan suku bunga efektif per semester $j = \frac{6\%}{2} = 0{,}03$. Tanpa inflasi (aturan diskonto 1, Slide Hal. 7):
+    \[
+        PV_{\text{tanpa inflasi}} = 104\,a_{\angl{20}|0{,}03} = 104 \times \frac{1 - (1{,}03)^{-20}}{0{,}03} = 104 \times 14{,}87747486 = \mathbf{\$1.547{,}2574}.
+    \]
+
+    \item Karena pembayaran diindeks penuh terhadap inflasi, berdasarkan \rcite{R-1.3} (Pendekatan Riil):
+    \[
+        104\,a_{\angl{20}|j'} = 1.880{,}4479 \implies a_{\angl{20}|j'} = \frac{1.880{,}4479}{104} = 18{,}081230.
+    \]
+    Dengan iterasi numerik (Newton-Raphson / biseksi) pada $\dfrac{1 - (1+j')^{-20}}{j'} = 18{,}081230$, diperoleh suku bunga riil per semester:
+    \[
+        j' = 0{,}00980392 \approx 0{,}9804\%.
+    \]
+    Selanjutnya gunakan \rcite{R-1.2}, $1 + j' = \dfrac{1+j}{1+r_s}$, untuk mencari laju inflasi per semester $r_s$:
+    \[
+        1 + r_s = \frac{1 + j}{1 + j'} = \frac{1{,}03}{1{,}00980392} = 1{,}020000 \implies r_s = \mathbf{2{,}00\%\text{ per semester}}.
+    \]
+    Maka tingkat inflasi efektif per tahun adalah:
+    \[
+        r_{\text{tahunan}} = (1 + r_s)^2 - 1 = (1{,}02)^2 - 1 = \mathbf{4{,}04\%\text{ per tahun}}.
+    \]
+\end{enumerate}
+\end{solutionbox}
+
+% ------------------- SOAL 3 -------------------
+\begin{problembox}[Bobot: Dasar--Menengah $\bullet$ \textit{Spot Rate}, YTM, dan \textit{Forward Rate}]{3}
+Diketahui kurva imbal hasil (\textit{yield curve}) tahunan saat ini memiliki \textit{spot rate} sebagai berikut:
+\[
+    i_1 = 5{,}00\%, \qquad i_2 = 5{,}80\%, \qquad i_3 = 6{,}40\%, \qquad i_4 = 7{,}00\%.
+\]
+Sebuah obligasi $4$ tahun bernilai par $\$1.000$ membayarkan kupon tahunan sebesar $6\%$.
+\begin{enumerate}[label=(\alph*), topsep=2pt, itemsep=2pt]
+    \item Hitung harga wajar obligasi $P(i_*)$ berdasarkan kurva \textit{spot rate} di atas!
+    \item Tentukan \textit{yield rate} tunggal ekuivalen (YTM) dari obligasi tersebut!
+    \item Hitung seluruh \textit{forward rate} 1-tahunan $f_{[1,2]}$, $f_{[2,3]}$, $f_{[3,4]}$, serta \textit{forward rate} 2-tahunan yang ditangguhkan 2 tahun $f_{[2,4]}$!
+\end{enumerate}
+\end{problembox}
+
+\begin{solutionbox}{3}
+\textbf{Referensi Materi \& Rumus:} Materi Bagian 2 (\textit{Yield Curve}, Slide Hal. 14--18) $\bullet$ Cheatsheet \rcite{R-2.1}, \rcite{R-2.2}, \rcite{R-2.3}, \rcite{R-2.4}.
+\begin{enumerate}[label=(\alph*), leftmargin=5mm, topsep=2pt, itemsep=3pt]
+    \item Arus kas obligasi adalah $R_1 = R_2 = R_3 = 60$ dan $R_4 = 1.060$. Berdasarkan \rcite{R-2.1}:
+    \begin{align*}
+        P(i_*) &= 60(1{,}050)^{-1} + 60(1{,}058)^{-2} + 60(1{,}064)^{-3} + 1.060(1{,}070)^{-4} \\
+               &= 57{,}1429 + 53{,}6019 + 49{,}8101 + 808{,}6700 = \mathbf{\$969{,}2248}.
+    \end{align*}
+
+    \item Berdasarkan \rcite{R-2.2}, YTM tunggal $i$ memenuhi $60\,a_{\angl{4}|i} + 1.000(1+i)^{-4} = 969{,}2248$.
+    Coba $i = 6{,}9\%$: $P(0{,}069) = 969{,}4518$; coba $i = 7{,}0\%$: $P(0{,}070) = 966{,}1279$. Dengan iterasi numerik (biseksi / Newton-Raphson), diperoleh:
+    \[
+        i = \mathbf{6{,}9067\%}.
+    \]
+
+    \item Berdasarkan \rcite{R-2.4} untuk $k=1$ dan \rcite{R-2.3} untuk $f_{[2,4]}$:
+    \begin{align*}
+        f_{[1,2]} &= \frac{(1{,}058)^2}{1{,}050} - 1 = \mathbf{6{,}6061\%}, \\
+        f_{[2,3]} &= \frac{(1{,}064)^3}{(1{,}058)^2} - 1 = \mathbf{7{,}6102\%}, \\
+        f_{[3,4]} &= \frac{(1{,}070)^4}{(1{,}064)^3} - 1 = \mathbf{8{,}8204\%}, \\
+        f_{[2,4]} &= \left[\frac{(1{,}070)^4}{(1{,}058)^2}\right]^{1/2} - 1 = \left(\frac{1{,}310796}{1{,}119364}\right)^{1/2} - 1 = \mathbf{8{,}2136\%}.
+    \end{align*}
+\end{enumerate}
+\end{solutionbox}
+
+% ------------------- SOAL 4 -------------------
+\begin{problembox}[Bobot: Menengah $\bullet$ Keputusan Peminjaman \& Valuasi Kurva \textit{Forward}]{4}
+Gunakan tabel \textit{spot rate} dari Soal 3 ($i_1 = 5{,}00\%,\ i_2 = 5{,}80\%,\ i_3 = 6{,}40\%,\ i_4 = 7{,}00\%$).
+\begin{enumerate}[label=(\alph*), topsep=2pt, itemsep=2pt]
+    \item Sebuah perusahaan berencana meminjam dana untuk jangka waktu $4$ tahun. Opsi A: meminjam langsung selama $4$ tahun pada $i_4 = 7{,}00\%$. Opsi B: meminjam $2$ tahun pada $i_2 = 5{,}80\%$, lalu meminjam ulang untuk $2$ tahun berikutnya. Jika manajemen memprediksi suku bunga pinjaman 2-tahunan pada $t=2$ adalah $7{,}80\%$ per tahun, opsi manakah yang lebih menguntungkan?
+    \item Sebuah anuitas membayarkan $\$2.000$ setiap akhir tahun selama $4$ tahun ($t=1,2,3,4$). Tentukan nilai kini sisa pembayaran tepat setelah pembayaran pertama diterima (pada $t=1$), jika kurva \textit{forward} yang berlaku pada $t=1$ diperkirakan $0{,}50\%$ lebih tinggi di semua tenor daripada kurva \textit{spot} saat ini!
+\end{enumerate}
+\end{problembox}
+
+\begin{solutionbox}{4}
+\textbf{Referensi Materi \& Rumus:} Materi Bagian 2 (\textit{Yield Curve}, Slide Hal. 16--19) $\bullet$ Cheatsheet \rcite{R-2.1}, \rcite{R-2.3}.
+\begin{enumerate}[label=(\alph*), leftmargin=5mm, topsep=2pt, itemsep=3pt]
+    \item Dari Soal 3(c) dan rumus \rcite{R-2.3}, \textit{forward rate} impas untuk tenor 2 tahun yang ditangguhkan 2 tahun adalah:
+    \[
+        f_{[2,4]} = \left[\frac{(1{,}070)^4}{(1{,}058)^2}\right]^{1/2} - 1 = 8{,}2136\%.
+    \]
+    Karena prediksi suku bunga pasar di masa depan ($7{,}80\%$) \textbf{lebih rendah} daripada \textit{forward rate} impas ($8{,}2136\%$), biaya akumulasi Opsi B adalah $(1{,}058)^2(1{,}078)^2 = 1{,}3008 < (1{,}070)^4 = 1{,}3108$. Maka perusahaan sebaiknya memilih \textbf{Opsi B (pinjam $2$ tahun dulu lalu \textit{roll over})}.
+
+    \item Pada $t=1$, masih tersisa $3$ pembayaran sebesar $\$2.000$ (jatuh tempo $1$, $2$, dan $3$ tahun setelah $t=1$). Mengikuti prinsip Contoh 3 pada Slide Hal. 19 dan \rcite{R-2.1}, kita menggunakan \textit{spot rate} tenor $1, 2, 3$ tahun ditambah $0{,}50\%$, yakni $5{,}50\%$, $6{,}30\%$, dan $6{,}90\%$:
+    \begin{align*}
+        PV_1 &= 2.000\left[(1{,}055)^{-1} + (1{,}063)^{-2} + (1{,}069)^{-3}\right] \\
+             &= 2.000(0{,}947867 + 0{,}884983 + 0{,}818588) = \mathbf{\$5.302{,}88}.
+    \end{align*}
+\end{enumerate}
+\end{solutionbox}
+
+% ------------------- SOAL 5 -------------------
+\begin{problembox}[Bobot: Dasar--Menengah $\bullet$ \textit{Equated Time}, Durasi Macaulay \& Dimodifikasi]{5}
+Suatu obligasi berjangka waktu $3$ tahun memiliki nilai par $\$1.000$, kupon tahunan $8\%$, dan diperdagangkan pada \textit{yield rate} efektif $i = 10\%$ per tahun.
+\begin{enumerate}[label=(\alph*), topsep=2pt, itemsep=2pt]
+    \item Hitung rata-rata waktu pembayaran menggunakan metode waktu yang disamakan ($\bar{t}$)!
+    \item Hitung harga obligasi $P(0{,}10)$, durasi Macaulay ($\bar{d}$), dan durasi yang dimodifikasi ($\bar{v}$)!
+    \item Jelaskan mengapa $\bar{d} < \bar{t}$, lalu estimasikan perubahan harga obligasi ($\Delta P$) jika suku bunga naik sebesar $50$ basis poin ($h = +0{,}005$) menggunakan durasi yang dimodifikasi!
+\end{enumerate}
+\end{problembox}
+
+\begin{solutionbox}{5}
+\textbf{Referensi Materi \& Rumus:} Materi Bagian 3 (Durasi, Slide Hal. 20--24) $\bullet$ Cheatsheet \rcite{R-3.1}, \rcite{R-3.2}, \rcite{R-3.3}, \rcite{R-3.5}.
+Arus kas obligasi: $R_1 = 80$, $R_2 = 80$, $R_3 = 1.080$.
+\begin{enumerate}[label=(\alph*), leftmargin=5mm, topsep=2pt, itemsep=3pt]
+    \item Berdasarkan \rcite{R-3.1} (\textit{Method of Equated Time}):
+    \[
+        \bar{t} = \frac{1(80) + 2(80) + 3(1.080)}{80 + 80 + 1.080} = \frac{3.480}{1.240} = \mathbf{2{,}8065\text{ tahun}}.
+    \]
+
+    \item Dengan $v = 1/1{,}10$, nilai kini tiap arus kas adalah $v R_1 = 72{,}7273$, $v^2 R_2 = 66{,}1157$, dan $v^3 R_3 = 811{,}4200$.
+    \begin{itemize}[leftmargin=4mm, itemsep=1pt]
+        \item Harga obligasi: $P(0{,}10) = 72{,}7273 + 66{,}1157 + 811{,}4200 = \mathbf{\$950{,}2630}$.
+        \item Berdasarkan \rcite{R-3.2} (Durasi Macaulay):
+        \[
+            \bar{d} = \frac{1(72{,}7273) + 2(66{,}1157) + 3(811{,}4200)}{950{,}2630} = \frac{2.639{,}2186}{950{,}2630} = \mathbf{2{,}7774\text{ tahun}}.
+        \]
+        \item Berdasarkan \rcite{R-3.3} (Durasi Dimodifikasi):
+        \[
+            \bar{v} = \frac{\bar{d}}{1 + i} = \frac{2{,}777356}{1{,}10} = \mathbf{2{,}5249}.
+        \]
+    \end{itemize}
+
+    \item Nilai $\bar{d} < \bar{t}$ karena pada $\bar{d}$ arus kas di masa depan ($t=3$ yang paling besar) didiskontokan lebih berat oleh faktor $v^t = (1{,}10)^{-t}$ dibanding arus kas awal ($t=1, 2$), sehingga bobot relatif pembayaran akhir mengecil dan menggeser rata-rata waktu ke kiri (juga selaras dengan $\frac{d\bar{d}}{di} < 0$ pada \rcite{R-3.5} karena $\bar{t} = \bar{d}|_{i=0}$).
+    Berdasarkan aproksimasi linear \rcite{R-3.5} dengan $h = +0{,}005$:
+    \[
+        \Delta P \approx -P(0{,}10)\,h\,\bar{v} = -950{,}2630 \times 0{,}005 \times 2{,}524869 = \mathbf{-\$11{,}9964},
+    \]
+    sehingga harga taksiran baru adalah $\$950{,}2630 - \$11{,}9964 = \mathbf{\$938{,}2665}$ (harga eksak pada $10{,}5\%$ adalah $\$938{,}3719$).
+\end{enumerate}
+\end{solutionbox}
+
+% ------------------- SOAL 6 -------------------
+\begin{problembox}[Bobot: Menengah (Tipe UAS ITB) $\bullet$ Durasi Khusus \& Kupon Berjenjang]{6}
+Asumsikan tingkat suku bunga efektif pasar adalah $i = 6\%$ per tahun.
+\begin{enumerate}[label=(\alph*), topsep=2pt, itemsep=2pt]
+    \item Hitung dan urutkan dari terkecil ke terbesar durasi Macaulay ($\bar{d}$) dari empat instrumen berikut: (i) obligasi tanpa kupon $8$ tahun; (ii) obligasi par $8$ tahun berkupon tahunan $6\%$; (iii) hipotek $8$ tahun dengan cicilan tetap per tahun; dan (iv) saham preferen yang membayar dividen tetap selamanya!
+    \item Sebuah obligasi memiliki nilai par $\$1.000$, jatuh tempo $6$ tahun, dengan kupon tahunan: $4\%$ untuk $3$ tahun pertama ($t=1,2,3$) dan $8\%$ untuk $3$ tahun terakhir ($t=4,5,6$). Hitung harga obligasi dan durasi Macaulay-nya pada $i = 6\%$!
+\end{enumerate}
+\end{problembox}
+
+\begin{solutionbox}{6}
+\textbf{Referensi Materi \& Rumus:} Materi Bagian 3 (Durasi, Slide Hal. 21--27) $\bullet$ Cheatsheet \rcite{R-3.2}, \rcite{R-3.4}.
+\begin{enumerate}[label=(\alph*), leftmargin=5mm, topsep=2pt, itemsep=3pt]
+    \item Gunakan rumus instrumen khusus \rcite{R-3.4} pada $i = 0{,}06$ (di mana $a_{\angl{8}|0{,}06} = 6{,}209794$ dan $(Ia)_{\angl{8}|0{,}06} = \frac{\ddot{a}_{\angl{8}|0{,}06} - 8v^8}{0{,}06} = 26{,}051313$):
+    \begin{itemize}[leftmargin=4mm, itemsep=1pt]
+        \item (i) \textit{Zero-coupon} $8$ tahun: $\bar{d}_{\text{zero}} = \mathbf{8{,}0000\text{ tahun}}$.
+        \item (ii) Obligasi par kupon $6\%$: $\bar{d}_{\text{par}} = (1 + i)\,a_{\angl{8}|0{,}06} = 1{,}06 \times 6{,}209794 = \mathbf{6{,}5824\text{ tahun}}$.
+        \item (iii) Hipotek $8$ tahun: $\bar{d}_{\text{hipotek}} = \dfrac{(Ia)_{\angl{8}|0{,}06}}{a_{\angl{8}|0{,}06}} = \dfrac{26{,}051313}{6{,}209794} = \mathbf{4{,}1952\text{ tahun}}$.
+        \item (iv) Saham preferen (perpetuitas): $\bar{d}_{\text{perp}} = \dfrac{1+i}{i} = \dfrac{1{,}06}{0{,}06} = \mathbf{17{,}6667\text{ tahun}}$.
+    \end{itemize}
+    Urutan dari terkecil: \textbf{Hipotek ($4{,}20$) $<$ Obligasi Kupon ($6{,}58$) $<$ \textit{Zero-Coupon} ($8{,}00$) $<$ Perpetuitas ($17{,}67$)}.
+
+    \item Arus kas obligasi kupon berjenjang: $R_1=R_2=R_3=40$, $R_4=R_5=80$, $R_6=1.080$. Gunakan \rcite{R-3.2} dengan $v = 1/1{,}06$:
+    \begin{center}
+    \small
+    \begin{tabular}{@{}rrrrr@{}}
+    \toprule
+    $t$ & $R_t$ & $v^t = (1{,}06)^{-t}$ & $v^t R_t$ & $t v^t R_t$ \\ \midrule
+    1 & $40$ & $0{,}943396$ & $37{,}7358$ & $37{,}7358$ \\
+    2 & $40$ & $0{,}889996$ & $35{,}5999$ & $71{,}1997$ \\
+    3 & $40$ & $0{,}839619$ & $33{,}5848$ & $100{,}7543$ \\
+    4 & $80$ & $0{,}792094$ & $63{,}3675$ & $253{,}4700$ \\
+    5 & $80$ & $0{,}747258$ & $59{,}7807$ & $298{,}9033$ \\
+    6 & $1.080$ & $0{,}704961$ & $761{,}3574$ & $4.568{,}1443$ \\ \midrule
+    $\Sigma$ & & & $\mathbf{991{,}4260}$ & $\mathbf{5.330{,}2074}$ \\ \bottomrule
+    \end{tabular}
+    \end{center}
+    Jadi harga obligasi $P = \mathbf{\$991{,}4260}$ dan durasi Macaulay $\bar{d} = \dfrac{5.330{,}2074}{991{,}4260} = \mathbf{5{,}3763\text{ tahun}}$.
+\end{enumerate}
+\end{solutionbox}
+
+% ------------------- SOAL 7 -------------------
+\begin{problembox}[Bobot: Menengah--Lanjut $\bullet$ Konveksitas \& Aproksimasi Kuadratik]{7}
+Melanjutkan obligasi pada Soal 5 ($n=3$ tahun, nilai par $\$1.000$, kupon tahunan $8\%$, $i=10\%$, dengan $P(0{,}10)=\$950{,}2630$, $\bar{d}=2{,}777356$, $\bar{v}=2{,}524869$):
+\begin{enumerate}[label=(\alph*), topsep=2pt, itemsep=2pt]
+    \item Hitung konveksitas ($\bar{c}$) dan konveksitas Macaulay ($\bar{c}_{\text{Mac}}$), serta verifikasi bahwa $\bar{c} = \dfrac{\bar{c}_{\text{Mac}} + \bar{d}}{(1+i)^2}$!
+    \item Misalkan \textit{yield rate} turun tajam sebesar $200$ basis poin dari $10\%$ menjadi $8\%$ ($h = -0{,}02$). Bandingkan taksiran harga baru menggunakan (i) aproksimasi linear, (ii) aproksimasi kuadratik, dan (iii) harga eksak $P(0{,}08)$!
+    \item Hitung laju perubahan durasi dimodifikasi terhadap suku bunga, yaitu $\dfrac{d\bar{v}}{di}$ pada $i = 10\%$!
+\end{enumerate}
+\end{problembox}
+
+\begin{solutionbox}{7}
+\textbf{Referensi Materi \& Rumus:} Materi Bagian 4 (Konveksitas, Slide Hal. 28--32) $\bullet$ Cheatsheet \rcite{R-4.1}, \rcite{R-4.2}, \rcite{R-4.3}, \rcite{R-4.4}.
+\begin{enumerate}[label=(\alph*), leftmargin=5mm, topsep=2pt, itemsep=3pt]
+    \item Dengan $R_1=80,\ R_2=80,\ R_3=1.080$ dan $v = 1/1{,}10$:
+    \begin{itemize}[leftmargin=4mm, itemsep=1pt]
+        \item Berdasarkan \rcite{R-4.1} (Konveksitas):
+        \begin{align*}
+            P''(0{,}10) &= 1(2)(1{,}10)^{-3}(80) + 2(3)(1{,}10)^{-4}(80) + 3(4)(1{,}10)^{-5}(1.080) \\
+                        &= 120{,}2104 + 327{,}8465 + 8.047{,}1420 = 8.495{,}1989.
+        \end{align*}
+        Maka $\bar{c} = \dfrac{8.495{,}1989}{950{,}2630} = \mathbf{8{,}9398}$.
+        \item Berdasarkan \rcite{R-4.2} (Konveksitas Macaulay):
+        \[
+            \bar{c}_{\text{Mac}} = \frac{1^2(72{,}7273) + 2^2(66{,}1157) + 3^2(811{,}4200)}{950{,}2630} = \frac{7.639{,}9700}{950{,}2630} = \mathbf{8{,}0398}.
+        \]
+        \item Verifikasi hubungan \rcite{R-4.2}: $\dfrac{\bar{c}_{\text{Mac}} + \bar{d}}{(1{,}10)^2} = \dfrac{8{,}039848 + 2{,}777356}{1{,}21} = \mathbf{8{,}9398} = \bar{c}$ (cocok tepat!).
+    \end{itemize}
+
+    \item Untuk $h = -0{,}02$, gunakan \rcite{R-3.5} dan \rcite{R-4.3}:
+    \begin{itemize}[leftmargin=4mm, itemsep=1pt]
+        \item Linear: $P_{\text{lin}} = 950{,}2630[1 - (-0{,}02)(2{,}524869)] = \mathbf{\$998{,}2488}$ (galat $= -\$1{,}7512$).
+        \item Kuadratik: $P_{\text{kuad}} = 950{,}2630\left[1 - (-0{,}02)(2{,}524869) + \frac{(-0{,}02)^2}{2}(8{,}939838)\right] = \mathbf{\$999{,}9478}$ (galat $= -\$0{,}0522$).
+        \item Eksak: Karena kupon $8\%$ sama dengan \textit{yield} $8\%$, obligasi dijual pada nilai par $P(0{,}08) = \mathbf{\$1.000{,}0000}$.
+    \end{itemize}
+    Penambahan konveksitas memangkas galat dari $\$1{,}75$ menjadi hanya $\$0{,}05$!
+
+    \item Berdasarkan \rcite{R-4.4} (Sensitivitas $\bar{v}$):
+    \[
+        \frac{d\bar{v}}{di} = \bar{v}^2 - \bar{c} = (2{,}524869)^2 - 8{,}939838 = 6{,}374964 - 8{,}939838 = \mathbf{-2{,}5649}.
+    \]
+\end{enumerate}
+\end{solutionbox}
+
+% ------------------- SOAL 8 -------------------
+\begin{problembox}[Bobot: Menengah--Lanjut $\bullet$ Durasi, Konveksitas, \& Varians Portofolio]{8}
+Pada tingkat suku bunga efektif $i = 8\%$, sebuah portofolio investasi senilai $\$10.000$ terdiri dari:
+\begin{itemize}[topsep=2pt, itemsep=1pt]
+    \item Aset A: obligasi tanpa kupon (\textit{zero-coupon}) $4$ tahun dengan nilai kini $P_A = \$6.000$;
+    \item Aset B: saham preferen (perpetuitas dividen tetap) dengan nilai kini $P_B = \$4.000$.
+\end{itemize}
+\begin{enumerate}[label=(\alph*), topsep=2pt, itemsep=2pt]
+    \item Hitung $\bar{d}$, $\bar{v}$, dan $\bar{c}$ untuk Aset A dan Aset B secara terpisah!
+    \item Hitung durasi Macaulay ($\bar{d}_{\text{port}}$), durasi dimodifikasi ($\bar{v}_{\text{port}}$), dan konveksitas ($\bar{c}_{\text{port}}$) dari portofolio gabungan!
+    \item Hitung konveksitas Macaulay portofolio ($\bar{c}_{\text{Mac, port}}$), varians waktu pembayaran ($\sigma^2$), serta nilai $\dfrac{d\bar{d}_{\text{port}}}{di}$!
+\end{enumerate}
+\end{problembox}
+
+\begin{solutionbox}{8}
+\textbf{Referensi Materi \& Rumus:} Materi Bagian 3--4 (Durasi \& Konveksitas, Slide Hal. 25--39) $\bullet$ Cheatsheet \rcite{R-3.3}--\rcite{R-3.5}, \rcite{R-4.2}, \rcite{R-4.4}, \rcite{R-4.5}.
+\begin{enumerate}[label=(\alph*), leftmargin=5mm, topsep=2pt, itemsep=3pt]
+    \item Berdasarkan \rcite{R-3.4}, \rcite{R-3.3}, dan \rcite{R-4.5}:
+    \begin{itemize}[leftmargin=4mm, itemsep=1pt]
+        \item \textbf{Aset A (\textit{zero-coupon} 4 thn):} $\bar{d}_A = \mathbf{4{,}0000}$, $\bar{v}_A = \dfrac{4}{1{,}08} = \mathbf{3{,}7037}$, $\bar{c}_A = \dfrac{4\cdot 5}{(1{,}08)^2} = \mathbf{17{,}1468}$.
+        \item \textbf{Aset B (perpetuitas):} $\bar{d}_B = \dfrac{1{,}08}{0{,}08} = \mathbf{13{,}5000}$, $\bar{v}_B = \dfrac{1}{0{,}08} = \mathbf{12{,}5000}$, $\bar{c}_B = \dfrac{2}{(0{,}08)^2} = \mathbf{312{,}5000}$.
+    \end{itemize}
+
+    \item Bobot nilai portofolio adalah $w_A = \frac{6.000}{10.000} = 0{,}6$ dan $w_B = \frac{4.000}{10.000} = 0{,}4$. Berdasarkan \rcite{R-3.5} dan \rcite{R-4.5}:
+    \begin{align*}
+        \bar{d}_{\text{port}} &= 0{,}6(4{,}0000) + 0{,}4(13{,}5000) = \mathbf{7{,}8000\text{ tahun}}, \\
+        \bar{v}_{\text{port}} &= 0{,}6(3{,}7037) + 0{,}4(12{,}5000) = \mathbf{7{,}2222} \quad \left(= \frac{7{,}80}{1{,}08}\right), \\
+        \bar{c}_{\text{port}} &= 0{,}6(17{,}1468) + 0{,}4(312{,}5000) = \mathbf{135{,}2881}.
+    \end{align*}
+
+    \item Berdasarkan \rcite{R-4.2}, $\bar{c}_{\text{Mac, port}} = \bar{c}_{\text{port}}(1+i)^2 - \bar{d}_{\text{port}} = 135{,}2881(1{,}08)^2 - 7{,}8000 = \mathbf{150{,}0000}$.
+    Berdasarkan \rcite{R-4.4} dan \rcite{R-3.5}:
+    \[
+        \sigma^2 = \bar{c}_{\text{Mac, port}} - \bar{d}_{\text{port}}^2 = 150{,}0000 - (7{,}8000)^2 = \mathbf{89{,}1600},
+    \]
+    \[
+        \frac{d\bar{d}_{\text{port}}}{di} = -v\,\sigma^2 = -\frac{89{,}1600}{1{,}08} = \mathbf{-82{,}5556}.
+    \]
+\end{enumerate}
+\end{solutionbox}
+
+% ------------------- SOAL 9 -------------------
+\begin{problembox}[Bobot: Lanjut $\bullet$ Imunisasi Redington (Liabilitas Tunggal)]{9}
+Sebuah perusahaan asuransi memiliki kewajiban tunggal sebesar $\$100.000$ yang jatuh tempo pada $t = 5$ tahun. Tingkat bunga pasar saat ini adalah $i = 8\%$ efektif per tahun. Perusahaan ingin mengimunisasi kewajiban ini menggunakan obligasi tanpa kupon $2$ tahun dan obligasi tanpa kupon $8$ tahun.
+\begin{enumerate}[label=(\alph*), topsep=2pt, itemsep=2pt]
+    \item Tentukan nilai investasi saat ini ($x$ dan $y$) serta nilai jatuh tempo (\textit{face value} $F_2$ dan $F_8$) masing-masing obligasi yang memenuhi dua syarat pertama imunisasi Redington!
+    \item Hitung konveksitas aset $\bar{c}_A$, konveksitas liabilitas $\bar{c}_L$, serta $P''(0{,}08)$ untuk memastikan syarat ke-3 imunisasi Redington terpenuhi!
+    \item Lakukan uji empiris dengan menghitung surplus $P(i) = PV_A(i) - PV_L(i)$ apabila suku bunga berubah menjadi $7\%$ dan $9\%$!
+\end{enumerate}
+\end{problembox}
+
+\begin{solutionbox}{9}
+\textbf{Referensi Materi \& Rumus:} Materi Bagian 5 (Imunisasi Redington, Slide Hal. 41--47) $\bullet$ Cheatsheet \rcite{R-5.1}, \rcite{R-3.4}, \rcite{R-4.5}.
+\begin{enumerate}[label=(\alph*), leftmargin=5mm, topsep=2pt, itemsep=3pt]
+    \item Nilai kini kewajiban pada $i = 8\%$ adalah $PV_L = 100.000(1{,}08)^{-5} = \mathbf{\$68.058{,}32}$, dengan $\bar{d}_L = 5$.
+    Misalkan nilai kini investasi pada obligasi 2 tahun dan 8 tahun adalah $x$ dan $y$. Menurut \rcite{R-5.1}:
+    \begin{itemize}[leftmargin=4mm, itemsep=1pt]
+        \item Syarat (1) $PV_A = PV_L$: $x + y = 68.058{,}32$.
+        \item Syarat (2) $\bar{d}_A = \bar{d}_L$: $\dfrac{2x + 8y}{x+y} = 5 \implies 2(68.058{,}32 - y) + 8y = 5(68.058{,}32) \implies 6y = 3(68.058{,}32)$.
+    \end{itemize}
+    Diperoleh $x = y = 0{,}5 \times 68.058{,}3197 = \mathbf{\$34.029{,}16}$. Maka nilai jatuh tempo masing-masing obligasi adalah:
+    \[
+        F_2 = x(1{,}08)^2 = \mathbf{\$39.691{,}61}, \qquad F_8 = y(1{,}08)^8 = \mathbf{\$62.985{,}60}.
+    \]
+
+    \item Berdasarkan \rcite{R-4.5} (konveksitas \textit{zero-coupon} dan portofolio dengan $w_2 = w_8 = 0{,}5$):
+    \[
+        \bar{c}_L = \frac{5\cdot 6}{(1{,}08)^2} = \mathbf{25{,}7202}, \qquad \bar{c}_A = 0{,}5\frac{2\cdot 3}{(1{,}08)^2} + 0{,}5\frac{8\cdot 9}{(1{,}08)^2} = \frac{39}{(1{,}08)^2} = \mathbf{33{,}4362}.
+    \]
+    Terlihat $\bar{c}_A = 33{,}4362 > \bar{c}_L = 25{,}7202$, sehingga:
+    \[
+        P''(0{,}08) = PV_L(\bar{c}_A - \bar{c}_L) = 68.058{,}32(33{,}4362 - 25{,}7202) = \mathbf{525.141{,}36 > 0} \quad (\text{Terimunisasi!}).
+    \]
+
+    \item Uji empiris menggunakan $P(i) = 39.691{,}6121(1+i)^{-2} + 62.985{,}6000(1+i)^{-8} - 100.000(1+i)^{-5}$:
+    \begin{itemize}[leftmargin=4mm, itemsep=1pt]
+        \item Pada $i = 7\%$: $P(0{,}07) = 34.668{,}19 + 36.658{,}15 - 71.298{,}62 = \mathbf{+\$27{,}77 > 0}$.
+        \item Pada $i = 9\%$: $P(0{,}09) = 33.407{,}64 + 31.610{,}36 - 64.993{,}14 = \mathbf{+\$24{,}85 > 0}$.
+    \end{itemize}
+\end{enumerate}
+\end{solutionbox}
+
+% ------------------- SOAL 10 -------------------
+\begin{problembox}[Bobot: Lanjut $\bullet$ Imunisasi Redington (Liabilitas Majemuk)]{10}
+Suatu dana pensiun memiliki dua kewajiban: $\$50.000$ jatuh tempo pada akhir tahun ke-$3$ dan $\$80.000$ jatuh tempo pada akhir tahun ke-$7$. Suku bunga efektif pasar adalah $i = 6\%$. Dana pensiun hanya dapat berinvestasi pada instrumen pasar uang tunai (nilai kini $x$ pada $t=0$, durasi $0$, konveksitas $0$) dan obligasi tanpa kupon $10$ tahun (nilai kini $y$, nilai jatuh tempo $Y$).
+\begin{enumerate}[label=(\alph*), topsep=2pt, itemsep=2pt]
+    \item Hitung nilai kini kewajiban ($PV_L$), durasi Macaulay ($\bar{d}_L$), durasi dimodifikasi ($\bar{v}_L$), dan konveksitas kewajiban ($\bar{c}_L$)!
+    \item Tentukan nilai $x$, $y$, dan nilai jatuh tempo $Y$ agar portofolio memenuhi imunisasi Redington pada $i=6\%$!
+    \item Verifikasi apakah syarat ke-3 Redington ($\bar{c}_A > \bar{c}_L$) terpenuhi!
+\end{enumerate}
+\end{problembox}
+
+\begin{solutionbox}{10}
+\textbf{Referensi Materi \& Rumus:} Materi Bagian 5 (Imunisasi Redington, Slide Hal. 41--47) $\bullet$ Cheatsheet \rcite{R-3.2}, \rcite{R-3.3}, \rcite{R-4.1}, \rcite{R-4.5}, \rcite{R-5.1}.
+\begin{enumerate}[label=(\alph*), leftmargin=5mm, topsep=2pt, itemsep=3pt]
+    \item Dengan $v = 1/1{,}06$:
+    \begin{align*}
+        PV_{L,3} &= 50.000(1{,}06)^{-3} = \$41.980{,}96, \qquad PV_{L,7} = 80.000(1{,}06)^{-7} = \$53.204{,}57.
+    \end{align*}
+    \begin{itemize}[leftmargin=4mm, itemsep=1pt]
+        \item $PV_L = 41.980{,}96 + 53.204{,}57 = \mathbf{\$95.185{,}53}$.
+        \item Berdasarkan \rcite{R-3.2} dan \rcite{R-3.3}:
+        \[
+            \bar{d}_L = \frac{3(41.980{,}96) + 7(53.204{,}57)}{95.185{,}53} = \mathbf{5{,}2358\text{ tahun}}, \qquad \bar{v}_L = \frac{5{,}235826}{1{,}06} = \mathbf{4{,}9395}.
+        \]
+        \item Berdasarkan \rcite{R-4.1} dan \rcite{R-4.5}:
+        \[
+            \bar{c}_L = \frac{41.980{,}96 \cdot \frac{3\cdot 4}{(1{,}06)^2} + 53.204{,}57 \cdot \frac{7\cdot 8}{(1{,}06)^2}}{95.185{,}53} = \mathbf{32{,}5686}.
+        \]
+    \end{itemize}
+
+    \item Menurut \rcite{R-5.1}:
+    \begin{itemize}[leftmargin=4mm, itemsep=1pt]
+        \item Syarat (1): $x + y = 95.185{,}53$.
+        \item Syarat (2): $\bar{d}_A = \dfrac{0\cdot x + 10\cdot y}{95.185{,}53} = 5{,}235826 \implies y = 0{,}5235826 \times 95.185{,}5332 = \mathbf{\$49.837{,}49}$.
+    \end{itemize}
+    Maka $x = 95.185{,}5332 - 49.837{,}4876 = \mathbf{\$45.348{,}05}$, dan nilai jatuh tempo obligasi 10 tahun adalah:
+    \[
+        Y = y(1{,}06)^{10} = 49.837{,}4876 \times 1{,}790848 = \mathbf{\$89.251{,}35}.
+    \]
+
+    \item Berdasarkan \rcite{R-4.5}, bobot obligasi 10 tahun adalah $w_y = \frac{y}{PV_L} = 0{,}523583$ (sedangkan bobot kas $w_x$ berkonveksitas $0$):
+    \[
+        \bar{c}_A = 0{,}523583 \times \frac{10\cdot 11}{(1{,}06)^2} = 0{,}523583 \times 97{,}8996 = \mathbf{51{,}2585}.
+    \]
+    Karena $\bar{c}_A = 51{,}2585 > \bar{c}_L = 32{,}5686$, maka syarat ke-3 Redington \textbf{terpenuhi}.
+\end{enumerate}
+\end{solutionbox}
+
+% ------------------- SOAL 11 -------------------
+\begin{problembox}[Bobot: Lanjut $\bullet$ ALM: \textit{Dedication} \& Model Skenario Tilley]{11}
+\begin{enumerate}[label=(\alph*), topsep=2pt, itemsep=3pt]
+    \item \textbf{Pencocokan Absolut (\textit{Dedication}):} Sebuah perusahaan harus membayar kewajiban $L_1 = \$20.000$ pada $t=1$ dan $L_2 = \$35.000$ pada $t=2$. Tersedia dua obligasi par $\$1.000$ (\textit{non-callable}, kupon tahunan): Obligasi I berjangka $1$ tahun kupon $5\%$ (imbal hasil pasar $6\%$), dan Obligasi II berjangka $2$ tahun kupon $8\%$ (imbal hasil pasar $7\%$). Tentukan jumlah unit masing-masing obligasi ($n_1, n_2$) yang mencocokkan arus kas secara tepat, beserta total biaya pembelian portofolionya!
+    \item \textbf{Model Tilley (1980):} Suatu bank menjamin bunga efektif $6\%$ untuk sertifikat deposito (CD) $2$ tahun (nasabah boleh menarik dana tanpa penalti di akhir tahun ke-$1$ atau ke-$2$). Bank menginvestasikan proporsi $p_1$ ke aset 1 tahun ($6\%$) dan $p_2 = 1 - p_1$ ke aset 2 tahun ($6{,}5\%$). Analisis dua skenario:
+    \begin{itemize}[leftmargin=4mm, topsep=1pt, itemsep=1pt]
+        \item \textit{Skenario Bunga Turun:} \textit{Forward rate} tahun ke-2 adalah $f = 5\%$ dan penarikan di $t=1$ adalah $s_1 = 0{,}15$ per dolar simpanan.
+        \item \textit{Skenario Bunga Naik:} \textit{Forward rate} tahun ke-2 adalah $f = 7{,}5\%$ dan penarikan di $t=1$ adalah $s_1 = 0{,}85$ per dolar simpanan.
+    \end{itemize}
+    Tentukan rentang proporsi $p_1$ agar bank tetap memperoleh surplus $A_2 > 0$ pada kedua skenario!
+\end{enumerate}
+\end{problembox}
+
+\begin{solutionbox}{11}
+\textbf{Referensi Materi \& Rumus:} Materi Bagian 6 (ALM, Slide Hal. 48--52) $\bullet$ Cheatsheet \rcite{R-6.1}, \rcite{R-6.2}.
+\begin{enumerate}[label=(\alph*), leftmargin=5mm, topsep=2pt, itemsep=3pt]
+    \item Berdasarkan \rcite{R-6.1} ($A_t = L_t$), mulai dari periode paling akhir ($t=2$):
+    \begin{itemize}[leftmargin=4mm, itemsep=1pt]
+        \item Di $t=2$, hanya Obligasi II yang membayar $(\$1.000 + \$80 = \$1.080$ per unit):
+        \[
+            1.080\,n_2 = 35.000 \implies n_2 = \mathbf{32{,}4074\text{ unit}}.
+        \]
+        \item Di $t=1$, Obligasi I membayar $\$1.050$ per unit dan Obligasi II membayar kupon $\$80$ per unit:
+        \[
+            1.050\,n_1 + 80(32{,}407407) = 20.000 \implies n_1 = \frac{20.000 - 2.592{,}5926}{1.050} = \mathbf{16{,}5785\text{ unit}}.
+        \]
+        \item Harga per unit: $P_{\text{I}} = \frac{1.050}{1{,}06} = \$990{,}5660$, dan $P_{\text{II}} = \frac{80}{1{,}07} + \frac{1.080}{(1{,}07)^2} = \$1.018{,}0802$.
+        \item Total biaya portofolio: $16{,}578483(990{,}5660) + 32{,}407407(1.018{,}0802) = \mathbf{\$49.415{,}42}$.
+    \end{itemize}
+
+    \item Berdasarkan \rcite{R-6.2}, persamaan nilai penarikan nasabah memberi $s_2 = (1{,}06)^2 - 1{,}06 s_1$, dan akumulasi surplus bank pada akhir tahun ke-2 adalah:
+    \begin{align*}
+        A_2 &= [p_1(1{,}06) - s_1](1+f) + [(1 - p_1)(1{,}065)^2 - (1{,}06)^2 + 1{,}06 s_1] \\
+            &= [(1{,}06)(1+f) - (1{,}065)^2]\,p_1 + s_1(0{,}06 - f) + (1{,}065)^2 - (1{,}06)^2.
+    \end{align*}
+    Perhatikan $(1{,}065)^2 - (1{,}06)^2 = 1{,}134225 - 1{,}1236 = 0{,}010625$.
+    \begin{itemize}[leftmargin=4mm, itemsep=1pt]
+        \item \textbf{Skenario Turun ($f = 0{,}05,\ s_1 = 0{,}15$):}
+        \begin{align*}
+            A_2 &= [1{,}06(1{,}05) - 1{,}134225]p_1 + 0{,}15(0{,}01) + 0{,}010625 \\
+                &= -0{,}021225\,p_1 + 0{,}012125 > 0 \implies p_1 < \mathbf{0{,}5713}.
+        \end{align*}
+        \item \textbf{Skenario Naik ($f = 0{,}075,\ s_1 = 0{,}85$):}
+        \begin{align*}
+            A_2 &= [1{,}06(1{,}075) - 1{,}134225]p_1 + 0{,}85(-0{,}015) + 0{,}010625 \\
+                &= 0{,}005275\,p_1 - 0{,}002125 > 0 \implies p_1 > \mathbf{0{,}4028}.
+        \end{align*}
+    \end{itemize}
+    Jadi alokasi aman bagi bank berada pada rentang \textbf{$0{,}4028 < p_1 < 0{,}5713$} (yakni $40{,}28\%$ hingga $57{,}13\%$ di aset 1 tahun).
+\end{enumerate}
+\end{solutionbox}
+
+% ------------------- SOAL 12 -------------------
+\begin{problembox}[Bobot: Lanjut (Appendix) $\bullet$ Imunisasi Lengkap (\textit{Full Immunization})]{12}
+Sebuah institusi memiliki kewajiban tunggal sebesar $L_6 = \$50.000$ yang jatuh tempo pada waktu $k = 6$ tahun. Tingkat suku bunga efektif pasar adalah $i = 7\%$ per tahun ($\delta = \ln 1{,}07$).
+\begin{enumerate}[label=(\alph*), topsep=2pt, itemsep=2pt]
+    \item Untuk membentuk portofolio \textit{imunisasi lengkap}, institusi memegang dua aset tanpa kupon: arus kas $A$ pada $t = 4$ ($a = 2$) dan arus kas $B$ pada $t = 9$ ($b = 3$). Hitung nilai $A$, $B$, serta nilai kini total aset pada $t=0$!
+    \item Uji ketahanan portofolio pada bagian (a) dengan menghitung nilai surplus pada tanggal pembanding $t=6$ untuk pergeseran suku bunga ekstrem ke $i' = 2\%$ dan $i' = 15\%$!
+    \item Sekarang misalkan aset pertama diketahui memiliki arus kas $A = \$25.000$ pada $t = 4$ ($a = 2$), sedangkan $(B, b)$ belum ditentukan. Tentukan pasangan $(B, b)$ yang memenuhi imunisasi lengkap, dan jelaskan berdasarkan teori 6 kasus apakah solusi ini unik!
+\end{enumerate}
+\end{problembox}
+
+\begin{solutionbox}{12}
+\textbf{Referensi Materi \& Rumus:} Materi Bagian 7 (Appendix: Imunisasi Lengkap, Slide Hal. 54--56) $\bullet$ Cheatsheet \rcite{R-7.1}, \rcite{R-7.2}.
+Diketahui $k = 6$, $L_6 = 50.000$, dan $\delta = \ln(1{,}07) = 0{,}06765865$.
+\begin{enumerate}[label=(\alph*), leftmargin=5mm, topsep=2pt, itemsep=3pt]
+    \item Diketahui $a = 2$ dan $b = 3$. Berdasarkan rumus tertutup \rcite{R-7.1}:
+    \begin{align*}
+        A e^{2\delta} &= \frac{b}{a+b} L_6 = \frac{3}{5}(50.000) = 30.000 \implies A = 30.000(1{,}07)^{-2} = \mathbf{\$26.203{,}16}, \\
+        B e^{-3\delta} &= \frac{a}{a+b} L_6 = \frac{2}{5}(50.000) = 20.000 \implies B = 20.000(1{,}07)^{3} = \mathbf{\$24.500{,}86}.
+    \end{align*}
+    Nilai kini total aset pada $t=0$: $PV_A = 26.203{,}16(1{,}07)^{-4} + 24.500{,}86(1{,}07)^{-9} = 19.990{,}27 + 13.326{,}84 = \mathbf{\$33.317{,}11}$, tepat sama dengan $PV_L = 50.000(1{,}07)^{-6}$.
+
+    \item Evaluasi $P(\delta') = A(1+i')^2 + B(1+i')^{-3} - 50.000$ (karena $e^{\delta'} = 1+i'$):
+    \begin{itemize}[leftmargin=4mm, itemsep=1pt]
+        \item Jika $i' = 2\%$: $P(\delta') = 26.203{,}16(1{,}02)^2 + 24.500{,}86(1{,}02)^{-3} - 50.000 = 27.261{,}77 + 23.087{,}71 - 50.000 = \mathbf{+\$349{,}48 > 0}$.
+        \item Jika $i' = 15\%$: $P(\delta') = 26.203{,}16(1{,}15)^2 + 24.500{,}86(1{,}15)^{-3} - 50.000 = 34.653{,}68 + 16.109{,}71 - 50.000 = \mathbf{+\$763{,}39 > 0}$.
+    \end{itemize}
+    Sesuai Teorema \rcite{R-7.1}, surplus selalu bernilai positif meski suku bunga bergeser ekstrem!
+
+    \item Diketahui pasangan \textbf{$(A, a) = (25.000, 2)$}. Pertama periksa syarat $A e^{a\delta} = 25.000(1{,}07)^2 = 28.622{,}50 < 50.000$.
+    Dari dua persamaan \rcite{R-7.1}:
+    \begin{align*}
+        P(\delta) = 0 &\implies B e^{-b\delta} = L_6 - A e^{a\delta} = 50.000 - 28.622{,}50 = 21.377{,}50, \\
+        P'(\delta) = 0 &\implies B b e^{-b\delta} = A a e^{a\delta} = 2(28.622{,}50) = 57.245{,}00.
+    \end{align*}
+    Bagi persamaan kedua dengan persamaan pertama:
+    \[
+        b = \frac{57.245{,}00}{21.377{,}50} = \mathbf{2{,}6778\text{ tahun}} \quad (\text{jatuh tempo di } t = 6 + 2{,}6778 = \mathbf{8{,}6778\text{ tahun}}).
+    \]
+    Substitusikan $b$ untuk mencari $B$:
+    \[
+        B = 21.377{,}50\,(1{,}07)^{2{,}677815} = \mathbf{\$25.623{,}67}.
+    \]
+    Berdasarkan kriteria \rcite{R-7.2}, karena yang diketahui adalah pasangan \textbf{$(A, a)$} dengan $Ae^{a\delta} < L_6$, maka solusi $(B, b)$ ini \textbf{dijamin ada dan unik}.
+\end{enumerate}
+\end{solutionbox}
+
+\end{document}

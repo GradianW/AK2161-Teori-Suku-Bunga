@@ -1,0 +1,224 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{geometry}
+\usepackage{tcolorbox}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\geometry{
+    top=0.8cm,
+    bottom=0.8cm,
+    left=0.85cm,
+    right=0.85cm
+}
+\setlength{\columnsep}{4.2mm}
+\pagestyle{empty}
+
+\tcbuselibrary{skins}
+
+\definecolor{primaryblue}{RGB}{20, 60, 110}
+\definecolor{secondaryblue}{RGB}{41, 128, 185}
+\definecolor{boxbg}{RGB}{246, 249, 253}
+\definecolor{darkgreen}{RGB}{24, 120, 64}
+\definecolor{greenbg}{RGB}{243, 250, 245}
+\definecolor{darkred}{RGB}{175, 30, 30}
+\definecolor{redbg}{RGB}{253, 245, 245}
+\definecolor{darkamber}{RGB}{185, 100, 10}
+\definecolor{amberbg}{RGB}{254, 250, 242}
+
+\newcommand{\angl}[1]{\overline{#1|}}
+
+\newtcolorbox{cbox}[2][primaryblue]{
+    enhanced,
+    colback=boxbg,
+    colframe=#1,
+    fonttitle=\bfseries\sffamily\footnotesize,
+    title={#2},
+    boxrule=0.6pt,
+    titlerule=0pt,
+    coltitle=white,
+    colbacktitle=#1,
+    arc=1mm,
+    left=1.8mm,
+    right=1.8mm,
+    top=1.1mm,
+    bottom=1.1mm,
+    before skip=1.2mm,
+    after skip=1.5mm
+}
+
+\newtcolorbox{gbox}[1]{
+    enhanced,
+    colback=greenbg,
+    colframe=darkgreen,
+    fonttitle=\bfseries\sffamily\footnotesize,
+    title={#1},
+    boxrule=0.6pt,
+    titlerule=0pt,
+    coltitle=white,
+    colbacktitle=darkgreen,
+    arc=1mm,
+    left=1.8mm,
+    right=1.8mm,
+    top=1.1mm,
+    bottom=1.1mm,
+    before skip=1.2mm,
+    after skip=1.5mm
+}
+
+\newtcolorbox{rbox}[1]{
+    enhanced,
+    colback=redbg,
+    colframe=darkred,
+    fonttitle=\bfseries\sffamily\footnotesize,
+    title={#1},
+    boxrule=0.6pt,
+    titlerule=0pt,
+    coltitle=white,
+    colbacktitle=darkred,
+    arc=1mm,
+    left=1.8mm,
+    right=1.8mm,
+    top=1.1mm,
+    bottom=1.1mm,
+    before skip=1.2mm,
+    after skip=1.5mm
+}
+
+\newtcolorbox{abox}[1]{
+    enhanced,
+    colback=amberbg,
+    colframe=darkamber,
+    fonttitle=\bfseries\sffamily\footnotesize,
+    title={#1},
+    boxrule=0.6pt,
+    titlerule=0pt,
+    coltitle=white,
+    colbacktitle=darkamber,
+    arc=1mm,
+    left=1.8mm,
+    right=1.8mm,
+    top=1.1mm,
+    bottom=1.1mm,
+    before skip=1.2mm,
+    after skip=1.5mm
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.2pt}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primaryblue,
+    pdftitle={AK2161 - Cheatsheet UAS Topik 1: Anuitas}
+}
+
+\begin{document}
+\footnotesize
+
+\twocolumn[{
+\begin{tcolorbox}[
+    enhanced,
+    colback=primaryblue,
+    colframe=primaryblue,
+    arc=1.2mm,
+    left=3mm,right=3mm,top=1.6mm,bottom=1.6mm,
+    boxrule=0pt,
+    before skip=0mm,
+    after skip=1.5mm
+]
+\begin{center}
+    {\small\bfseries\color{white} CHEATSHEET UAS AK2161 --- TOPIK 1: ANUITAS (LEBIH UMUM \& IRISAN UTS)}\\[0.3mm]
+    {\scriptsize\color{amberbg} Bab 05--08 \& SAP Mg 9 $\bullet$ Fokus Rumus yang Sering Keluar di UAS \& Irisan UTS}
+\end{center}
+\end{tcolorbox}
+}]
+
+\begin{cbox}{1. Konversi Suku Bunga \& Faktor Diskonto (Wajib Hafal)}
+\begin{itemize}[leftmargin=3mm, itemsep=0.5pt, topsep=0.5pt]
+    \item \textbf{Ekuivalensi Dasar:} $1 + i = \left(1 + \frac{i^{(m)}}{m}\right)^m = (1 - d)^{-1} = \left(1 - \frac{d^{(p)}}{p}\right)^{-p} = e^{\delta}$
+    \item \textbf{Faktor Diskonto:} $v = \frac{1}{1+i} = 1 - d = e^{-\delta}$, \quad $d = \frac{i}{1+i} = iv$
+    \item \textbf{Force of Interest:} $\delta = \ln(1+i)$, \quad variabel: $a(t) = \exp\!\left(\int_0^t \delta_s\,ds\right)$
+\end{itemize}
+\end{cbox}
+
+\begin{cbox}{2. Anuitas Dasar \& Perpetuitas (Irisan UTS)}
+\begin{itemize}[leftmargin=3mm, itemsep=0.5pt, topsep=0.5pt]
+    \item \textbf{Annuity-Immediate} (akhir periode):
+    \[ a_{\angl{n}|i} = \frac{1 - v^n}{i}, \qquad s_{\angl{n}|i} = \frac{(1+i)^n - 1}{i} = (1+i)^n a_{\angl{n}|i} \]
+    \item \textbf{Annuity-Due} (awal periode):
+    \[ \ddot{a}_{\angl{n}|i} = \frac{1 - v^n}{d} = (1+i)a_{\angl{n}|i}, \qquad \ddot{s}_{\angl{n}|i} = \frac{(1+i)^n - 1}{d} = (1+i)s_{\angl{n}|i} \]
+    \item \textbf{Perpetuitas:} $a_{\angl{\infty}} = \frac{1}{i}$, \quad $\ddot{a}_{\angl{\infty}} = \frac{1}{d} = 1 + \frac{1}{i}$
+    \item \textbf{Deferred ($m$ tahun):} ${}_{m|}a_{\angl{n}} = v^m a_{\angl{n}} = a_{\angl{m+n}} - a_{\angl{m}}$
+    \item \textbf{Perpetuitas setiap $k$ tahun:} $PV = \dfrac{R}{(1+i)^k - 1}$ (immediate di $t=k, 2k, \dots$)
+\end{itemize}
+\end{cbox}
+
+\begin{cbox}{3. Frekuensi Pembayaran $\neq$ Pemajemukan ($m$-thly)}
+Untuk pembayaran total $1$ per tahun ($1/m$ tiap $1/m$ tahun selama $n$ tahun):
+\[
+a_{\angl{n}|i}^{(m)} = \frac{1 - v^n}{i^{(m)}} = \frac{i}{i^{(m)}}\,a_{\angl{n}|i}, \qquad s_{\angl{n}|i}^{(m)} = \frac{(1+i)^n - 1}{i^{(m)}} = \frac{i}{i^{(m)}}\,s_{\angl{n}|i}
+\]
+\[
+\ddot{a}_{\angl{n}|i}^{(m)} = \frac{1 - v^n}{d^{(m)}} = \frac{i}{d^{(m)}}\,a_{\angl{n}|i}, \qquad \ddot{s}_{\angl{n}|i}^{(m)} = \frac{(1+i)^n - 1}{d^{(m)}} = \frac{i}{d^{(m)}}\,s_{\angl{n}|i}
+\]
+\textbf{Trik Cepat:} Jika pembayaran $X$ per periode bayar, ubah saja suku bunga ke efektif per periode bayar $j = (1+i)^{1/m}-1$, lalu pakai rumus dasar $X\,a_{\angl{mn}|j}$!
+\end{cbox}
+
+\begin{gbox}{4. Anuitas Kontinu (SAP Mg 9 — Langganan UAS)}
+Pembayaran kontinu laju $1$ per tahun selama $n$ tahun pada $\delta$ konstan:
+\[
+\bar{a}_{\angl{n}} = \int_0^n e^{-\delta t}\,dt = \frac{1 - v^n}{\delta} = \frac{i}{\delta}\,a_{\angl{n}}, \qquad \bar{s}_{\angl{n}} = \frac{(1+i)^n - 1}{\delta} = \frac{e^{\delta n} - 1}{\delta}
+\]
+\textbf{Identitas Pemfaktoran UAS} (sering muncul di soal $\bar{s}_{\angl{2k}} - c\,\bar{s}_{\angl{k}} = 0$):
+\[
+\frac{\bar{s}_{\angl{2k}}}{\bar{s}_{\angl{k}}} = \frac{e^{2k\delta} - 1}{e^{k\delta} - 1} = e^{k\delta} + 1 = (1+i)^k + 1
+\]
+\textbf{Arus Kas Kontinu Umum $f(t)$ \& $\delta_t$:}
+\[
+PV = \int_0^n f(t)\exp\!\left(-\int_0^t \delta_s\,ds\right)dt \xrightarrow{\delta\text{ konstan}} \int_0^n f(t)e^{-\delta t}\,dt
+\]
+Jika $f(t) = t$ (meningkat kontinu): $(\bar{I}\bar{a})_{\angl{n}} = \dfrac{\bar{a}_{\angl{n}} - n v^n}{\delta}$.
+\end{gbox}
+
+\begin{cbox}{5. Anuitas Bertumbuh (Aritmatika \& Geometrik)}
+\textbf{A. Aritmatika ($P, P+Q, P+2Q, \dots, P+(n-1)Q$):}
+\[
+PV = P\,a_{\angl{n}} + Q\,\frac{a_{\angl{n}} - n v^n}{i} = (P-Q)a_{\angl{n}} + Q\,(Ia)_{\angl{n}}
+\]
+\begin{itemize}[leftmargin=3mm, itemsep=0.5pt, topsep=0.5pt]
+    \item \textbf{Increasing ($1, 2, \dots, n$):} $(Ia)_{\angl{n}} = \dfrac{\ddot{a}_{\angl{n}} - n v^n}{i}$, \quad $(Is)_{\angl{n}} = \dfrac{s_{\angl{n+1}} - (n+1)}{i}$
+    \item \textbf{Decreasing ($n, n-1, \dots, 1$):} $(Da)_{\angl{n}} = \dfrac{n - a_{\angl{n}}}{i}$, \quad $(Ds)_{\angl{n}} = \dfrac{n(1+i)^n - s_{\angl{n}}}{i}$
+    \item \textbf{Annuity-Due:} $(I\ddot{a})_{\angl{n}} = (1+i)(Ia)_{\angl{n}} = \dfrac{\ddot{a}_{\angl{n}} - n v^n}{d}$
+    \item \textbf{Perpetuitas:} $(Ia)_{\angl{\infty}} = \frac{1}{i} + \frac{1}{i^2}$, \quad $(I\ddot{a})_{\angl{\infty}} = \frac{1}{d^2}$
+\end{itemize}
+\textbf{B. Geometrik (Pembayaran $P_1, P_1(1+g), \dots, P_1(1+g)^{n-1}$):}
+\[
+PV = \begin{cases} P_1\,\dfrac{1 - \left(\frac{1+g}{1+i}\right)^n}{i - g}, & g \neq i \\[2mm] \dfrac{n P_1}{1+i}, & g = i \end{cases}, \qquad PV_{\infty} = \frac{P_1}{i - g} \;(i > g)
+\]
+\end{cbox}
+
+\begin{abox}{6. Perubahan Suku Bunga \& Inflasi}
+\begin{itemize}[leftmargin=3mm, itemsep=0.5pt, topsep=0.5pt]
+    \item \textbf{Bunga Berubah ($i_1$ untuk $n_1$ thn, lalu $i_2$ untuk $n_2$ thn):}
+    Jangan gabung langsung! Pecah arus kas per zona bunga:
+    \[ PV = PV_{\text{zona 1}}(i_1) + (1+i_1)^{-n_1} \cdot PV_{\text{zona 2}}(i_2) \]
+    \item \textbf{Inflasi (Persamaan Fisher):} $(1 + i_{\text{nom}}) = (1 + i_{\text{real}})(1 + r)$
+    \item Nilai riil dari akumulasi nominal $AV$ setelah $n$ tahun: $\text{Real} = \dfrac{AV}{(1+r)^n}$.
+\end{itemize}
+\end{abox}
+
+\begin{rbox}{7. Jebakan Klasik Soal Anuitas}
+\begin{enumerate}[leftmargin=3.5mm, itemsep=0.5pt, topsep=0.5pt]
+    \item \textbf{Immediate vs Due:} Cek apakah bayar di \emph{awal} ($\ddot{a}$) atau \emph{akhir} ($a$) periode.
+    \item \textbf{Total tahunan vs per periode:} Di rumus $a_{\angl{n}}^{(m)}$, koefisien pengalinya adalah \emph{total pembayaran per tahun} ($m \times \text{cicilan}$), bukan cicilan per periode!
+    \item \textbf{Integral $f(t) = ct$:} Ingat $\int_0^n t e^{-\delta t}\,dt = \frac{1 - e^{-\delta n}(1 + \delta n)}{\delta^2}$; jangan lupa tanda minus dan $\delta^2$ di penyebut.
+\end{enumerate}
+\end{rbox}
+
+\end{document}
